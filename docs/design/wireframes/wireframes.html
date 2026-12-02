@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframes — Rodion Personal Website (low-fi)</title>
+<!--
+  Low-fidelity wireframes for TSIS T3. Grey boxes only: structure, order and hierarchy, not visual design.
+  Open without parameters to see every page; ?page=home&view=desktop|mobile renders one frame (used for PNG export).
+  Pages: home, education, code, teaching, music, future, contact.
+-->
+<style>
+  :root { --ink:#222; --mid:#8a8a8a; --line:#bdbdbd; --fill:#ececec; --fill2:#dcdcdc; --accent:#555; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #f6f6f6; }
+  h2.frame-title { font-size: 15px; margin: 0 0 8px; font-weight: 600; }
+  .frames { display: flex; flex-wrap: wrap; gap: 40px; padding: 24px; align-items: flex-start; }
+  .frame { background: #fff; border: 1.5px solid var(--ink); }
+  .frame.desktop { width: 1280px; } .frame.mobile { width: 360px; }
+  .single .frames { padding: 16px; }
+  /* header */
+  .hdr { display:flex; align-items:center; gap:16px; padding: 14px 24px; border-bottom: 1.5px solid var(--line); }
+  .mobile .hdr { padding: 12px 16px; }
+  .logo { font-weight: 700; font-size: 18px; letter-spacing: .02em; }
+  .nav { display:flex; gap:18px; margin-left:auto; }
+  .nav span { border-bottom: 2px solid transparent; }
+  .nav span.cur { border-color: var(--ink); font-weight: 600; }
+  .lang { display:flex; border:1.5px solid var(--ink); }
+  .lang span { padding: 2px 8px; border-right: 1px solid var(--line); }
+  .lang span:last-child { border-right: 0; }
+  .lang span.cur { background: var(--ink); color:#fff; }
+  .mobile .nav { display:none; }
+  .burger, .langm { border:1.5px solid var(--ink); padding: 2px 8px; }
+  .langm { margin-left:auto; }
+  .desktop .burger, .desktop .langm { display:none; }
+  .mobile .lang { display:none; }
+  /* body */
+  main { padding: 32px 48px 40px; }
+  .mobile main { padding: 20px 16px 28px; }
+  .row { display:grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-bottom: 28px; }
+  .mobile .row { grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+  .mobile .row > * { grid-column: 1 / -1 !important; }
+  .box { background: var(--fill); border: 1.5px dashed var(--mid); display:flex; align-items:center; justify-content:center;
+         text-align:center; color:#555; padding: 8px; position: relative; min-height: 40px; }
+  .box.img::before, .box.img::after { content:""; position:absolute; inset:0;
+         background: linear-gradient(to top right, transparent calc(50% - .75px), var(--line) 50%, transparent calc(50% + .75px)),
+                     linear-gradient(to top left, transparent calc(50% - .75px), var(--line) 50%, transparent calc(50% + .75px)); }
+  .box.img span { position:relative; z-index:1; background: var(--fill); padding: 2px 6px; }
+  .box.video span::before { content:"▶ "; }
+  .h1 { font-size: 40px; font-weight: 700; margin: 0 0 6px; }
+  .mobile .h1 { font-size: 28px; }
+  .h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+  .note { color: var(--mid); font-size: 12px; margin-top: 4px; }
+  .lines i { display:block; height: 9px; background: var(--fill2); margin: 8px 0; border-radius: 2px; }
+  .lines i:nth-child(3n) { width: 78%; } .lines i:nth-child(4n) { width: 62%; }
+  .lead { font-size: 17px; margin: 0 0 10px; }
+  .btn { display:inline-block; border: 1.5px solid var(--ink); padding: 8px 14px; margin: 6px 8px 0 0; font-weight: 600; }
+  .btn.ghost { border-style: dashed; font-weight: 400; }
+  .list div { border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .quote { border-left: 3px solid var(--ink); padding: 6px 12px; }
+  .strings { position: relative; height: 400px; border: 1.5px dashed var(--mid); background: #f1f1f1; overflow:hidden; }
+  .mobile .strings { height: 280px; }
+  .strings .name { position:absolute; left: 24px; top: 18px; font-size: 120px; font-weight: 800; color: #d4d4d4; letter-spacing: -.01em; }
+  .mobile .strings .name { font-size: 64px; left: 12px; }
+  .strings .s { position:absolute; left: 24px; right: 24px; height: 0; border-top: 3px solid var(--ink); }
+  .mobile .strings .s { left: 12px; right: 12px; }
+  .strings .s b { position:absolute; left: 0; top: -26px; font-size: 16px; background:#f1f1f1; padding: 0 6px 0 0; }
+  .mobile .strings .cap { display: none; }
+  .strings .cap { position:absolute; right: 16px; bottom: 10px; font-size: 12px; color: var(--mid); max-width: 60%; text-align:right; }
+  .tl { display:flex; align-items:center; gap: 0; }
+  .mobile .tl { flex-direction: column; align-items: stretch; }
+  .tl div { flex:1; border: 1.5px solid var(--ink); padding: 8px; text-align:center; background:#fff; }
+  .tl div.now { background: var(--ink); color:#fff; }
+  .tl hr { flex: 0 0 24px; border: 0; border-top: 2px solid var(--ink); margin:0; }
+  .mobile .tl hr { flex-basis: 12px; border-top: 0; border-left: 2px solid var(--ink); width: 0; margin: 0 auto; height: 12px; }
+  footer { border-top: 1.5px solid var(--line); padding: 14px 24px; display:flex; gap: 18px; color: var(--mid); font-size: 13px; flex-wrap: wrap; }
+  .anno { background: #fffbe6; border: 1px solid #e6d48a; padding: 6px 10px; font-size: 12px; color: #6b5d1a; }
+</style>
+</head>
+<body>
+<div class="frames" id="frames"></div>
+<script>
+const NAV = ['Education','Code','Teaching','Music','Future','Contact'];
+const L = n => '<div class="lines">' + '<i></i>'.repeat(n) + '</div>';
+const box = (label, h, cls='') => `<div class="box ${cls}" style="height:${h}px"><span>${label}</span></div>`;
+const img = (label, h) => box(label, h, 'img');
+const col = (span, html) => `<div style="grid-column: span ${span}">${html}</div>`;
+const row = (...cols) => `<div class="row">${cols.join('')}</div>`;
+const title = (h1, lead) => row(col(12, `<div class="h1">${h1}</div><p class="lead">${lead}</p>`));
+const anno = t => `<div class="anno">${t}</div>`;
+
+const PAGES = {
+  home: { cur: null, body: m => `
+    <div class="strings">
+      <div class="name">Rodion</div>
+      <div class="s" style="top:${m?125:200}px"><b>Code</b></div>
+      <div class="s" style="top:${m?175:265}px"><b>Teach</b></div>
+      <div class="s" style="top:${m?225:330}px"><b>Play</b></div>
+      <div class="cap">3D strings (R3F), pluck on hover / tap; each label is a link. Static drawing if no WebGL or reduced motion.</div>
+    </div>${m ? '<div style="height:10px"></div>' + anno('3D strings: pluck on tap, each label is a link. Static drawing without WebGL or with reduced motion.') : ''}<div style="height:28px"></div>
+    ${row(col(5, img('Main photo: park selfie', m?300:380)),
+          col(7, `<div class="h2">Who I am</div><p class="lead">IS student at KBTU, Russian tutor on Preply, guitarist.</p>${L(5)}
+                  <span class="btn">Education</span><span class="btn">Teaching</span><span class="btn">Music</span>`))}
+    ${row(col(12, anno('Language switcher stays in the header on every page; on first visit "/" picks saved → browser → English.')))}` },
+
+  education: { cur: 'Education', body: m => `
+    ${title('Education', 'KBTU · School of IT and Engineering · Information Systems · year 3 (taught in English)')}
+    ${row(col(7, `<div class="h2">KBTU</div>${L(6)}`), col(5, img('Classroom photo (IMG_3875, EXIF removed)', m?220:280)))}
+    ${row(col(12, `<div class="h2">Path</div><div class="tl"><div>School No. 76, Almaty</div><hr><div>KBTU 2024–25</div><hr><div>2025–26</div><hr><div class="now">2026–27 · now</div></div>`))}
+    ${row(col(12, `<div class="h2">Subjects by theme</div>`),
+          ...['Programming','Math & statistics','Systems, data, networks','Design & 3D','Languages & humanities','This semester'].map(g =>
+            col(4, `<div class="list"><b>${g}</b><div>Subject — one-line description</div><div>Subject — one-line description</div><div>Subject — one-line description</div></div>`)))}
+    ${row(col(12, anno('No grades, no course codes (TSIS). Descriptions reviewed by Rodion.')))}` },
+
+  code: { cur: 'Code', body: m => `
+    ${title('Code', 'I built a learning platform for my own Russian students.')}
+    ${row(col(8, img('Screenshot: "Russian with Rodion" lesson page (student name blurred, textbook scans cropped)', m?220:400)),
+          col(4, `<div class="h2">What it does</div><div class="list"><div>Textbook lessons</div><div>Flashcards & trainer</div><div>Dictionary & grammar</div><div>Reading rules</div><div>Homework</div><div>Teacher / student roles</div></div>`))}
+    ${row(col(7, `<div class="h2">Why I made it</div>${L(5)}<div class="h2" style="margin-top:14px">Stack</div>${L(2)}<span class="btn ghost">Login-only platform: no public demo link</span>`),
+          col(5, img('AI-generated image (Google Gemini)', m?260:320) + '<div class="note">Caption: AI-generated image, not a photo</div>'))}` },
+
+  teaching: { cur: 'Teaching', body: m => `
+    ${title('Teaching', '452 lessons, rating 4.9 from 26 reviews on Preply (as of 3 Dec 2026). Russian from A0 to B2, through music and culture.')}
+    ${row(col(5, img('Photo: preply.JPG (rotated, EXIF removed)', m?300:420)),
+          col(7, `<div class="h2">How I teach</div>${L(6)}<div class="h2" style="margin-top:14px">Experience</div>
+                  <div class="tl"><div>Ok-Bolashak · tutor 2022–25</div><hr><div class="now">Professional tutor 2025–26</div></div>`))}
+    ${row(...['Hugo · Jun 2026','Sue · Oct 2026','Sydney · Oct 2026'].map(q => col(4, `<div class="quote">${L(3)}<div class="note">— ${q} (first name only)</div></div>`)))}
+    ${row(col(12, img('Promo banner "BOSS RODION" (owner-accepted risk, DEC-12)', m?190:360) + '<div class="note">Caption: a humorous ad I made for my Preply profile</div>'))}
+    ${row(col(12, '<span class="btn">See my Preply profile (opens in a new tab)</span>'))}` },
+
+  music: { cur: 'Music', body: m => `
+    ${title('Music', 'Guitar first, a little piano. Rock, grunge, the 90s, and 70s Pink Floyd.')}
+    ${row(...[1,2,3].map(i => col(4, box(`Clip ${i} · 9:16 · 15–20 s · muted until play`, m?520:560, 'video') +
+          '<div class="note">Guitar cover</div><span class="btn ghost">Full video on YouTube</span>')))}
+    ${row(col(6, `<div class="h2">What I listen to</div><div class="list"><div>70s: Pink Floyd</div><div>90s / grunge</div><div>Rock</div><div>Artists list (pending)</div></div>`),
+          col(6, `<div class="h2">How music meets teaching</div>${L(4)}`))}
+    ${row(col(12, anno('Mobile: clips become a horizontal scroll-snap strip, one clip per screen width.')))}` },
+
+  future: { cur: 'Future', body: m => `
+    ${title('Future', 'Grow as a programmer and as a teacher, until people trust me in both.')}
+    ${row(col(7, `<div class="strings" style="height:${m?180:240}px"><div class="s" style="top:60px;right:40%"><b>Code</b></div><div class="s" style="top:${m?120:170}px;right:40%"><b>Teach</b></div>
+                 <div class="cap">Two strings meet at one point: same person, both directions (static SVG)</div></div>`),
+          col(5, img('Photo: selfie at home', m?260:240)))}
+    ${row(col(6, `<div class="h2">Next in code</div>${L(4)}`), col(6, `<div class="h2">Next in teaching</div>${L(4)}`))}` },
+
+  contact: { cur: 'Contact', body: m => `
+    ${title('Contact', 'The fastest way to reach me is Telegram.')}
+    ${row(col(6, `<span class="btn">Telegram @V7qq1</span><br><span class="btn">Show email</span><div class="note">Email is assembled only after the click (anti-spam)</div><br><span class="btn ghost">Preply profile</span>`),
+          col(6, `<div class="h2">Privacy</div>${L(5)}<div class="note">No cookies, no analytics, language saved only in your browser, photos without metadata.</div>`))}` },
+};
+
+function frame(page, view) {
+  const m = view === 'mobile', p = PAGES[page];
+  return `<div><h2 class="frame-title">${page} · ${view} ${m ? '360' : '1280'} px</h2>
+  <div class="frame ${view}">
+    <div class="hdr"><span class="logo">Rodion</span>
+      <div class="nav">${NAV.map(n => `<span class="${n===p.cur?'cur':''}">${n}</span>`).join('')}</div>
+      <div class="lang"><span>Қаз</span><span>Рус</span><span class="cur">Eng</span><span>Esp</span></div>
+      <span class="langm">Eng ▾</span><span class="burger">☰ Menu</span>
+    </div>
+    <main>${p.body(m)}</main>
+    <footer><span>Privacy</span><span>Source on GitHub</span><span>AI-assisted, checked by Rodion</span></footer>
+  </div></div>`;
+}
+
+const q = new URLSearchParams(location.search);
+const out = document.getElementById('frames');
+if (q.get('page')) {
+  document.body.classList.add('single');
+  out.innerHTML = frame(q.get('page'), q.get('view') || 'desktop');
+} else {
+  out.innerHTML = Object.keys(PAGES).flatMap(p => [frame(p, 'desktop'), frame(p, 'mobile')]).join('');
+}
+document.title = 'H=' + Math.ceil(document.documentElement.scrollHeight) + ' W=' + Math.ceil(document.documentElement.scrollWidth);
+</script>
+</body>
+</html>

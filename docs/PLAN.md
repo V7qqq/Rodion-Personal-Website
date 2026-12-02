@@ -56,12 +56,15 @@
 - [x] Документы: `requirements.md` (15 FR, 9 NFR, 9 US, 17 AC, backlog), `content-inventory.md`, `privacy-ethics.md`
 - [ ] Закрыть `TODO(rodion)` в content-inventory (предметы, проекты, контакты, песни в видео, главное фото)
 
-### Фаза 2: дизайн (3–4 дек) → **Checkpoint #02**
+### Фаза 2: дизайн (3 дек) → **Checkpoint #02** 🟡 черновики готовы
 - T3: sitemap + low-fi wireframes (desktop + mobile)
 - T3: UML в Mermaid: use-case/sequence (смена языка) + component diagram
 - T3: архитектура, навигация, механизм смены языка, хранение (`localStorage` для языка)
 - T3: ≥ 2 дизайн-решения с компромиссами + лицензии переиспользуемых компонентов
 - Дизайн-токены тёмной темы: цвета, шрифты с поддержкой казахской кириллицы, отступы
+- [x] `design/design-system.md` (концепция «Три струны», палитра, шрифты после теста глифов), `design/architecture.md`,
+  `design/uml/` (use-case, sequence, component), `design/wireframes/` (14 PNG), `CREDITS.md`
+- [ ] 👤 Родион утверждает концепцию «Три струны» и палитру (DEC-26)
 
 ### Фаза 3: Итерация 1, MVP (4 дек) → **Checkpoint #03**
 - T4: **сохранить точный первый промпт** генерации и первый рабочий результат (обязательно по TSIS!)

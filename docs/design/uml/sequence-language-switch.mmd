@@ -1,0 +1,26 @@
+%% Sequence: visitor switches language on /en/music → /kk/music (FR-03, AC-03, AC-04)
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant LS as LanguageSwitcher
+  participant R as React Router
+  participant LL as LanguageLayout
+  participant I as i18next
+  participant ST as localStorage
+  participant D as document
+
+  V->>LS: chooses "Қазақша" on /en/music
+  LS->>R: navigate("/kk/music") (same page, new language)
+  R->>LL: render with params {lang: "kk"}
+  LL->>LL: validate lang ∈ {kk, ru, en, es}
+  alt unsupported language
+    LL->>R: redirect to /en/music (fallback)
+  else supported
+    LL->>I: changeLanguage("kk")
+    I-->>LL: resources loaded (bundled JSON)
+    LL->>ST: setItem("lang", "kk")
+    LL->>D: <html lang="kk">, <title>, meta description
+    I-->>V: page re-renders in Kazakh
+  end
+
+  Note over V,D: Next visit to "/": RootRedirect reads localStorage("lang") → navigator.language → "en"

@@ -1,0 +1,32 @@
+%% Use-case diagram (Mermaid has no native UML use-case type: actors = stadium nodes, use cases = ellipses)
+flowchart LR
+  grader([Course teacher / TA])
+  learner([Prospective Russian learner])
+  visitor([Any visitor<br/>desktop or phone])
+  owner([Rodion, site owner])
+
+  subgraph site["Rodion Personal Website"]
+    uc1((Browse the 7 pages))
+    uc2((Switch language<br/>kk / ru / en / es))
+    uc3((Read education<br/>and subjects))
+    uc4((Check tutoring stats<br/>and reviews))
+    uc5((Watch guitar clips))
+    uc6((Open full video<br/>on YouTube))
+    uc7((Contact Rodion<br/>Telegram / email))
+    uc8((Reveal email))
+    uc9((Publish a release<br/>to InfinityFree))
+  end
+
+  visitor --- uc1
+  visitor --- uc2
+  visitor --- uc5
+  visitor --- uc7
+  grader --- uc1
+  grader --- uc3
+  learner --- uc4
+  learner --- uc7
+  owner --- uc9
+
+  uc5 -. extends .-> uc6
+  uc7 -. includes .-> uc8
+  uc1 -. includes .-> uc2

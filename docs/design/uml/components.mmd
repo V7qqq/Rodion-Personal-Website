@@ -1,0 +1,68 @@
+%% Component diagram: front-end modules and their dependencies
+flowchart TB
+  subgraph browser["Browser (static SPA built by Vite)"]
+    main["main.tsx<br/>bootstraps i18n + router"]
+    router["AppRouter<br/>React Router routes"]
+    root["RootRedirect<br/>/ → saved / browser / en"]
+    layout["LanguageLayout<br/>/:lang — validates, syncs i18n,<br/>sets html lang + title"]
+
+    subgraph shell["Shell"]
+      header["Header"]
+      nav["Nav"]
+      switcher["LanguageSwitcher"]
+      footer["Footer<br/>privacy + repo link"]
+      skip["SkipLink"]
+    end
+
+    subgraph pages["Pages (one per route)"]
+      home["Home"]
+      edu["Education"]
+      code["Code"]
+      teach["Teaching"]
+      music["Music"]
+      future["Future"]
+      contact["Contact"]
+      nf["NotFound"]
+    end
+
+    subgraph ui["Reusable UI"]
+      seo["PageMeta<br/>title + description"]
+      clip["VideoClip<br/>poster, controls, playsinline"]
+      quote["ReviewQuote"]
+      fig["Figure<br/>image + caption + AI label"]
+      email["EmailReveal<br/>assembles address on click"]
+    end
+
+    subgraph three["3D (lazy chunk)"]
+      hero["HeroStrings<br/>React.lazy + Suspense"]
+      scene["StringsScene<br/>R3F Canvas, 3 strings"]
+      poster["StringsPoster<br/>static SVG fallback"]
+    end
+
+    i18n["i18n module<br/>i18next + react-i18next"]
+    locales[("locales/{kk,ru,en,es}<br/>translation.json")]
+    media[("public/media<br/>WebP images, MP4 clips")]
+  end
+
+  ext1["YouTube"]
+  ext2["Preply profile"]
+  ext3["Telegram"]
+
+  main --> i18n --> locales
+  main --> router --> root
+  router --> layout --> shell
+  layout --> pages
+  header --> nav
+  header --> switcher
+  pages --> seo
+  home --> hero
+  hero -->|WebGL ok, motion allowed| scene
+  hero -->|no WebGL / reduced motion| poster
+  music --> clip --> media
+  teach --> quote
+  teach --> fig
+  code --> fig --> media
+  contact --> email
+  music -.link.-> ext1
+  teach -.link.-> ext2
+  contact -.link.-> ext3

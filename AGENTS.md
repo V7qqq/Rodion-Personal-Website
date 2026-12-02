@@ -64,9 +64,9 @@ docs/
   DECISIONS.md       ← decision log (who decided, trade-offs)
   TECH-NOTES.md      ← running notes on every technology used (Russian)
   ai-log/            ← AI exchanges evidence (exact prompts + outcomes)
-  (planned) requirements.md, content-inventory.md, privacy-ethics.md,
-            design/ (sitemap, wireframes, *.mmd UML), traceability.md, test-report.md,
-            agentic-review.md, launch.md, reflection.md
+  requirements.md, content-inventory.md, privacy-ethics.md, CREDITS.md
+  design/            ← design-system.md (tokens), architecture.md, uml/*.mmd, wireframes/
+  (planned) traceability.md, test-report.md, agentic-review.md, launch.md, reflection.md
 src/ (planned after design approval)
   locales/           ← {kk,ru,en,es}/translation.json — all text lives here, never in components
   components/        ← presentational components
