@@ -1,0 +1,142 @@
+# AGENTS.md — Rodion Personal Website
+
+Instructions for any AI coding agent (Claude Code, Copilot, Cursor, Bolt…) working in this repository.
+`CLAUDE.md` imports this file. Human owner and final decision-maker: **Rodion** (KBTU student).
+
+## 1. Scope
+
+A personal website for the KBTU *Software Engineering — TSIS #01* assignment ("Vibe-Coded Personal Website").
+The site presents Rodion's education (KBTU, major, previous high school), completed subjects, interests,
+achievements, extracurricular activities, projects, future plans, and contact links with a privacy statement.
+
+The grade depends as much on **traceable engineering evidence** as on the site itself. Every change must be
+traceable: requirement → design → code → test → review → deployment.
+
+**In scope:** static multi-route site, three languages (kk / ru / en), responsive desktop + mobile, a dark cinematic
+look with a lazy-loaded 3D hero and scroll/page animations, contact form with validation, automated tests.
+
+**Out of scope (deliberate exclusions):** authentication / login pages (TSIS gives no credit for cosmetic login and it
+adds attack surface), databases, CMS, server-side Node.js, paid services, analytics that track visitors.
+
+## 2. Hard constraints
+
+1. **Hosting = InfinityFree** (Apache + PHP, *no Node runtime*). The build output (`dist/`) must be plain static files
+   uploaded to `htdocs/`. Deep links work through `public/.htaccess` (SPA fallback + HTTPS redirect + security headers).
+2. **Three complete languages: Kazakh (`kk`), Russian (`ru`), English (`en`).** Every visible string — content,
+   navigation, buttons, form validation messages, page `<title>` and meta description — exists in all three.
+   A missing key is a failing test, not a warning.
+3. **UTF-8 everywhere** and the correct `lang` attribute on `<html>` for the active language.
+   Kazakh letters (ә ғ қ ң ө ұ ү һ і) must render on the deployed site.
+4. **No private data.** Never add a phone number, home address, grades/GPA, ID numbers, documents, or photos of
+   other people without consent. Content is classified in `docs/content-inventory.md`; only items marked `public` ship.
+5. **No fabricated claims.** Never invent facts about Rodion (achievements, subjects, dates, certificates, skills).
+   If content is missing, insert `TODO(rodion): <what is needed>` and keep going; a release is blocked while any TODO
+   remains in `src/content/`.
+6. **No secrets in git.** Use `.env` (ignored) + `.env.example`. Public form keys must be documented as public-by-design.
+7. **Nothing paid.** Free tiers only (InfinityFree subdomain, free SSL, free form endpoint if used).
+
+## 3. Stack (decided by Rodion on 2026-12-03, see `docs/DECISIONS.md`)
+
+| Layer | Choice |
+|---|---|
+| UI | React 19 + TypeScript |
+| Build | Vite (static output in `dist/`) |
+| Routing | React Router, language as first path segment: `/kk/…`, `/ru/…`, `/en/…` |
+| 3D | Three.js via React Three Fiber (`@react-three/fiber`) + `@react-three/drei`, **lazy-loaded** |
+| Motion | Motion (`motion/react`) for UI & route transitions; GSAP + ScrollTrigger only where scroll-scrubbed timelines need it |
+| Styling | Tailwind CSS v4 + CSS custom properties for design tokens (dark theme) |
+| i18n | Content dictionaries in `src/content/{kk,ru,en}.ts` behind one typed `t()` helper |
+| Tests | Vitest + React Testing Library (unit), Playwright + `@axe-core/playwright` (e2e, a11y), Lighthouse |
+| Quality | ESLint + Prettier, GitHub Actions CI (lint → test → build) |
+
+Adding any dependency requires: a reason, its license, and an entry in `docs/TECH-NOTES.md`.
+Prefer no dependency over a small one.
+
+## 4. Repository map
+
+```
+AGENTS.md            ← you are here (CLAUDE.md imports it)
+README.md            ← project overview for humans
+docs/
+  PLAN.md            ← phases, schedule, ideas, risks (Russian)
+  TSIS-CHECKLIST.md  ← every TSIS requirement → owner → artifact → status
+  DECISIONS.md       ← decision log (who decided, trade-offs)
+  TECH-NOTES.md      ← running notes on every technology used (Russian)
+  ai-log/            ← AI exchanges evidence (exact prompts + outcomes)
+  (planned) requirements.md, content-inventory.md, privacy-ethics.md,
+            design/ (sitemap, wireframes, *.mmd UML), traceability.md, test-report.md,
+            agentic-review.md, launch.md, reflection.md
+src/ (planned after design approval)
+  content/           ← kk.ts, ru.ts, en.ts — all text lives here, never in components
+  components/        ← presentational components
+  pages/             ← one file per route
+  three/             ← R3F scene(s), lazy-loaded
+  i18n/              ← language detection, routing helpers, t()
+public/              ← static assets, .htaccess, robots.txt
+tests/               ← Playwright e2e
+.claude/settings.json← project plugins (claude-design-skillstack)
+skills-lock.json     ← agent skills; restore with `npx skills install`
+```
+
+## 5. Commands
+
+> The app is not scaffolded yet: code is generated only after requirements (T1) and design (T3) are approved,
+> because TSIS T4 requires the first version to be generated *from* them. Commands below become valid then.
+
+| Command | Purpose |
+|---|---|
+| `npx skills install` | Restore agent skills from `skills-lock.json` |
+| `npm install` | Install dependencies |
+| `npm run dev` | Local dev server |
+| `npm run build` | Type-check + production build into `dist/` |
+| `npm run preview` | Serve `dist/` locally (closest to InfinityFree) |
+| `npm run lint` | ESLint + Prettier check |
+| `npm test` | Vitest unit tests (incl. translation completeness) |
+| `npm run test:e2e` | Playwright e2e + axe accessibility checks |
+
+## 6. Conventions
+
+- **Content ≠ presentation.** Components receive text through `t('key')`; no hard-coded user-facing strings.
+- **Semantic HTML first:** `header/nav/main/section/article/footer`, one `<h1>` per page, labelled form fields,
+  `alt` text for every meaningful image (translated), visible focus, full keyboard navigation, skip-link.
+- **Motion rules** (use the `60fps-animation`, `accessible-animation` skills):
+  animate only `transform` and `opacity`; respect `prefers-reduced-motion` (tiered: reduce, don't break);
+  no content hidden behind an animation that might not run.
+- **3D rules** (use `react-three-fiber`, `threejs-webgl` skills): the 3D hero is decorative, `aria-hidden`,
+  lazy-loaded after first paint, paused when off-screen, replaced by a static poster when WebGL is missing,
+  on reduced motion, or on low-power devices. Text content never depends on WebGL.
+- **Performance budget (mobile):** LCP < 2.5 s, CLS < 0.1, initial JS < 200 KB gzip (3D chunk excluded, loaded lazily).
+- **Language switching:** available in the header of every page; switching keeps the same page
+  (`/ru/education` → `/en/education`); choice is remembered in `localStorage`; `/` redirects by saved choice,
+  then by `navigator.language`, else `/en/`.
+- **TypeScript strict**, function components, named exports, files in `kebab-case`, components in `PascalCase`.
+- **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`), small and meaningful,
+  reference IDs when relevant (`feat(i18n): language switcher (FR-03, US-02)`).
+- **Licenses:** every reused asset/component (fonts, icons, models, textures, code snippets) is listed with source and
+  license in `docs/CREDITS.md`. Only free-to-use licenses.
+
+## 7. AI workflow rules (TSIS T7 — mandatory)
+
+1. **Log meaningful exchanges** in `docs/ai-log/` (planning, implementation, testing, debugging, refactoring, review):
+   exact prompt, tool + model, date, what output was used, problems found, what Rodion changed, how it was verified.
+2. **Keep `docs/TECH-NOTES.md` current:** whenever a new technology, library, tool, or technique is introduced,
+   add or update its entry in the same commit.
+3. **Record decisions** in `docs/DECISIONS.md` with who decided. Rodion decides; the agent proposes with trade-offs.
+4. **Human-verification:** the agent never marks a TSIS item done on its own claim. Items that only a human can do
+   (user testing with another person, translation review, InfinityFree account, teacher checkpoints, reflection)
+   are owned by Rodion in `docs/TSIS-CHECKLIST.md`.
+5. **Agentic review** findings go to `docs/agentic-review.md` as accepted / corrected / rejected with reasons.
+
+## 8. Acceptance criteria (Definition of Done, from TSIS)
+
+- [ ] Public site opens over **HTTPS** on the InfinityFree subdomain; no broken essential links or missing assets.
+- [ ] Kazakh, Russian and English content is complete, consistent and usable on desktop and mobile.
+- [ ] Language can be switched from every main page without getting lost.
+- [ ] Required content present: home + intro + language selector; education (KBTU, major, high school);
+      subjects/portfolio; hobbies, achievements, extracurricular; projects/evidence; future plans;
+      contact/professional links + privacy statement.
+- [ ] Accessible navigation, meaningful page titles, alt text, responsive layout.
+- [ ] ≥ 8 FR, ≥ 6 NFR, ≥ 6 user stories with Given/When/Then, stable IDs (FR-xx, NFR-xx, US-xx, AC-xx).
+- [ ] Traceability table maps every AC to a test and result; ≥ 12 executed tests; manual test with another person.
+- [ ] ≥ 6 logged AI exchanges; agentic review with ≥ 3 accepted, 1 corrected, 1 rejected suggestion.
+- [ ] Release tagged; public URL, final commit, launch date, screenshots and limitations recorded.
