@@ -1,0 +1,76 @@
+# T2 — Privacy and ethical risk assessment
+
+Version 0.1 · 2026-12-03 · Owner: Rodion
+
+## 1. Classification of personal details
+
+| Detail | Class | Reason |
+|---|---|---|
+| First name, surname initial | public | Needed to identify the author; matches the public Preply profile |
+| University, faculty, major, year | public | Required by TSIS |
+| Previous school (No. 76, Almaty) | public | Required by TSIS; a school is not a home address |
+| City (Almaty) | public | Only as part of the school name |
+| Face photos of Rodion | public | His own photos, his decision |
+| Tutoring statistics, workplace (Ok-Bolashak) | public | Already public on Preply |
+| Music videos (home interior visible) | public | Rodion's decision; no address, documents or windows with landmarks visible — re-check frames before release |
+| Phone number, home address, personal email | omitted | TSIS forbids; contact via professional links instead |
+| Grades / GPA, ID numbers, documents, certificates as scans | omitted | TSIS forbids |
+| GPS location in photo metadata | omitted | Found in 2 photos (IMG_3875, preply.JPG) → stripped automatically |
+| Personal email in git commits | omitted | Replaced with GitHub noreply (DEC-10) |
+| Student names (screenshot sidebar, reviews) | omitted / first name only | They are other people (see §2.5) |
+| Prices of lessons | omitted | Changes often and is shown on Preply anyway |
+
+## 2. Risk assessment
+
+### 2.1 Oversharing
+- **Risk:** photos and metadata reveal where Rodion lives or studies at what time; videos show the home interior.
+- **Found:** GPS coordinates in 2 of 7 photos.
+- **Controls:** metadata stripped by the asset pipeline; automated check on the build (AC-15); no exact address anywhere;
+  video frames reviewed for documents, screens and window views before release.
+
+### 2.2 Copyright
+- **Risk:** publishing others' work: textbook pages in the platform screenshot, album covers in the Spotify screenshot,
+  student reviews, songs played in videos, fonts/icons/3D assets.
+- **Controls:** textbook scans cropped/blurred; Spotify screenshot not published (only a text list of artists);
+  reviews quoted briefly with first name, date and a link to the original on Preply; covers credited with song and
+  artist (TODO(rodion)); every external asset listed in `CREDITS.md` with its license.
+
+### 2.3 False claims
+- **Risk:** AI-generated text invents achievements, inflates skills, or shows forks as own projects;
+  AI-generated image presented as a real photo; outdated statistics.
+- **Controls:** AGENTS.md forbids inventing facts (`TODO(rodion)` instead); only non-fork repositories shown as own
+  work (DEC-16); the Gemini image is labelled "AI-generated" (DEC-13); Preply numbers shown with "as of 3 Dec 2026"
+  and a link to the live profile; Rodion reviews every sentence before release.
+
+### 2.4 Bias in generated text
+- **Risk:** the AI writes generic, inflated "marketing" language; translations sound unnatural or use stereotypes
+  (e.g. about Russian/Soviet culture, Kazakh language); Kazakh is machine-like because Rodion's Kazakh is A1.
+- **Controls:** short factual sentences in Rodion's voice; Kazakh reviewed by a native speaker and recorded;
+  same terminology across languages via a glossary.
+
+### 2.5 Other people
+- **Risk:** publishing someone without consent: the person in photo M-05, students' names in the platform screenshot,
+  reviewers.
+- **Controls:** M-05 is not published without written consent (message screenshot kept privately); the student name is
+  blurred; reviews show first names only, as Preply itself does.
+
+### 2.6 Reputation and appropriateness (owner-accepted risk)
+- **Risk:** the Preply banner uses Soviet symbols and a "free vodka" joke; the AI image shows a beer can. The site is
+  graded by a university teacher and seen by potential students, some of whom may find this offensive or unprofessional.
+- **Decision (Rodion, DEC-12, DEC-13):** keep both. They are part of the "contrast" concept and his real marketing style.
+- **Mitigation:** captions give context (humorous ad made for Preply; AI-generated image); no glorification of alcohol
+  beyond the joke; Rodion can explain the choice at the demo. Revisit if the teacher objects at a checkpoint.
+
+### 2.7 Account security
+- **Risk:** hosting (InfinityFree), GitHub, Preply, YouTube accounts are compromised; passwords leak via the report.
+- **Controls:** 2FA on GitHub and Google/YouTube; unique passwords in a password manager; no credentials in the repo,
+  report or `04_Demo.txt` (TSIS forbids submitting them); FTP password only in the FTP client, never in files.
+
+## 3. Contact method
+Professional links only (GitHub, Preply, and any Rodion adds such as LinkedIn or a Telegram username). No phone, no home
+address, no personal email in plain text. If an email is needed, a separate alias address is used.
+
+## 4. Privacy statement (draft for the Contact page)
+> This site has no cookies, analytics or trackers and does not collect any data. Your language choice is saved only in
+> your own browser. Videos open on YouTube under YouTube's own privacy policy. Photos are published with metadata
+> removed. If you appear on this site and want something removed, contact me through the links above.

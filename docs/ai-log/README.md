@@ -23,7 +23,7 @@
 | # | Дата | Этап | Тема | Инструмент / модель | Файл |
 |---|---|---|---|---|---|
 | 001 | 2026-12-03 | planning | Разбор TSIS, план, скиллы, репозиторий | Claude Code (desktop) / Claude Opus 5.5 | [001-planning-setup.md](001-planning-setup.md) |
-| 002 | | planning | Требования T1 + контент T2 | | |
+| 002 | 2026-12-03 | planning | Требования T1 + контент и приватность T2 | Claude Code (desktop) / Claude Opus 5.5 | [002-requirements-content.md](002-requirements-content.md) |
 | 003 | | implementation | Первый промпт генерации сайта (T4, сохранить дословно!) | | |
 | 004 | | testing | Автотесты + трассируемость | | |
 | 005 | | debugging | Исправление дефектов | | |
