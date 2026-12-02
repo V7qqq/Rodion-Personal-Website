@@ -36,8 +36,8 @@ Version 0.2 · 2026-12-03 · Owner: Rodion
   student reviews, songs played in videos, fonts/icons/3D assets.
 - **Controls:** textbook scans cropped/blurred; Spotify screenshot not published (only a text list of artists);
   reviews quoted briefly with first name, date and a link to the original on Preply; the guitar videos are **covers**:
-  each clip is credited with song and original artist, clips are short (15–20 s), full versions live on YouTube where
-  Content ID handles rights; every external asset listed in `CREDITS.md` with its license.
+  song titles are not named (Rodion's decision, DEC-24), clips are short (15–20 s) and labelled "cover", full versions
+  live on YouTube where Content ID handles the rights; every external asset listed in `CREDITS.md` with its license.
 
 ### 2.3 False claims
 - **Risk:** AI-generated text invents achievements, inflates skills, or shows forks as own projects;
@@ -49,7 +49,7 @@ Version 0.2 · 2026-12-03 · Owner: Rodion
 ### 2.4 Bias in generated text
 - **Risk:** the AI writes generic, inflated "marketing" language; translations sound unnatural or use stereotypes
   (e.g. about Russian/Soviet culture, Kazakh language); Kazakh is machine-like because Rodion's Kazakh is A1.
-- **Controls:** short factual sentences in Rodion's voice; Kazakh reviewed by a native speaker and recorded;
+- **Controls:** short factual sentences in Rodion's voice; every language reviewed by Rodion and recorded (TSIS T5), native check if available;
   same terminology across languages via a glossary.
 
 ### 2.5 Other people

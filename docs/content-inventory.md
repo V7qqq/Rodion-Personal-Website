@@ -4,7 +4,7 @@ Version 0.2 · 2026-12-03 · Owner: Rodion · Status: **draft for Checkpoint #01
 
 Every item on the site: where it comes from, who owns it, whether it is published, and its state in each language.
 **Class:** `public` (published) · `private` (kept, not published) · `omitted` (not used at all) · `pending` (Rodion decides).
-**Lang status:** ⬜ not written · ✍️ draft · ✅ reviewed (kk and es must be reviewed by a native/fluent speaker).
+**Lang status:** ⬜ not written · ✍️ draft · ✅ reviewed (every language is reviewed by Rodion — TSIS T5).
 
 ## 1. Text content
 
@@ -71,8 +71,8 @@ pipeline (resize, WebP, metadata stripped) into `public/media/`.
 | V-02 | `2 video.MOV` (72 s, 720×1280, 27 MB) | Rodion playing electric guitar standing | Rodion | — | public as clip ≤ 4 MB + full on YouTube | Music |
 | V-03 | `3 video.mp4` (181 s, 720×1280, 73 MB) | Rodion playing guitar, close-up | Rodion | — | public as clip ≤ 4 MB + full on YouTube | Music |
 
-**Videos are covers** (Rodion). **TODO(rodion):** song title + original artist for each clip caption, and the YouTube links
-after upload. Covers are credited to the original artists (see `privacy-ethics.md` §2.2).
+**Videos are covers.** Song titles are **not** named on the site (Rodion's decision, DEC-24); captions say "guitar cover".
+**TODO(rodion):** YouTube links after upload.
 
 ## 3. External items (fonts, icons, libraries, 3D)
 

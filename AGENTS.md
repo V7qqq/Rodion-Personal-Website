@@ -32,7 +32,7 @@ adds attack surface), databases, CMS, server-side Node.js, paid services, analyt
    other people without consent. Content is classified in `docs/content-inventory.md`; only items marked `public` ship.
 5. **No fabricated claims.** Never invent facts about Rodion (achievements, subjects, dates, certificates, skills).
    If content is missing, insert `TODO(rodion): <what is needed>` and keep going; a release is blocked while any TODO
-   remains in `src/content/`.
+   remains in `src/locales/`.
 6. **No secrets in git.** Use `.env` (ignored) + `.env.example`. Public form keys must be documented as public-by-design.
 7. **Nothing paid.** Free tiers only (InfinityFree subdomain, free SSL, free form endpoint if used).
 
@@ -46,7 +46,7 @@ adds attack surface), databases, CMS, server-side Node.js, paid services, analyt
 | 3D | Three.js via React Three Fiber (`@react-three/fiber`) + `@react-three/drei`, **lazy-loaded** |
 | Motion | Motion (`motion/react`) for UI & route transitions; GSAP + ScrollTrigger only where scroll-scrubbed timelines need it |
 | Styling | Tailwind CSS v4 + CSS custom properties for design tokens (dark theme) |
-| i18n | Content dictionaries in `src/content/{kk,ru,en,es}.ts` behind one typed `t()` helper |
+| i18n | **i18next + react-i18next** (DEC-25): JSON resources `src/locales/{kk,ru,en,es}/translation.json`, typed keys, language taken from the URL |
 | Tests | Vitest + React Testing Library (unit), Playwright + `@axe-core/playwright` (e2e, a11y), Lighthouse |
 | Quality | ESLint + Prettier, GitHub Actions CI (lint → test → build) |
 
@@ -68,11 +68,11 @@ docs/
             design/ (sitemap, wireframes, *.mmd UML), traceability.md, test-report.md,
             agentic-review.md, launch.md, reflection.md
 src/ (planned after design approval)
-  content/           ← kk.ts, ru.ts, en.ts, es.ts — all text lives here, never in components
+  locales/           ← {kk,ru,en,es}/translation.json — all text lives here, never in components
   components/        ← presentational components
   pages/             ← one file per route
   three/             ← R3F scene(s), lazy-loaded
-  i18n/              ← language detection, routing helpers, t()
+  i18n/              ← i18next init, supported languages, URL ↔ language sync, typed resources
 public/              ← static assets, .htaccess, robots.txt
 tests/               ← Playwright e2e
 .claude/settings.json← project plugins (claude-design-skillstack)
@@ -97,7 +97,9 @@ skills-lock.json     ← agent skills; restore with `npx skills install`
 
 ## 6. Conventions
 
-- **Content ≠ presentation.** Components receive text through `t('key')`; no hard-coded user-facing strings.
+- **Content ≠ presentation.** Components get text via `useTranslation()` → `t('page.key')` (react-i18next);
+  no hard-coded user-facing strings. Keys are namespaced by page (`home.title`, `music.clip1.alt`).
+  English JSON is the source of truth for key types; other languages must have exactly the same keys.
 - **Semantic HTML first:** `header/nav/main/section/article/footer`, one `<h1>` per page, labelled form fields,
   `alt` text for every meaningful image (translated), visible focus, full keyboard navigation, skip-link.
 - **Motion rules** (use the `60fps-animation`, `accessible-animation` skills):

@@ -41,7 +41,7 @@ repositories; contact links and a privacy statement.
 |---|---|
 | CON-1 | Deadline 2026-12-06 23:59:59 (4 days) |
 | CON-2 | InfinityFree free hosting + free subdomain; static files only (no Node runtime); 10 MB per file; nothing paid |
-| CON-3 | Kazakh, Russian, English (required) and Spanish (added) must be complete; Rodion's Kazakh is A1–A2 and his Spanish level is unconfirmed → native reviewers needed |
+| CON-3 | Kazakh, Russian, English (required) and Spanish (added) must be complete; translations are drafted with AI and **reviewed by Rodion himself** as TSIS T5 requires (a native speaker's check is a bonus, not a dependency) |
 | CON-4 | Truthful content only; no phone, home address, grades, documents, IDs |
 | CON-5 | Individual work; every reused asset licensed and credited |
 
@@ -50,13 +50,13 @@ repositories; contact links and a privacy statement.
 | ID | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
 | RSK-1 | Not finishing by the deadline | High | High | MVP first (iteration 1), polish second; daily plan in PLAN.md |
-| RSK-2 | Kazakh translation is wrong or unnatural | High | High | Native-speaker review recorded in test report; glossary of fixed terms |
+| RSK-2 | Kazakh/Spanish translation is wrong or unnatural | High | High | Rodion reviews every language (recorded in test report); glossary of fixed terms; native check if someone is available |
 | RSK-3 | 3D/video slow on phones | Medium | Medium | Lazy loading, poster fallback, compressed clips, performance budget (NFR-05) |
 | RSK-4 | Hosting outage / slow SSL activation | Medium | High | First deploy on day 2, not the last night |
 | RSK-5 | Location leak via photo EXIF (GPS found in 2 photos) | High | High | Strip all metadata in the asset pipeline; automated check (AC-15) |
 | RSK-6 | Reputational risk: humorous Preply banner (Soviet symbols, vodka) and AI image with beer | Medium | Medium | Owner accepted (DEC-12, DEC-13); shown with explanatory caption; AI image labelled |
 | RSK-7 | Other people's data: student names in screenshots, review authors, people in photos | Medium | High | Blur names, first names only for reviews, no photos of others without consent |
-| RSK-9 | Spanish adds ~25% translation work and needs its own reviewer | High | Medium | Write es together with en; if no reviewer by Dec 5, mark es as "beta" in the switcher |
+| RSK-9 | Spanish adds ~25% translation work | High | Medium | All languages live in i18next JSON files generated together; key-parity test catches gaps |
 | RSK-8 | Overclaiming: forks shown as own work | Medium | High | Only non-fork repos; forks labelled as contributions (DEC-16) |
 
 ## 6. Functional requirements
@@ -89,8 +89,8 @@ repositories; contact links and a privacy statement.
 | NFR-04 | Privacy | No phone, address, grades, documents, IDs, or GPS metadata in any published file; other people only with consent. | Checklist + automated EXIF scan of `dist/` |
 | NFR-05 | Performance | Mobile Lighthouse performance ≥ 85; LCP < 2.5 s; CLS < 0.1; initial JS < 200 KB gzip (3D excluded); every file < 10 MB. | Lighthouse, build size report |
 | NFR-06 | Security | HTTPS only (HTTP redirects); security headers (CSP, nosniff, Referrer-Policy); no secrets in the repo; external links use `rel="noopener noreferrer"`. | curl header check, secret scan |
-| NFR-07 | Maintainability | All text in `src/content/{kk,ru,en,es}`; TypeScript strict; lint passes; adding a page needs no change to the language system. | CI: lint + type-check + tests |
-| NFR-08 | Localization quality | 100% of keys translated in all 4 languages; Kazakh and Spanish reviewed by native/fluent speakers; UTF-8 and correct `lang`. | Unit test for key parity + review record |
+| NFR-07 | Maintainability | All text in i18next resources `src/locales/{kk,ru,en,es}/translation.json`; TypeScript strict; lint passes; adding a page needs no change to the language system. | CI: lint + type-check + tests |
+| NFR-08 | Localization quality | 100% of keys translated in all 4 languages; every language reviewed by Rodion (TSIS T5); UTF-8 and correct `lang`. | Unit test for key parity + review record |
 | NFR-09 | Compatibility | Works in latest Chrome, Firefox, Safari (WebKit) and on a real phone. | Playwright 3 engines + manual phone check |
 
 ## 8. User stories and acceptance criteria
@@ -142,7 +142,7 @@ my location and other people's data stay private.
 | # | Item | Covers | Priority | Iteration |
 |---|---|---|---|---|
 | B-01 | Scaffold: Vite + React + TS + Router + Tailwind, CI | NFR-07 | Must | 1 |
-| B-02 | i18n core: `/:lang` routes, switcher, remembered language, `lang` + `<title>` | FR-02/03/04/13 | Must | 1 |
+| B-02 | i18n core with i18next + react-i18next: `/:lang` routes, switcher, remembered language, `lang` + `<title>` | FR-02/03/04/13 | Must | 1 |
 | B-03 | Content files kk/ru/en/es for all pages + key-parity test | FR-05…11, NFR-08 | Must | 1 |
 | B-04 | Layout, navigation, footer, skip-link, 404 | FR-01/12, NFR-02/03 | Must | 1 |
 | B-05 | Pages: Home, Education, Code, Teaching, Music, Future, Contact | FR-05…11 | Must | 1 |
@@ -151,7 +151,7 @@ my location and other people's data stay private.
 | B-08 | 3D hero (R3F) with poster fallback | FR-14 | Should | 2 |
 | B-09 | Scroll + page-transition animations, reduced-motion tiers | FR-15, NFR-03 | Should | 2 |
 | B-10 | Playwright e2e + axe + Lighthouse; traceability table | T6 | Must | 2 |
-| B-11 | Kazakh native review + manual test with another person | NFR-08, T6 | Must | 2 |
+| B-11 | Rodion reviews all translations + manual test with another person | NFR-08, T6 | Must | 2 |
 | B-12 | Agentic review and fixes | T7 | Must | 2 |
 | B-13 | Final deploy, tag `v1.0.0`, launch evidence | T8 | Must | 2 |
 | B-14 | Spanish (`es`) as 4th language: content + review | FR-02, NFR-08 | Should (Rodion's request, DEC-19) | 1 (text), 2 (review) |
