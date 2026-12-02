@@ -64,6 +64,7 @@ npx -y skills add Harmitx7/tribunal-kit --skill 60fps-animation --agent claude-c
 | Репозиторий публичный или приватный? | **Public** |
 | Стек? (Vite + vanilla + GSAP / React + Vite + R3F / чистый HTML) | **React + Vite + R3F** (ИИ рекомендовал Vite + vanilla, Родион выбрал другое) |
 | Визуальный стиль? (тёмный кинематографичный / сдержанный / смешанный) | **Тёмный, кинематографичный** |
+| В коммитах личный gmail; заменить на GitHub-noreply перед публикацией? | **Да, noreply** (DEC-10) |
 
 ## Проблемы, которые нашли
 
@@ -71,6 +72,7 @@ npx -y skills add Harmitx7/tribunal-kit --skill 60fps-animation --agent claude-c
 - Конфликт имён скиллов (см. выше).
 - Дедлайн 6 декабря: на всё 4 дня, план сжат по дням.
 - Скиллы из плагинов загружаются только в новой сессии Claude Code.
+- Перед публикацией: личный gmail в метаданных коммитов → заменён на noreply (DEC-10).
 
 ## Как проверили
 
