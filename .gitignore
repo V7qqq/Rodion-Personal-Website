@@ -1,0 +1,36 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.vite/
+
+# Secrets — never commit (see AGENTS.md → Security)
+.env
+.env.*
+!.env.example
+
+# Private source material: raw photos/videos stay outside the repo until
+# Rodion classifies them as "public" in docs/content-inventory.md
+private/
+raw-assets/
+
+# Local editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+npm-debug.log*
+
+# Claude Code: local-only settings stay out of git
+.claude/settings.local.json
+
+# Third-party agent skills are restored from skills-lock.json
+# (`npx skills install`), so their files are not vendored here.
+.claude/skills/
+.agents/
