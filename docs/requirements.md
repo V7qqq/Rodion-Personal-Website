@@ -1,6 +1,6 @@
 # T1 — Requirements baseline and Agile plan
 
-Version 0.1 · 2026-12-03 · Owner: Rodion · Status: **draft for Checkpoint #01**
+Version 0.2 · 2026-12-03 · Owner: Rodion · Status: **draft for Checkpoint #01**
 Sources: Rodion's brief (`docs/ai-log/002-requirements-content.md`), TSIS #01 slides, public Preply profile, Rodion's GitHub.
 
 ## 1. Product vision
@@ -16,14 +16,14 @@ Working concept: **Code · Teach · Play** (три стороны одного �
 
 | ID | Audience | What they want | Primary pages |
 |---|---|---|---|
-| AUD-1 | Course teacher & TAs (graders) | Verify required content, 3 languages, quality, engineering evidence quickly | all, footer → repo link |
+| AUD-1 | Course teacher & TAs (graders) | Verify required content, kk/ru/en languages, quality, engineering evidence quickly | all, footer → repo link |
 | AUD-2 | Prospective Russian learners (Preply) | Trust: who is the tutor, how he teaches, what students say, how to book | Teaching, Home |
 | AUD-3 | Classmates, recruiters, collaborators | See projects and skills, get in touch | Code, Education, Contact |
 | AUD-4 | Friends / music people | Hear him play, see his taste | Music |
 
 ## 3. Scope
 
-**In scope:** 7 pages × 3 languages (kk, ru, en); responsive desktop/mobile; language switcher on every page;
+**In scope:** 7 pages × 4 languages (kk, ru, en required by TSIS + es added by Rodion); responsive desktop/mobile; language switcher on every page;
 lazy-loaded 3D hero; scroll and page-transition animations with reduced-motion fallback; short guitar clips with
 links to full videos on YouTube; Preply statistics with a link to the live profile; project cards linking to public
 repositories; contact links and a privacy statement.
@@ -41,7 +41,7 @@ repositories; contact links and a privacy statement.
 |---|---|
 | CON-1 | Deadline 2026-12-06 23:59:59 (4 days) |
 | CON-2 | InfinityFree free hosting + free subdomain; static files only (no Node runtime); 10 MB per file; nothing paid |
-| CON-3 | Kazakh, Russian, English must be complete; Rodion's own Kazakh is A1 → needs a native reviewer |
+| CON-3 | Kazakh, Russian, English (required) and Spanish (added) must be complete; Rodion's Kazakh is A1–A2 and his Spanish level is unconfirmed → native reviewers needed |
 | CON-4 | Truthful content only; no phone, home address, grades, documents, IDs |
 | CON-5 | Individual work; every reused asset licensed and credited |
 
@@ -56,6 +56,7 @@ repositories; contact links and a privacy statement.
 | RSK-5 | Location leak via photo EXIF (GPS found in 2 photos) | High | High | Strip all metadata in the asset pipeline; automated check (AC-15) |
 | RSK-6 | Reputational risk: humorous Preply banner (Soviet symbols, vodka) and AI image with beer | Medium | Medium | Owner accepted (DEC-12, DEC-13); shown with explanatory caption; AI image labelled |
 | RSK-7 | Other people's data: student names in screenshots, review authors, people in photos | Medium | High | Blur names, first names only for reviews, no photos of others without consent |
+| RSK-9 | Spanish adds ~25% translation work and needs its own reviewer | High | Medium | Write es together with en; if no reviewer by Dec 5, mark es as "beta" in the switcher |
 | RSK-8 | Overclaiming: forks shown as own work | Medium | High | Only non-fork repos; forks labelled as contributions (DEC-16) |
 
 ## 6. Functional requirements
@@ -63,12 +64,12 @@ repositories; contact links and a privacy statement.
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-01 | The site provides 7 pages: Home, Education, Code, Teaching, Music, Future, Contact. | Must |
-| FR-02 | Every page is available in Kazakh, Russian and English under `/kk/…`, `/ru/…`, `/en/…`. | Must |
+| FR-02 | Every page is available in Kazakh, Russian, English and Spanish under `/kk/…`, `/ru/…`, `/en/…`, `/es/…`. | Must |
 | FR-03 | A language switcher in the header of every page changes the language and keeps the current page. | Must |
 | FR-04 | The chosen language is remembered; the root `/` opens the remembered language, else the browser language, else English. | Should |
 | FR-05 | Home shows a short introduction, the main photo, and three entry points to Code, Teaching and Music. | Must |
 | FR-06 | Education shows KBTU, faculty (SITE), major (Information Systems), year of study, previous school (School No. 76, Almaty) and completed subjects with accurate descriptions. | Must |
-| FR-07 | Code shows project cards (name, what it does, stack, Rodion's role, link only if public and safe). | Must |
+| FR-07 | Code shows Rodion's learning platform "Russian with Rodion" (what it does, features, stack, his role, screenshot without student data); other repositories are not shown (DEC-20). | Must |
 | FR-08 | Teaching shows tutoring experience, statistics with the date they were taken, selected student reviews (first name only) and a link to the live Preply profile. | Must |
 | FR-09 | Music shows guitar clips playable in-page (muted by default, with controls) and links to full videos on YouTube, plus his music taste. | Must |
 | FR-10 | Future shows study and career plans. | Must |
@@ -88,8 +89,8 @@ repositories; contact links and a privacy statement.
 | NFR-04 | Privacy | No phone, address, grades, documents, IDs, or GPS metadata in any published file; other people only with consent. | Checklist + automated EXIF scan of `dist/` |
 | NFR-05 | Performance | Mobile Lighthouse performance ≥ 85; LCP < 2.5 s; CLS < 0.1; initial JS < 200 KB gzip (3D excluded); every file < 10 MB. | Lighthouse, build size report |
 | NFR-06 | Security | HTTPS only (HTTP redirects); security headers (CSP, nosniff, Referrer-Policy); no secrets in the repo; external links use `rel="noopener noreferrer"`. | curl header check, secret scan |
-| NFR-07 | Maintainability | All text in `src/content/{kk,ru,en}`; TypeScript strict; lint passes; adding a page needs no change to the language system. | CI: lint + type-check + tests |
-| NFR-08 | Localization quality | 100% of keys translated in all 3 languages; Kazakh reviewed by a native speaker; UTF-8 and correct `lang`. | Unit test for key parity + review record |
+| NFR-07 | Maintainability | All text in `src/content/{kk,ru,en,es}`; TypeScript strict; lint passes; adding a page needs no change to the language system. | CI: lint + type-check + tests |
+| NFR-08 | Localization quality | 100% of keys translated in all 4 languages; Kazakh and Spanish reviewed by native/fluent speakers; UTF-8 and correct `lang`. | Unit test for key parity + review record |
 | NFR-09 | Compatibility | Works in latest Chrome, Firefox, Safari (WebKit) and on a real phone. | Playwright 3 engines + manual phone check |
 
 ## 8. User stories and acceptance criteria
@@ -103,7 +104,7 @@ achievements, projects, plans and contact quickly, so that I can grade the site 
 without losing my place, so that I can read everything in my language.
 - **AC-03** Given I am on `/en/music`, when I choose Қазақша, then I am on `/kk/music` and all visible text, the `<title>` and `<html lang>` are Kazakh. *(FR-02, FR-03, FR-13)*
 - **AC-04** Given I chose Russian before, when I open `/` later, then I land on `/ru/`. *(FR-04)*
-- **AC-05** Given any page in any language, when the translation test runs, then no key is missing or empty in kk, ru or en. *(NFR-08)*
+- **AC-05** Given any page in any language, when the translation test runs, then no key is missing or empty in kk, ru, en or es. *(NFR-08)*
 
 **US-03 — Learner evaluates the tutor.** As a prospective Russian learner, I want to see Rodion's teaching
 experience and what students say, so that I can decide whether to book a lesson.
@@ -117,7 +118,7 @@ feel for his style.
 
 **US-05 — Recruiter checks skills.** As a classmate or recruiter, I want to see real projects and the technologies
 used, so that I can judge Rodion's skills.
-- **AC-10** Given I open Code, when the page loads, then each project shows what it does, its stack and Rodion's role, and links only to public repositories. *(FR-07)*
+- **AC-10** Given I open Code, when the page loads, then the learning platform shows what it does, its features, its stack and Rodion's role, and no student data is visible. *(FR-07, NFR-04)*
 
 **US-06 — Mobile visitor.** As a visitor on a phone, I want the site to be fast and readable, so that I do not leave.
 - **AC-11** Given a 360 px wide screen, when I scroll any page, then there is no horizontal scroll and the menu is usable by touch. *(NFR-01)*
@@ -142,7 +143,7 @@ my location and other people's data stay private.
 |---|---|---|---|---|
 | B-01 | Scaffold: Vite + React + TS + Router + Tailwind, CI | NFR-07 | Must | 1 |
 | B-02 | i18n core: `/:lang` routes, switcher, remembered language, `lang` + `<title>` | FR-02/03/04/13 | Must | 1 |
-| B-03 | Content files kk/ru/en for all pages + key-parity test | FR-05…11, NFR-08 | Must | 1 |
+| B-03 | Content files kk/ru/en/es for all pages + key-parity test | FR-05…11, NFR-08 | Must | 1 |
 | B-04 | Layout, navigation, footer, skip-link, 404 | FR-01/12, NFR-02/03 | Must | 1 |
 | B-05 | Pages: Home, Education, Code, Teaching, Music, Future, Contact | FR-05…11 | Must | 1 |
 | B-06 | Asset pipeline: resize, WebP/AVIF, strip EXIF; video clips ≤ 4 MB | NFR-04/05 | Must | 1 |
@@ -153,9 +154,9 @@ my location and other people's data stay private.
 | B-11 | Kazakh native review + manual test with another person | NFR-08, T6 | Must | 2 |
 | B-12 | Agentic review and fixes | T7 | Must | 2 |
 | B-13 | Final deploy, tag `v1.0.0`, launch evidence | T8 | Must | 2 |
-| B-14 | Extra language (e.g. German for Preply students) | — | Won't (this release) | — |
+| B-14 | Spanish (`es`) as 4th language: content + review | FR-02, NFR-08 | Should (Rodion's request, DEC-19) | 1 (text), 2 (review) |
 
-**Iteration 1 (Dec 4):** B-01…B-07, a working trilingual site deployed. **Iteration 2 (Dec 5):** B-08…B-13.
+**Iteration 1 (Dec 4):** B-01…B-07, a working multilingual site deployed. **Iteration 2 (Dec 5):** B-08…B-13.
 
 ## 10. Change log after supervision checkpoints
 

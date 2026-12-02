@@ -1,6 +1,6 @@
 # T2 — Privacy and ethical risk assessment
 
-Version 0.1 · 2026-12-03 · Owner: Rodion
+Version 0.2 · 2026-12-03 · Owner: Rodion
 
 ## 1. Classification of personal details
 
@@ -13,8 +13,11 @@ Version 0.1 · 2026-12-03 · Owner: Rodion
 | Face photos of Rodion | public | His own photos, his decision |
 | Tutoring statistics, workplace (Ok-Bolashak) | public | Already public on Preply |
 | Music videos (home interior visible) | public | Rodion's decision; no address, documents or windows with landmarks visible — re-check frames before release |
-| Phone number, home address, personal email | omitted | TSIS forbids; contact via professional links instead |
-| Grades / GPA, ID numbers, documents, certificates as scans | omitted | TSIS forbids |
+| Phone number, home address | omitted | TSIS forbids |
+| Telegram username | public | Rodion's chosen contact channel |
+| Email address | public, protected | Rodion chose to publish it (DEC-21); not in plain HTML or in the repo, assembled in the browser on click to reduce spam scraping |
+| Patronymic (отчество) | omitted | Not needed; transcript screenshot shows it |
+| Grades / GPA, ID numbers, documents, certificates as scans | omitted | TSIS forbids; the transcript screenshot was used only to copy subject names and is not stored or published |
 | GPS location in photo metadata | omitted | Found in 2 photos (IMG_3875, preply.JPG) → stripped automatically |
 | Personal email in git commits | omitted | Replaced with GitHub noreply (DEC-10) |
 | Student names (screenshot sidebar, reviews) | omitted / first name only | They are other people (see §2.5) |
@@ -32,8 +35,9 @@ Version 0.1 · 2026-12-03 · Owner: Rodion
 - **Risk:** publishing others' work: textbook pages in the platform screenshot, album covers in the Spotify screenshot,
   student reviews, songs played in videos, fonts/icons/3D assets.
 - **Controls:** textbook scans cropped/blurred; Spotify screenshot not published (only a text list of artists);
-  reviews quoted briefly with first name, date and a link to the original on Preply; covers credited with song and
-  artist (TODO(rodion)); every external asset listed in `CREDITS.md` with its license.
+  reviews quoted briefly with first name, date and a link to the original on Preply; the guitar videos are **covers**:
+  each clip is credited with song and original artist, clips are short (15–20 s), full versions live on YouTube where
+  Content ID handles rights; every external asset listed in `CREDITS.md` with its license.
 
 ### 2.3 False claims
 - **Risk:** AI-generated text invents achievements, inflates skills, or shows forks as own projects;
@@ -67,8 +71,8 @@ Version 0.1 · 2026-12-03 · Owner: Rodion
   report or `04_Demo.txt` (TSIS forbids submitting them); FTP password only in the FTP client, never in files.
 
 ## 3. Contact method
-Professional links only (GitHub, Preply, and any Rodion adds such as LinkedIn or a Telegram username). No phone, no home
-address, no personal email in plain text. If an email is needed, a separate alias address is used.
+Telegram (`t.me/V7qq1`), email (revealed on click, not in plain HTML — DEC-21) and the Preply profile. No phone, no home
+address. Recommendation to Rodion: a separate address for the site would keep the main inbox free of spam.
 
 ## 4. Privacy statement (draft for the Contact page)
 > This site has no cookies, analytics or trackers and does not collect any data. Your language choice is saved only in

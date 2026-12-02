@@ -1,6 +1,6 @@
 # Rodion Personal Website
 
-A trilingual (Қазақша · Русский · English) personal website built through a documented, AI-assisted
+A multilingual (Қазақша · Русский · English · Español) personal website built through a documented, AI-assisted
 ("vibe-coding") engineering process for the KBTU **Software Engineering — TSIS #01** assignment.
 
 > **Status:** 🟡 Phase 0 done (setup & planning). Next: requirements (T1) and content/privacy review (T2).
@@ -9,7 +9,7 @@ A trilingual (Қазақша · Русский · English) personal website buil
 ## What this is
 
 - A personal site about education (KBTU), studies, interests, achievements, projects and future plans
-- Fully available in **Kazakh, Russian and English**, desktop and mobile
+- Fully available in **Kazakh, Russian, English and Spanish**, desktop and mobile
 - Dark, cinematic look: a lazy-loaded 3D hero (React Three Fiber) and motion that respects `prefers-reduced-motion`
 - Deployed as static files to **InfinityFree** over HTTPS
 - Every step is traceable: requirements → design → code → tests → AI review → launch

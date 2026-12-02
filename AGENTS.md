@@ -12,7 +12,7 @@ achievements, extracurricular activities, projects, future plans, and contact li
 The grade depends as much on **traceable engineering evidence** as on the site itself. Every change must be
 traceable: requirement → design → code → test → review → deployment.
 
-**In scope:** static multi-route site, three languages (kk / ru / en), responsive desktop + mobile, a dark cinematic
+**In scope:** static multi-route site, four languages (kk / ru / en / es), responsive desktop + mobile, a dark cinematic
 look with a lazy-loaded 3D hero and scroll/page animations, contact form with validation, automated tests.
 
 **Out of scope (deliberate exclusions):** authentication / login pages (TSIS gives no credit for cosmetic login and it
@@ -22,8 +22,9 @@ adds attack surface), databases, CMS, server-side Node.js, paid services, analyt
 
 1. **Hosting = InfinityFree** (Apache + PHP, *no Node runtime*). The build output (`dist/`) must be plain static files
    uploaded to `htdocs/`. Deep links work through `public/.htaccess` (SPA fallback + HTTPS redirect + security headers).
-2. **Three complete languages: Kazakh (`kk`), Russian (`ru`), English (`en`).** Every visible string — content,
-   navigation, buttons, form validation messages, page `<title>` and meta description — exists in all three.
+2. **Four complete languages: Kazakh (`kk`), Russian (`ru`), English (`en`), Spanish (`es`).** kk/ru/en are required by
+   TSIS, es was added by Rodion (DEC-19). Every visible string — content, navigation, buttons, form validation messages,
+   page `<title>` and meta description — exists in all four.
    A missing key is a failing test, not a warning.
 3. **UTF-8 everywhere** and the correct `lang` attribute on `<html>` for the active language.
    Kazakh letters (ә ғ қ ң ө ұ ү һ і) must render on the deployed site.
@@ -41,11 +42,11 @@ adds attack surface), databases, CMS, server-side Node.js, paid services, analyt
 |---|---|
 | UI | React 19 + TypeScript |
 | Build | Vite (static output in `dist/`) |
-| Routing | React Router, language as first path segment: `/kk/…`, `/ru/…`, `/en/…` |
+| Routing | React Router, language as first path segment: `/kk/…`, `/ru/…`, `/en/…`, `/es/…` |
 | 3D | Three.js via React Three Fiber (`@react-three/fiber`) + `@react-three/drei`, **lazy-loaded** |
 | Motion | Motion (`motion/react`) for UI & route transitions; GSAP + ScrollTrigger only where scroll-scrubbed timelines need it |
 | Styling | Tailwind CSS v4 + CSS custom properties for design tokens (dark theme) |
-| i18n | Content dictionaries in `src/content/{kk,ru,en}.ts` behind one typed `t()` helper |
+| i18n | Content dictionaries in `src/content/{kk,ru,en,es}.ts` behind one typed `t()` helper |
 | Tests | Vitest + React Testing Library (unit), Playwright + `@axe-core/playwright` (e2e, a11y), Lighthouse |
 | Quality | ESLint + Prettier, GitHub Actions CI (lint → test → build) |
 
@@ -67,7 +68,7 @@ docs/
             design/ (sitemap, wireframes, *.mmd UML), traceability.md, test-report.md,
             agentic-review.md, launch.md, reflection.md
 src/ (planned after design approval)
-  content/           ← kk.ts, ru.ts, en.ts — all text lives here, never in components
+  content/           ← kk.ts, ru.ts, en.ts, es.ts — all text lives here, never in components
   components/        ← presentational components
   pages/             ← one file per route
   three/             ← R3F scene(s), lazy-loaded
@@ -130,7 +131,7 @@ skills-lock.json     ← agent skills; restore with `npx skills install`
 ## 8. Acceptance criteria (Definition of Done, from TSIS)
 
 - [ ] Public site opens over **HTTPS** on the InfinityFree subdomain; no broken essential links or missing assets.
-- [ ] Kazakh, Russian and English content is complete, consistent and usable on desktop and mobile.
+- [ ] Kazakh, Russian, English (and Spanish) content is complete, consistent and usable on desktop and mobile.
 - [ ] Language can be switched from every main page without getting lost.
 - [ ] Required content present: home + intro + language selector; education (KBTU, major, high school);
       subjects/portfolio; hobbies, achievements, extracurricular; projects/evidence; future plans;
