@@ -116,3 +116,33 @@ test('Contact: four ways to write, one per colour of the R, and a privacy text t
   await expect(main).not.toContainText('address or grades');
   await expect(main).toContainText('only the school average and the UNT result');
 });
+
+test('Home (log 010): Rodion in eleven keywords, and four keys that lead into the site', async ({ page }) => {
+  await open(page, '/en/');
+  const pile = page.locator('.pile');
+  await expect(pile.getByRole('heading', { name: 'Rodion in eleven words' })).toBeVisible();
+  await expect(pile.locator('.pile-kw > li')).toHaveCount(11);
+  for (const w of ['KBTU', 'UNT 125', '452 lessons', 'React', 'Guitar']) await expect(pile).toContainText(w);
+  const keys = pile.getByRole('navigation', { name: 'Branches' }).getByRole('link');
+  await expect(keys).toHaveCount(4);
+  await keys.filter({ hasText: 'teach' }).click();
+  await expect(page).toHaveURL(/\/en\/teaching(\?.*)?$/);
+});
+
+test('Home with motion: the keys rise and the stickers rain down once the block is scrolled to', async ({
+  page,
+  isMobile,
+}) => {
+  await open(page, '/en/', { motion: true });
+  const pile = page.locator('.pile');
+  await expect(pile).not.toHaveClass(/\bon\b/);
+  await pile.scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, document.querySelector('.pile')!.getBoundingClientRect().top + scrollY));
+  await expect(pile).toHaveClass(/\bon\b/);
+  await expect(pile.locator('.stk.live')).toHaveCount(11, { timeout: 6000 });
+  // every sticker ends on the stage, above the keys
+  await page.waitForTimeout(2500);
+  const top = await pile.locator('.keys').evaluate((el) => el.getBoundingClientRect().top);
+  const boxes = await pile.locator('.stk').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().bottom));
+  for (const b of boxes) expect(b).toBeLessThan(top + (isMobile ? 260 : 8));
+});
