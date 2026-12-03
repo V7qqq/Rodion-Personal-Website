@@ -1,9 +1,9 @@
-import type { AnchorHTMLAttributes, MouseEvent } from 'react';
+import type { AnchorHTMLAttributes, MouseEvent, Ref } from 'react';
 import { Link, useParams } from 'react-router';
 import { DEFAULT_LANG, isLang, slugOf, type Page } from '../i18n/languages';
 import { useNavGo } from './nav-context';
 
-type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: Page };
+type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: Page; ref?: Ref<HTMLAnchorElement> };
 
 /** Internal link that keeps the current language: <AppLink to="music"> → /kk/music. */
 export function AppLink({ to, onClick, ...rest }: Props) {

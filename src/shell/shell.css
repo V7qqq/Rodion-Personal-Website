@@ -1,0 +1,282 @@
+/* Shell styles ported from the approved motion draft (docs/design/prototype/draft-1.html):
+   header, language switcher, Menu button, full-screen menu with photo preview, curtain transition, footer links, 404. */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- header ---------- */
+#hdr {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px var(--pad);
+  pointer-events: none;
+}
+#hdr > * {
+  pointer-events: auto;
+}
+#hdr::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -40px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(3, 4, 10, 0.92), rgba(3, 4, 10, 0.6) 60%, transparent);
+  opacity: var(--hb, 0);
+  transition: opacity 0.4s;
+}
+.brand {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  text-decoration: none;
+  font: 500 1.35rem/1 var(--display);
+  letter-spacing: 0.04em;
+}
+.brand .rmark {
+  height: 34px;
+  width: auto;
+  aspect-ratio: 100/140;
+}
+.brand span {
+  padding-bottom: 5px;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  font: 500 0.95rem/1 var(--display);
+  letter-spacing: 0.05em;
+}
+.langs {
+  display: flex;
+  gap: 2px;
+}
+.langs button {
+  padding: 8px 7px;
+  color: var(--mist);
+  transition: color 0.3s;
+}
+.langs button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.langs button:hover {
+  color: var(--moon);
+}
+#menuBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 10px 6px;
+  font-size: 1.05rem;
+}
+#menuBtn i {
+  display: block;
+  width: 26px;
+  height: 10px;
+  position: relative;
+}
+#menuBtn i::before,
+#menuBtn i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+#menuBtn i::before {
+  top: 0;
+}
+#menuBtn i::after {
+  bottom: 0;
+}
+#menuBtn[aria-expanded='true'] i::before {
+  transform: translateY(4px) rotate(45deg);
+}
+#menuBtn[aria-expanded='true'] i::after {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* ---------- full-screen menu ---------- */
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  padding: 110px var(--pad) 50px;
+  overflow-y: auto;
+  background: rgba(3, 4, 10, 0.94);
+}
+#menu[hidden] {
+  display: none;
+}
+#menu ul {
+  list-style: none;
+  margin: auto 0;
+  padding: 0;
+}
+#menu li {
+  overflow: hidden;
+}
+#menu a {
+  display: inline-block;
+  text-decoration: none;
+  font: 600 clamp(2.6rem, 8.4vh, 6.4rem)/1.02 var(--display);
+  color: var(--moon);
+  transition:
+    color 0.35s,
+    opacity 0.35s;
+}
+#menu a span {
+  display: inline-block;
+}
+#menu a[aria-current='page'] {
+  color: var(--mc);
+}
+#menu ul:hover a {
+  opacity: 0.28;
+}
+#menu ul a:hover,
+#menu ul a:focus-visible {
+  opacity: 1;
+  color: var(--mc);
+}
+#mprev {
+  position: fixed;
+  left: 52vw;
+  top: 0;
+  width: min(620px, 42vw);
+  height: min(420px, 28vw);
+  margin: -210px 0 0;
+  border-radius: 3px;
+  z-index: 61;
+  pointer-events: none;
+  overflow: hidden;
+  background: #05061a;
+  transform: scale(0);
+}
+#mprev i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+#mprev i.on {
+  opacity: 1;
+}
+
+/* ---------- curtain (page transition) ---------- */
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  --cc: #fff;
+}
+#curtain .col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20.2%;
+  background: var(--cc);
+  transform: scaleY(0);
+}
+#curtain .ct {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 clamp(3.4rem, 13vw, 14rem)/1 var(--display);
+  white-space: nowrap;
+}
+#curtain .ct .w {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0;
+}
+#curtain .c {
+  display: inline-block;
+}
+/* while the curtain covers the new page its reveals wait, so they play when it lifts (as in the draft) */
+html.covering.js .rv .ln > span {
+  transform: translateY(108%) !important;
+}
+html.covering.js .fx {
+  opacity: 0 !important;
+}
+
+/* ---------- footer ---------- */
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+/* ---------- 404 ---------- */
+.nf .ptitle {
+  max-width: 12ch;
+}
+.nf .lede {
+  margin-bottom: 6vh;
+}
+.nf .back {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  text-decoration: none;
+  font: 500 clamp(1.6rem, 3.6vw, 3rem)/1.1 var(--display);
+  color: var(--moon);
+}
+.nf .back .u {
+  background: linear-gradient(var(--accent), var(--accent)) 0 100%/0 3px no-repeat;
+  transition: background-size 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nf .back:hover .u,
+.nf .back:focus-visible .u {
+  background-size: 100% 3px;
+}
+.nf .back b {
+  font-weight: 500;
+  color: var(--accent);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nf .back:hover b {
+  transform: translateX(-6px);
+}
+
+/* ---------- phones and touch ---------- */
+@media (max-width: 767px), (pointer: coarse) {
+  #mprev {
+    display: none;
+  }
+  .brand span {
+    display: none;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .langs button {
+    padding: 8px 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #menuBtn i::before,
+  #menuBtn i::after,
+  .nf .back b {
+    transition: none;
+  }
+}

@@ -1,0 +1,380 @@
+/* Home styles ported from the approved motion draft (docs/design/prototype/draft-1.html):
+   preloader, intro, hero (photo, sky, name, tagline, code lanes), teaser and the ink footer with the Telegram sticker. */
+
+/* ---------- preloader: a real 0-100 count of fonts and photos, then the curtain lifts into the intro ---------- */
+#pre {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  background: var(--night);
+  pointer-events: none;
+}
+#pre[hidden] {
+  display: none;
+}
+#pre .num {
+  position: absolute;
+  right: var(--pad);
+  bottom: 3vh;
+  overflow: hidden;
+  font: 600 clamp(5rem, 16vw, 14rem)/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+#pre .num span {
+  display: inline-block;
+}
+#pre .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--moon);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ---------- intro ---------- */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#intro[hidden] {
+  display: none;
+}
+#intro .intro-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+}
+.intro-r {
+  position: relative;
+  height: min(76vh, 118vw);
+  aspect-ratio: 100/140;
+  width: auto;
+}
+.intro-r .ph {
+  opacity: 0;
+}
+.intro-words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font: 500 clamp(1.5rem, 3.6vw, 3.4rem)/1.12 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--mist);
+}
+.intro-words .fl {
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.intro-words span {
+  margin-right: 0.55em;
+}
+.skip-intro {
+  position: absolute;
+  right: var(--pad);
+  bottom: 28px;
+  font: 500 0.95rem var(--display);
+  letter-spacing: 0.06em;
+  color: var(--mist);
+}
+.skip-intro:hover {
+  color: var(--moon);
+}
+
+/* ---------- hero ---------- */
+.home .hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+.home .sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Rodion, out of focus, behind the stars: the focus pulls in when the intro ends */
+.home .me {
+  position: absolute;
+  inset: -4%;
+  background: 72% 32% / cover no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(12px) saturate(0.7);
+  -webkit-mask-image: radial-gradient(55% 70% at 68% 38%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(55% 70% at 68% 38%, #000 25%, transparent 78%);
+}
+.home .hero-copy {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 14vh;
+  text-align: center;
+}
+.home .name {
+  margin: 0;
+  font: 600 clamp(5.6rem, 22vw, 23rem)/0.82 var(--display);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  white-space: nowrap;
+}
+.home .name .cl {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0 0.14em;
+  margin: -0.06em 0 -0.14em;
+} /* room for the round bottoms of O and D */
+.home .name .l {
+  display: inline-block;
+}
+.home .hero-r {
+  height: 1em;
+  width: auto;
+  aspect-ratio: 100/140;
+  margin: 0 -0.045em 0 -0.07em;
+  flex: none;
+}
+.home .tag {
+  margin: 3.2vh auto 0;
+  min-height: 1.3em;
+  font: italic 400 clamp(1.15rem, 2.1vw, 1.7rem)/1.3 var(--text);
+  color: var(--moon);
+  max-width: 30ch;
+}
+
+/* code lanes: four full-width bars, the label in the middle; on hover a bar shrinks to the left into a line,
+   a caret blinks as if waiting for input, then the function types out */
+.home .lanes {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 61%;
+  bottom: 6%;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 8px;
+}
+.home .lane {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--mist);
+}
+.home .lane .tab {
+  position: absolute;
+  inset: 0;
+  background: var(--sc);
+  border-radius: 2px;
+  transform-origin: 0 50%;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.home .lane .tab b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 clamp(1.1rem, 1.7vw, 1.6rem)/1 var(--display);
+  letter-spacing: 0.06em;
+  color: var(--night);
+  white-space: nowrap;
+  transition: opacity 0.25s 0.2s;
+}
+.home .lane.open .tab {
+  transform: scaleX(var(--k, 0.005));
+} /* --k = 5 px / lane width, set by the lanes' fit() */
+.home .lane.open .tab b {
+  opacity: 0;
+  transition-delay: 0s;
+  transition-duration: 0.12s;
+}
+.home .lane:focus-visible {
+  outline-offset: 2px;
+}
+.home .cline {
+  position: relative;
+  margin-left: calc(5px + clamp(14px, 1.6vw, 22px));
+  min-width: 0;
+  font:
+    400 clamp(0.78rem, 1.15vw, 1.05rem)/1.5 ui-monospace,
+    'Cascadia Mono',
+    Consolas,
+    monospace;
+  color: var(--mist);
+  white-space: pre-wrap;
+}
+.home .cline .o {
+  color: var(--moon);
+}
+.home .cline .m,
+.home .cline .n {
+  color: var(--sc);
+}
+.home .cline .s {
+  color: #d9d4ea;
+}
+.home .cline .caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+  background: var(--sc);
+  animation: home-blink 1s steps(1) infinite;
+}
+@keyframes home-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- teaser ---------- */
+.home .teaser {
+  padding: 22vh var(--pad) 16vh;
+  max-width: 1400px;
+}
+.home .teaser a {
+  display: block;
+  text-decoration: none;
+  font: 500 clamp(2.4rem, 6.6vw, 6.4rem)/1 var(--display);
+  letter-spacing: -0.005em;
+}
+.home .teaser a .u {
+  background: linear-gradient(var(--accent), var(--accent)) 0 100%/0 3px no-repeat;
+  transition: background-size 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home .teaser a:hover .u,
+.home .teaser a:focus-visible .u {
+  background-size: 100% 3px;
+}
+
+/* ---------- ink footer ---------- */
+.home .ink {
+  --stk: clamp(110px, 12vw, 170px);
+  position: relative;
+  padding: max(22vh, calc(var(--stk) + 6vh)) var(--pad) 8vh; /* the sticker sits above the word, never on it */
+  overflow: hidden;
+}
+.home .ink-word {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 600 clamp(5rem, 23vw, 24rem)/0.9 var(--display);
+  color: var(--moon);
+  user-select: none;
+  text-decoration: none;
+  pointer-events: none; /* only the letters are the link, not the gaps around them */
+}
+.home .ink-word .g {
+  display: inline-block;
+  text-align: center;
+  transform-origin: 50% 100%;
+  transition: color 0.4s;
+  pointer-events: auto;
+}
+.home .ink-word .g.wob {
+  filter: url(#inkF);
+}
+.home .ink-word .g.ital {
+  font:
+    italic 400 1.08em/0.9 'Instrument Serif',
+    Georgia,
+    serif;
+  color: var(--c-teach);
+}
+.home .ink-word .g.out {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--c-code);
+}
+.home .ink-word .g.lit {
+  font: italic 300 0.9em/0.9 var(--text);
+  color: var(--c-study);
+}
+.home .sticker {
+  position: absolute;
+  right: calc(var(--pad) + 1%);
+  top: 2vh;
+  width: var(--stk);
+  aspect-ratio: 1;
+  display: block;
+  z-index: 2;
+  border-radius: 50%;
+}
+.home .sticker svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.home .sticker .disc {
+  fill: var(--c-play);
+}
+.home .sticker text {
+  font: 600 15px var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--night);
+}
+.home .sticker .ring {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: home-spin 16s linear infinite;
+}
+.home .sticker:hover .ring {
+  animation-duration: 5s;
+}
+@keyframes home-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- phones and touch ---------- */
+@media (max-width: 767px), (pointer: coarse) {
+  .home .lanes {
+    top: 58%;
+    bottom: 5%;
+  }
+  .home .cline {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+  .home .ink {
+    padding-top: 12vh;
+  }
+  .home .sticker {
+    position: relative;
+    right: auto;
+    top: auto;
+    margin: 5vh 0 0 auto;
+  } /* under the word, not over it */
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .sticker .ring,
+  .home .cline .caret {
+    animation: none;
+  }
+  .home .lane .tab,
+  .home .lane .tab b,
+  .home .ink-word .g {
+    transition: none;
+  }
+}
