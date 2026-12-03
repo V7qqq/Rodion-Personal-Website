@@ -32,7 +32,8 @@
 | 008 | 2026-12-04 | implementation + testing | Третий отзыв: Code «экспо-зал» по Warhol, вау-контакты, наклейка (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [008-feedback-3.md](008-feedback-3.md) |
 | 009 | 2026-12-04 | implementation + debugging | Четвёртый отзыв: Code назад, зал для отзывов, наклейка → Контакты, переход «взрыв», фото КБТУ, масштаб, буквы (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [009-feedback-4.md](009-feedback-4.md) |
 | 010 | 2026-12-04 | implementation + testing | Пятый отзыв: «вау» Home — стикеры с ключевыми словами падают на четыре клавиши; первый вариант отклонён (промпты дословно) | Claude Code (desktop) / Claude Opus 5.5 | [010-home-keywords.md](010-home-keywords.md) |
-| 011 | | testing | Автотесты + трассируемость | | |
-| 012 | | debugging | Исправление дефектов | | |
-| 013 | | refactoring | Рефакторинг | | |
-| 014 | | review | Agentic review | | |
+| 011 | 2026-12-04 | implementation + testing | Шестой отзыв: Contact заново — конверт авиапочты, почта первой, Telegram убран (промпт дословно, референсы Awwwards) | Claude Code (desktop) / Claude Opus 5.5 | [011-contact-envelope.md](011-contact-envelope.md) |
+| 012 | | testing | Автотесты + трассируемость | | |
+| 013 | | debugging | Исправление дефектов | | |
+| 014 | | refactoring | Рефакторинг | | |
+| 015 | | review | Agentic review | | |

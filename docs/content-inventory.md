@@ -31,7 +31,7 @@ Every item on the site: where it comes from, who owns it, whether it is publishe
 | C-18 | Future plans: grow as a programmer and as a teacher; become an authority in both | Future | Rodion | public | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-19 | Achievements | Home/Teaching | 452 lessons, 4.9 rating, Professional Tutor badge; **TODO(rodion)**: others (olympiads, hackathons, certificates)? | pending | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-20 | Extracurricular | Education | tutoring at Ok-Bolashak, music; **TODO(rodion)**: clubs / events at KBTU? | pending | ⬜ | ⬜ | ⬜ | ⬜ |
-| C-21 | Contact: Telegram `t.me/V7qq1` + email (email kept out of plain HTML/repo, revealed on click — DEC-21) | Contact | Rodion | public | ⬜ | ⬜ | ⬜ | ⬜ |
+| C-21 | Contact: email (kept out of plain HTML/repo, revealed on click — DEC-21); Telegram removed by Rodion 2026-12-04 (DEC-36) | Contact | Rodion | public | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-22 | Privacy statement | Contact | written for the site; 2026-12-04: the line about grades now matches DEC-31 | public | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-24 | School average 4 (5-point scale) and UNT 125 of 140: reading literacy 10/10, mathematical literacy 9/10, mathematics 48/50, history of Kazakhstan 11/20, informatics 47/50 | Education | Rodion (chat 2026-12-03, screenshot of the UNT result — **not published**) | public (DEC-31) | ✍️ | ✍️ | ✍️ | ✍️ |
 | C-25 | Music story: guitar, sometimes piano, loves singing; started on piano at 12, then guitar; self-taught; "music keeps me going, can't live without it" | Music | Rodion (chat 2026-12-03) | public | ✍️ | ✍️ | ✍️ | ✍️ |
