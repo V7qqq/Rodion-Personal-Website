@@ -128,29 +128,7 @@
   margin-bottom: 4vh;
 }
 
-/* ---------- contact ---------- */
-.inner .clinks {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.inner .clinks li + li {
-  margin-top: 3vh;
-}
-.inner .clinks a {
-  text-decoration: none;
-  font: 600 clamp(1.8rem, calc(4.4 * var(--fvw)), 4.2rem) / 1 var(--display);
-  color: var(--moon);
-  overflow-wrap: anywhere;
-}
-.inner .clinks a.tg {
-  font-size: clamp(2.4rem, calc(7 * var(--fvw)), 7rem);
-  color: var(--accent);
-}
-.inner .clinks a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.5rem;
-}
+/* ---------- contact (the rest is in contact.css) ---------- */
 .inner .mailnote {
   margin: 2vh 0 0;
   color: var(--mist);

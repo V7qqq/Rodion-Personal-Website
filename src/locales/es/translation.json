@@ -261,6 +261,10 @@
     "s3": "Y al final, ganarme una autoridad\nreal en ambos campos."
   },
   "contact": {
+    "lead": "Cuatro formas de escribirme, en los cuatro colores de la R.",
+    "time": "En Kazajistán son las {{time}}",
+    "writeMe": "escríbeme",
+    "email": "Correo",
     "preply": "Perfil en Preply",
     "show": "Mostrar correo",
     "copy": "Copiar",
@@ -268,7 +272,7 @@
     "mailNote": "La dirección se forma en tu navegador solo después del clic, para mantenerla lejos de los bots de spam.",
     "privacyTitle": "Privacidad",
     "privacy1": "Este sitio no te rastrea: sin analíticas ni rastreadores. Tu navegador guarda solo el idioma que elegiste.",
-    "privacy2": "Aquí no hay número de teléfono, dirección ni notas, a propósito.",
+    "privacy2": "Aquí no hay número de teléfono ni dirección, a propósito. De mis notas solo aparecen la media del colegio y el resultado de la UNT, en Educación: decidí publicarlos yo.",
     "privacy3": "Los vídeos se cargan desde YouTube solo después de pulsar reproducir; a partir de ahí se aplica la política de privacidad de YouTube. Las fotos se publican sin metadatos.",
     "privacy4": "Si apareces en este sitio y quieres que retire algo, escríbeme por los enlaces de arriba."
   }

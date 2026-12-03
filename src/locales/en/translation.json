@@ -261,6 +261,10 @@
     "s3": "In the end, earn real\nauthority in both."
   },
   "contact": {
+    "lead": "Four ways to reach me, in the four colours of the R.",
+    "time": "In Kazakhstan it is {{time}} now",
+    "writeMe": "write me",
+    "email": "Email",
     "preply": "Preply profile",
     "show": "Show email",
     "copy": "Copy",
@@ -268,7 +272,7 @@
     "mailNote": "The address is put together in your browser only after the click, to keep it away from spam bots.",
     "privacyTitle": "Privacy",
     "privacy1": "No tracking on this site: no analytics and no trackers. Your browser keeps only your language choice.",
-    "privacy2": "There is no phone number, address or grades here on purpose.",
+    "privacy2": "There is no phone number or address here, on purpose. Of my grades, only the school average and the UNT result are shown, on Education: I chose to publish them.",
     "privacy3": "Videos load from YouTube only after you press play; from then on YouTube's privacy policy applies. Photos are published with their metadata removed.",
     "privacy4": "If you appear on this site and want something removed, write to me through the links above."
   }
