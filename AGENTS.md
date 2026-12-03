@@ -28,7 +28,8 @@ adds attack surface), databases, CMS, server-side Node.js, paid services, analyt
    A missing key is a failing test, not a warning.
 3. **UTF-8 everywhere** and the correct `lang` attribute on `<html>` for the active language.
    Kazakh letters (ә ғ қ ң ө ұ ү һ і) must render on the deployed site.
-4. **No private data.** Never add a phone number, home address, grades/GPA, ID numbers, documents, or photos of
+4. **No private data.** Never add a phone number, home address, grades/GPA (one exception, decided by Rodion: his
+   school average and UNT result on Education, DEC-31), ID numbers, documents, or photos of
    other people without consent. Content is classified in `docs/content-inventory.md`; only items marked `public` ship.
 5. **No fabricated claims.** Never invent facts about Rodion (achievements, subjects, dates, certificates, skills).
    If content is missing, insert `TODO(rodion): <what is needed>` and keep going; a release is blocked while any TODO

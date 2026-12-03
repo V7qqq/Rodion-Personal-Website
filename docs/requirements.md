@@ -42,7 +42,7 @@ repositories; contact links and a privacy statement.
 | CON-1 | Deadline 2026-12-06 23:59:59 (4 days) |
 | CON-2 | InfinityFree free hosting + free subdomain; static files only (no Node runtime); 10 MB per file; nothing paid |
 | CON-3 | Kazakh, Russian, English (required) and Spanish (added) must be complete; translations are drafted with AI and **reviewed by Rodion himself** as TSIS T5 requires (a native speaker's check is a bonus, not a dependency) |
-| CON-4 | Truthful content only; no phone, home address, grades, documents, IDs |
+| CON-4 | Truthful content only; no phone, home address, grades, documents, IDs (exception by Rodion: school average and UNT result, DEC-31) |
 | CON-5 | Individual work; every reused asset licensed and credited |
 
 ## 5. Risks
@@ -86,7 +86,7 @@ repositories; contact links and a privacy statement.
 | NFR-01 | Responsiveness | Layout works without horizontal scroll from 360 px to 1920 px wide. | Playwright at 360, 768, 1280, 1920 |
 | NFR-02 | Usability | Any page is reachable from any other in ≤ 2 clicks; current page and language are visibly marked. | Manual test with another person |
 | NFR-03 | Accessibility | WCAG 2.1 AA: no axe critical/serious violations; text contrast ≥ 4.5:1; full keyboard navigation; alt text on every meaningful image; `prefers-reduced-motion` respected. | axe-core in Playwright, Lighthouse a11y ≥ 95, keyboard walk-through |
-| NFR-04 | Privacy | No phone, address, grades, documents, IDs, or GPS metadata in any published file; other people only with consent. | Checklist + automated EXIF scan of `dist/` |
+| NFR-04 | Privacy | No phone, address, grades (except DEC-31: school average and UNT result, published by Rodion's decision), documents, IDs, or GPS metadata in any published file; other people only with consent. | Checklist + automated EXIF scan of `dist/` |
 | NFR-05 | Performance | Mobile Lighthouse performance ≥ 85; LCP < 2.5 s; CLS < 0.1; initial JS < 200 KB gzip (3D excluded); every file < 10 MB. | Lighthouse, build size report |
 | NFR-06 | Security | HTTPS only (HTTP redirects); security headers (CSP, nosniff, Referrer-Policy); no secrets in the repo; external links use `rel="noopener noreferrer"`. | curl header check, secret scan |
 | NFR-07 | Maintainability | All text in i18next resources `src/locales/{kk,ru,en,es}/translation.json`; TypeScript strict; lint passes; adding a page needs no change to the language system. | CI: lint + type-check + tests |

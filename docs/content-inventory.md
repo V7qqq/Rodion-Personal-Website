@@ -25,14 +25,16 @@ Every item on the site: where it comes from, who owns it, whether it is publishe
 | C-12 | Preply stats snapshot **as of 2026-12-03**: rating 4.9 · 26 reviews · 452 lessons | Teaching | public Preply profile | public (with date + link) | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-13 | Teaching method: Russian through music, literature and culture; 80/20 speaking | Teaching | Preply "About me" (Rodion's own text, rewritten for the site) | public | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-14 | 2–3 student reviews (first name, date) — candidates: Hugo (2026-06-02, 51 lessons), Sue (2026-10-18), Sydney (2026-10-15) | Teaching | Preply reviews; authors = students | public, **first names only**; Rodion picks and copies the text himself | ⬜ | ⬜ | ⬜ | ⬜ |
-| C-15 | Languages: Russian native, English C1, Kazakh A1 | Teaching/Home | Preply profile | public | ⬜ | ⬜ | ⬜ | ⬜ |
-| C-16 | Music: guitar (main), some piano; taste: rock, grunge, the 90s, 70s Pink Floyd | Music | Rodion | public | ⬜ | ⬜ | ⬜ | ⬜ |
-| C-17 | Favourite artists list — candidates from his Spotify: Pink Floyd, Bush, The Goo Goo Dolls, Green Day, John Frusciante, Mineral, The Promise Ring, ночные грузчики, Dolphin, 7раса | Music | Rodion's Spotify (screenshot) | pending — Rodion confirms | ⬜ | ⬜ | ⬜ | ⬜ |
+| C-15 | Languages: Russian native, English C1, Kazakh A1 | — | Preply profile | omitted — removed from Teaching by Rodion on 2026-12-03 | — | — | — | — |
+| C-16 | Music: guitar (main), some piano; taste: rock, grunge, the 90s, 70s Pink Floyd | — | Rodion | replaced by C-25 on 2026-12-03 (genres no longer shown) | ⬜ | ⬜ | ⬜ | ⬜ |
+| C-17 | Favourite artists / top songs (from his Spotify) | — | Rodion's Spotify (screenshot) | omitted — removed by Rodion on 2026-12-03 ("убери инфу с песнями") | — | — | — | — |
 | C-18 | Future plans: grow as a programmer and as a teacher; become an authority in both | Future | Rodion | public | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-19 | Achievements | Home/Teaching | 452 lessons, 4.9 rating, Professional Tutor badge; **TODO(rodion)**: others (olympiads, hackathons, certificates)? | pending | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-20 | Extracurricular | Education | tutoring at Ok-Bolashak, music; **TODO(rodion)**: clubs / events at KBTU? | pending | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-21 | Contact: Telegram `t.me/V7qq1` + email (email kept out of plain HTML/repo, revealed on click — DEC-21) | Contact | Rodion | public | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-22 | Privacy statement | Contact | written for the site | public | ⬜ | ⬜ | ⬜ | ⬜ |
+| C-24 | School average 4 (5-point scale) and UNT 125 of 140: reading literacy 10/10, mathematical literacy 9/10, mathematics 48/50, history of Kazakhstan 11/20, informatics 47/50 | Education | Rodion (chat 2026-12-03, screenshot of the UNT result — **not published**) | public (DEC-31) | ✍️ | ✍️ | ✍️ | ✍️ |
+| C-25 | Music story: guitar, sometimes piano, loves singing; started on piano at 12, then guitar; self-taught; "music keeps me going, can't live without it" | Music | Rodion (chat 2026-12-03) | public | ✍️ | ✍️ | ✍️ | ✍️ |
 | C-23 | UI strings: navigation, buttons, language names, 404, video controls, alt texts, `<title>`, meta descriptions | all | written for the site | public | ⬜ | ⬜ | ⬜ | ⬜ |
 
 ## 1a. Subjects (from transcript, names only)
@@ -71,6 +73,8 @@ pipeline (resize, WebP, metadata stripped) into `public/media/`.
 | M-10 | Spotify screenshot | his playlist | Rodion; album covers © labels | no | omitted (used only as a source for C-17) | — |
 | V-01 | `1 video.MOV` (38 s, 720×1280, 15 MB) | Rodion playing electric guitar at home | Rodion | — | public as clip ≤ 4 MB + full on YouTube | Music |
 | V-02 | `2 video.MOV` (72 s, 720×1280, 27 MB) | Rodion playing electric guitar standing | Rodion | — | public as clip ≤ 4 MB + full on YouTube | Music |
+
+**2026-12-03:** the second (16:9) YouTube video was taken off the Music page by Rodion; one vertical clip stays.
 | V-03 | `3 video.mp4` (181 s, 720×1280, 73 MB) | Rodion playing guitar, close-up | Rodion | — | public as clip ≤ 4 MB + full on YouTube | Music |
 
 **Videos are covers.** Song titles are **not** named on the site (Rodion's decision, DEC-24); captions say "guitar cover".

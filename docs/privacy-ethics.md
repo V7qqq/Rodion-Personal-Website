@@ -18,6 +18,7 @@ Version 0.2 · 2026-12-03 · Owner: Rodion
 | Email address | public, protected | Rodion chose to publish it (DEC-21); not in plain HTML or in the repo, assembled in the browser on click to reduce spam scraping |
 | Patronymic (отчество) | omitted | Not needed; transcript screenshot shows it |
 | Grades / GPA, ID numbers, documents, certificates as scans | omitted | TSIS forbids; the transcript screenshot was used only to copy subject names and is not stored or published |
+| School average (4) and UNT result (125 of 140, five subject scores) | public (DEC-31) | Rodion's own decision on 2026-12-03, after the AI pointed out the TSIS rule and the risk to the grade. Shown as text; the screenshot of the UNT portal is not stored or published. KBTU grades stay omitted |
 | GPS location in photo metadata | omitted | Found in 2 photos (IMG_3875, preply.JPG) → stripped automatically |
 | Personal email in git commits | omitted | Replaced with GitHub noreply (DEC-10) |
 | Student names (screenshot sidebar, reviews) | omitted / first name only | They are other people (see §2.5) |
