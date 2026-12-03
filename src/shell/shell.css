@@ -195,6 +195,42 @@
   background: var(--cc);
   transform: scaleY(0);
 }
+/* tiles (Education): cards with two faces, exercise-book paper on the back and KBTU blue on the front */
+#curtain:not([data-kind='tiles']) .tiles {
+  display: none;
+}
+#curtain .tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--tc, 12), 1fr);
+  grid-template-rows: repeat(var(--tr, 7), 1fr);
+}
+#curtain .tile {
+  position: relative;
+  transform-style: preserve-3d;
+  margin: -0.5px; /* no hairline gaps between the cards */
+}
+#curtain .tile i,
+#curtain .tile b {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+#curtain .tile i {
+  background: var(--cc);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+#curtain .tile.alt i {
+  background: color-mix(in srgb, var(--cc) 94%, #fff);
+}
+#curtain .tile b {
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(rgba(13, 110, 253, 0.22) 1px, transparent 1px) 0 0 / 100% 1.2rem,
+    linear-gradient(90deg, rgba(13, 110, 253, 0.22) 1px, transparent 1px) 0 0 / 1.2rem 100%,
+    #f4f6fb;
+}
 /* sheets (Teaching): three sheets bigger than the screen, so their corners never show while they are turned */
 #curtain .sheet {
   position: absolute;
@@ -216,12 +252,9 @@
   inset: 0;
   overflow: hidden;
 }
-#curtain .crt::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(180deg, rgba(3, 4, 10, 0.1) 0 2px, transparent 2px 4px);
+/* only the Code transition uses this layer; elsewhere its raster showed as stripes over the other curtains */
+#curtain:not([data-kind='crt']) .crt {
+  display: none;
 }
 #curtain .slice {
   position: absolute;
@@ -266,13 +299,14 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font: 600 clamp(3.4rem, 13vw, 14rem)/1 var(--display);
+  font: 600 clamp(3.4rem, calc(13 * var(--fvw)), 14rem)/1 var(--display);
   white-space: nowrap;
 }
 #curtain .ct .w {
   display: block;
   overflow: hidden;
-  padding: 0.06em 0;
+  padding: 0.08em 0 0.26em; /* room for descenders and the taller code glyphs of the Code title */
+  margin-bottom: -0.2em;
 }
 #curtain .c {
   display: inline-block;
@@ -304,7 +338,7 @@ html.covering.js .fx {
   align-items: baseline;
   gap: 0.4em;
   text-decoration: none;
-  font: 500 clamp(1.6rem, 3.6vw, 3rem)/1.1 var(--display);
+  font: 500 clamp(1.6rem, calc(3.6 * var(--fvw)), 3rem)/1.1 var(--display);
   color: var(--moon);
 }
 .nf .back .u {

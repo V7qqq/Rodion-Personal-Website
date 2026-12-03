@@ -6,11 +6,11 @@ import { pageOf } from '../i18n/languages';
 import { NavContext } from './nav-context';
 import { THEME } from './theme';
 import { reducedMotion } from './env';
-import { BUILD, KIND_OF, resetCurtain } from './transitions';
+import { BUILD, KIND_OF, resetCurtain, TILE_MAX } from './transitions';
 
 /* Page transitions ("curtain"): the screen is covered in the colour of the next page with its title, the page is
    swapped while it is covered, then it is uncovered. Each destination has its own way of doing it (transitions.ts):
-   columns from the draft, sheets for Teaching, a switched-off monitor for Code, a record for Music.
+   columns from the draft, flipping cards for Education, sheets for Teaching, a switched-off monitor for Code, a record for Music.
    With reduced motion the page changes at once. Provides NavContext, so every AppLink goes through it. */
 /** Milliseconds since a performance.now() time (called from the navigation handler, not during render). */
 const msSince = (t: number) => performance.now() - t;
@@ -130,6 +130,14 @@ export function PageTransition({ children }: { children: ReactNode }) {
         {[0, 20, 40, 60, 80].map((left) => (
           <div key={left} className="col" style={{ left: `${left}%` }} />
         ))}
+        <div className="tiles">
+          {Array.from({ length: TILE_MAX }, (_, i) => (
+            <div key={i} className="tile">
+              <i />
+              <b />
+            </div>
+          ))}
+        </div>
         {[0, 1, 2].map((i) => (
           <div key={i} className={`sheet s${i}`} />
         ))}
