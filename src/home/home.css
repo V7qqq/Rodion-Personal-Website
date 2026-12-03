@@ -82,7 +82,7 @@
 .skip-intro {
   position: absolute;
   right: var(--pad);
-  bottom: 28px;
+  bottom: 1.75rem;
   font: 500 0.95rem var(--display);
   letter-spacing: 0.06em;
   color: var(--mist);
@@ -96,7 +96,7 @@
   position: relative;
   height: 100vh;
   height: 100svh;
-  min-height: 560px;
+  min-height: 35rem;
   overflow: hidden;
 }
 .home .sky {
@@ -113,7 +113,7 @@
   background: 72% 32% / cover no-repeat;
   opacity: 0;
   pointer-events: none;
-  filter: blur(12px) saturate(0.7);
+  filter: blur(0.75rem) saturate(0.7);
   -webkit-mask-image: radial-gradient(55% 70% at 68% 38%, #000 25%, transparent 78%);
   mask-image: radial-gradient(55% 70% at 68% 38%, #000 25%, transparent 78%);
 }
@@ -167,7 +167,7 @@
   bottom: 6%;
   display: grid;
   grid-template-rows: repeat(4, 1fr);
-  gap: 8px;
+  gap: 0.5rem;
 }
 .home .lane {
   position: relative;
@@ -211,7 +211,7 @@
 }
 .home .cline {
   position: relative;
-  margin-left: calc(5px + clamp(14px, 1.6vw, 22px));
+  margin-left: calc(0.3125rem + clamp(0.875rem, 1.6vw, 1.375rem));
   min-width: 0;
   font:
     400 clamp(0.78rem, 1.15vw, 1.05rem)/1.5 ui-monospace,
@@ -248,7 +248,7 @@
 /* ---------- teaser ---------- */
 .home .teaser {
   padding: 22vh var(--pad) 16vh;
-  max-width: 1400px;
+  max-width: 87.5rem;
 }
 .home .teaser a {
   display: block;
@@ -257,17 +257,17 @@
   letter-spacing: -0.005em;
 }
 .home .teaser a .u {
-  background: linear-gradient(var(--accent), var(--accent)) 0 100%/0 3px no-repeat;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100%/0 0.1875rem no-repeat;
   transition: background-size 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .home .teaser a:hover .u,
 .home .teaser a:focus-visible .u {
-  background-size: 100% 3px;
+  background-size: 100% 0.1875rem;
 }
 
 /* ---------- ink footer ---------- */
 .home .ink {
-  --stk: clamp(110px, 12vw, 170px);
+  --stk: clamp(6.875rem, 12vw, 10.625rem);
   position: relative;
   padding: max(22vh, calc(var(--stk) + 6vh)) var(--pad) 8vh; /* the sticker sits above the word, never on it */
   overflow: hidden;
@@ -328,7 +328,7 @@
   fill: var(--c-play);
 }
 .home .sticker text {
-  font: 600 15px var(--display);
+  font: 600 0.9375rem var(--display);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   fill: var(--night);

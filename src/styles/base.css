@@ -15,7 +15,7 @@
   --glow: #141a44; /* tweened per branch */
   --display: Oswald, 'Arial Narrow', sans-serif;
   --text: Literata, Georgia, serif;
-  --pad: clamp(20px, 4vw, 56px);
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
 }
 *,
 *::before,
@@ -28,6 +28,14 @@ html {
   -webkit-text-size-adjust: 100%;
   scrollbar-gutter: stable;
 } /* no jump when the intro unlocks scrolling */
+/* One composition at every desktop size and browser zoom (DEC-32): from 1024 px up, 1rem is 1/90 of the window width
+   (16 px at 1440), and every size in the CSS is in rem, vw or vh, so zooming or a bigger screen scales the page as a
+   whole instead of rearranging it. Phones and tablets keep the normal 16 px and their own layout. */
+@media (min-width: 1024px) {
+  html {
+    font-size: calc(100vw / 90);
+  }
+}
 body {
   margin: 0;
   font: 400 1.125rem/1.65 var(--text);
@@ -63,19 +71,19 @@ a {
 }
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline-offset: 0.25rem;
 }
 .skip {
   position: fixed;
-  left: 12px;
-  top: -60px;
+  left: 0.75rem;
+  top: -3.75rem;
   z-index: 200;
   background: var(--moon);
   color: var(--night);
-  padding: 8px 14px;
+  padding: 0.5rem 0.875rem;
 }
 .skip:focus {
-  top: 12px;
+  top: 0.75rem;
 }
 .sr {
   position: absolute;
@@ -94,7 +102,7 @@ button {
   padding: 0;
 }
 
-/* ---------- R mark: stem = study, bowl = teach, leg = code; widths are measured from Oswald SemiBold (shapeR) ---------- */
+/* ---------- R mark: stem = study + play, bowl = teach, leg = code; widths are measured from Oswald SemiBold (shapeR) ---------- */
 .rmark {
   display: block;
   overflow: visible;
@@ -105,7 +113,7 @@ button {
   stroke-linejoin: miter;
 }
 .rmark .s1 {
-  stroke: var(--c-study);
+  stroke: url(#rstem) var(--c-study); /* blue above, orange below (ShellDefs) */
   stroke-width: var(--rws, 14);
 }
 .rmark .s2 {
@@ -121,9 +129,9 @@ button {
 .foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 34px;
+  gap: 0.875rem 2.125rem;
   justify-content: space-between;
-  padding: 34px var(--pad) 40px;
+  padding: 2.125rem var(--pad) 2.5rem;
   border-top: 1px solid var(--line);
   color: var(--mist);
   font-size: 0.95rem;
@@ -132,13 +140,13 @@ button {
 .foot a {
   color: var(--moon);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25rem;
 }
 
 /* ---------- inner pages: shared ---------- */
 .inner {
-  padding: 150px var(--pad) 120px;
-  max-width: 1440px;
+  padding: 9.375rem var(--pad) 7.5rem;
+  max-width: 90rem;
 }
 .ptitle {
   margin: 0 0 6vh;
@@ -149,8 +157,9 @@ button {
 .ln {
   display: block;
   overflow: hidden;
-  padding: 0.05em 0 0.14em;
-  margin: -0.05em 0 -0.14em;
+  /* room for descenders (g, у, р, ұ): Oswald's reach below the baseline is about .24em */
+  padding: 0.05em 0 0.26em;
+  margin: -0.05em 0 -0.26em;
 }
 .ln > span {
   display: inline-block;
@@ -177,7 +186,7 @@ button {
 }
 .two {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26.25rem), 1fr));
   gap: 6vh 5vw;
   align-items: start;
 }
@@ -185,13 +194,13 @@ button {
   margin: 0;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0 28px;
+  gap: 0 1.75rem;
   border-top: 1px solid var(--line);
 }
 .facts dt,
 .facts dd {
   margin: 0;
-  padding: 16px 0;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--line);
 }
 .facts dt {
@@ -206,7 +215,7 @@ figure {
   margin: 0;
 }
 figcaption {
-  margin-top: 10px;
+  margin-top: 0.625rem;
   font-size: 0.9rem;
   color: var(--mist);
 }
@@ -214,7 +223,7 @@ figcaption {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
   background: #111;
 }
 /* ---------- cursor: a macOS-style arrow (drawn here, not Apple's artwork); links keep the system hand ---------- */
@@ -244,6 +253,6 @@ summary {
 }
 @media (max-width: 767px) {
   .inner {
-    padding-top: 120px;
+    padding-top: 7.5rem;
   }
 }

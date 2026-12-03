@@ -49,7 +49,8 @@ export function SubjectsWheel({ title, semesters, labels }: Props) {
     let step = 5;
     let alive = true;
     const measure = () => {
-      R = clamp(window.innerHeight * 1.05, 520, 1100);
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1; // fluid root (DEC-32)
+      R = clamp(window.innerHeight * 1.05, 520 * rem, 1100 * rem);
       wrap.style.setProperty('--r', `${R}px`);
       const fs = parseFloat(getComputedStyle(lis[0]!).fontSize) || 30;
       // a line and a bit apart (room for the semester chip); a long name that wraps pushes its neighbours away
