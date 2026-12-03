@@ -54,6 +54,35 @@ export function whenVisible(el: Element, fn: () => void, line = 0.88): () => voi
   };
 }
 
+/** Runs fn once the element can really be seen: the page is not under the transition curtain (html.covering) and
+ *  its .fx block, if any, has faded in. Without this, a photo already on the first screen (the KBTU one on Education)
+ *  played its reveal under the curtain and simply appeared afterwards (Rodion, log 009). Returns the cleanup. */
+export function whenShown(el: Element, fn: () => void): () => void {
+  const root = document.documentElement;
+  const block = el.closest('.fx');
+  let done = false;
+  let mo: MutationObserver | null = null;
+  const check = () => {
+    if (done || root.classList.contains('covering') || (block && !block.classList.contains('in'))) return;
+    done = true;
+    mo?.disconnect();
+    block?.removeEventListener('reveal', check);
+    fn();
+  };
+  if ('MutationObserver' in window) {
+    mo = new MutationObserver(check);
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    if (block) mo.observe(block, { attributes: true, attributeFilter: ['class'] });
+  }
+  block?.addEventListener('reveal', check);
+  check();
+  return () => {
+    done = true;
+    mo?.disconnect();
+    block?.removeEventListener('reveal', check);
+  };
+}
+
 /** Calls fn(true/false) whenever el enters or leaves the screen. Returns the cleanup. */
 export function watchVisible(el: Element, fn: (visible: boolean) => void): () => void {
   if (!('IntersectionObserver' in window)) {

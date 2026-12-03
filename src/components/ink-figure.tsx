@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { media } from '../media';
-import { calm, easeInOut3, easeOut2, touchTier, tween, whenVisible } from './motion-kit';
+import { calm, easeInOut3, easeOut2, touchTier, tween, whenShown, whenVisible } from './motion-kit';
 import './components.css';
 
 type Props = {
@@ -34,7 +34,8 @@ export function InkFigure({ src, width, height, alt, caption, tilt = false, clas
     img.style.clipPath = `circle(0% ${AT})`;
     let stopClip = () => {};
     let stopNoise = () => {};
-    const stopIO = whenVisible(img, () => {
+    let stopShown = () => {};
+    const start = () => {
       wrap.style.filter = `url(#${fid})`;
       stopClip = tween(
         1500,
@@ -44,12 +45,17 @@ export function InkFigure({ src, width, height, alt, caption, tilt = false, clas
           img.style.clipPath = '';
           wrap.style.filter = '';
         },
-        150,
+        350, // its block is still fading in
       );
-      stopNoise = tween(1800, easeOut2, (v) => disp?.setAttribute('scale', (90 * (1 - v)).toFixed(1)), undefined, 150);
+      stopNoise = tween(1800, easeOut2, (v) => disp?.setAttribute('scale', (90 * (1 - v)).toFixed(1)), undefined, 350);
+    };
+    // on the screen, and really visible: not under the page curtain, its block faded in
+    const stopIO = whenVisible(img, () => {
+      stopShown = whenShown(img, start);
     });
     return () => {
       stopIO();
+      stopShown();
       stopClip();
       stopNoise();
       img.style.clipPath = '';
