@@ -8,6 +8,7 @@ import { ScrambleName } from '../components/scramble-name';
 import { TypeTerminal } from '../components/type-terminal';
 import { CURRENT_SEMESTER } from '../components/subjects-data';
 import { BEEBO_URL } from '../components/links';
+import { StageLight } from '../components/stage-light';
 import './pages.css';
 
 /** Code (FR-07, AC-10): the "Russian with Rodion" platform (what it does, features, stack, his role; no link, the
@@ -20,6 +21,7 @@ export function CodePage() {
 
   return (
     <section className="page" data-page="code" ref={root}>
+      <StageLight />
       <div className="inner">
         <RevealTitle text={t('common.nav.code')} />
 

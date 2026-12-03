@@ -1,86 +1,179 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useReveal } from '../motion/use-reveal';
 import { ExternalLink } from '../shell/external-link';
-import { RevealTitle } from '../components/reveal-title';
-import { VelocityMarquee } from '../components/velocity-marquee';
 import { VideoFacade } from '../components/video-facade';
-import { calm, touchTier } from '../components/motion-kit';
+import { StageLight } from '../components/stage-light';
+import { calm, onScrollFrame } from '../components/motion-kit';
 import { VIDEOS } from '../components/links';
+import { fontsReady } from '../shell/env';
 import './pages.css';
+import './music.css';
 
-const GENRES = ['rock', 'grunge', 'nineties', 'floyd'] as const;
-const SONGS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10'] as const;
-/** Song titles and artists stay in their original language; Cyrillic ones are marked lang="ru" for screen readers. */
-const langOf = (s: string) => (/[а-яё]/i.test(s) ? 'ru' : 'en');
+type Disc = 'vinyl' | 'rosette' | 'keys';
+/** Which poster line carries a round ornament, and on which side (after the reference Rodion chose:
+ *  tomomi-shibakusa.com, a poster of huge lines with round badges set into them). */
+const DISCS: Record<number, { kind: Disc; end?: boolean }> = {
+  0: { kind: 'vinyl' },
+  2: { kind: 'rosette', end: true },
+  4: { kind: 'keys' },
+};
 
-/** Music (FR-09 adapted, AC-08/09): guitar and a little piano, taste, the 2026 top-10, and two YouTube videos that
- *  load only after a click. The songs Rodion covers are never named (DEC-24). */
+/** Round ornaments drawn here: a record (it turns), the rosette around a guitar's sound hole, piano keys. */
+function Ornament({ kind }: { kind: Disc }) {
+  return (
+    <svg className={`mu-disc ${kind}`} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      {kind === 'vinyl' && (
+        <g className="spin">
+          <circle cx="50" cy="50" r="49" fill="#0b0a12" />
+          {[44, 39, 34, 29, 24].map((r) => (
+            <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="rgba(255,255,255,.13)" strokeWidth=".8" />
+          ))}
+          <circle cx="50" cy="50" r="17" fill="var(--c-play)" />
+          <path d="M50 36a14 14 0 0 1 14 14" fill="none" stroke="#0b0a12" strokeWidth="2.4" />
+          <circle cx="50" cy="50" r="2.6" fill="#0b0a12" />
+        </g>
+      )}
+      {kind === 'rosette' && (
+        <g>
+          <circle cx="50" cy="50" r="49" fill="var(--c-play)" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#0b0a12" strokeWidth="3" />
+          <circle cx="50" cy="50" r="35" fill="none" stroke="#0b0a12" strokeWidth="1.2" strokeDasharray="2 3" />
+          <circle cx="50" cy="50" r="30" fill="none" stroke="#0b0a12" strokeWidth="3" />
+          <circle cx="50" cy="50" r="24" fill="#0b0a12" />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <rect
+              key={i}
+              x="49"
+              y="26"
+              width="2"
+              height="48"
+              fill="#3a2a14"
+              transform={`rotate(${i * 4 - 10} 50 50)`}
+            />
+          ))}
+        </g>
+      )}
+      {kind === 'keys' && (
+        <g>
+          <clipPath id="mu-keys">
+            <circle cx="50" cy="50" r="49" />
+          </clipPath>
+          <g clipPath="url(#mu-keys)">
+            <rect width="100" height="100" fill="#f6efe2" />
+            {[14, 28, 42, 56, 70, 84].map((x) => (
+              <rect key={x} x={x - 0.6} y="0" width="1.2" height="100" fill="#0b0a12" />
+            ))}
+            {[9, 23, 51, 65, 79].map((x) => (
+              <rect key={x} x={x} y="0" width="9" height="58" rx="1" fill="#0b0a12" />
+            ))}
+          </g>
+          <circle cx="50" cy="50" r="48" fill="none" stroke="var(--c-play)" strokeWidth="3" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/** Music (FR-09 adapted, AC-08/09), redesigned after Rodion's reference: a poster of huge lines lit by the stage
+ *  light under the mouse, round ornaments set into it, lines that drift apart as you scroll; then his own words
+ *  and one YouTube clip that loads only after a click. The poster repeats the story in big type, so it is hidden from
+ *  screen readers and the story below carries the content. The songs he covers are never named (DEC-24). */
 export function MusicPage() {
   const { t } = useTranslation();
   const root = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   useReveal(root);
+  const title = t('common.nav.music');
+  const lines = t('music.poster').split('\n');
 
-  // a soft stage light follows the mouse, once per frame (mouse only, not with reduced motion)
+  // every scroll frame: each line learns where its box is on screen (--rx/--ry), so the light under the mouse lands on
+  // the right letters; and, unless motion is reduced, odd lines drift left and even lines right by a few vw
   useEffect(() => {
-    const s = stage.current;
-    if (!s || calm() || touchTier()) return;
-    let ev: PointerEvent | null = null;
-    let id = 0;
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      ev = e;
-      if (!id)
-        id = requestAnimationFrame(() => {
-          id = 0;
-          if (!ev) return;
-          s.style.setProperty('--mx', `${ev.clientX}px`);
-          s.style.setProperty('--my', `${ev.clientY}px`);
+    const p = root.current;
+    if (!p) return;
+    const rows = [...p.querySelectorAll<HTMLElement>('.mu-row')];
+    const inks = [...p.querySelectorAll<HTMLElement>('.mu-ink')];
+    const drift = !calm();
+    const stop = onScrollFrame(() => {
+      const vh = window.innerHeight;
+      if (drift)
+        rows.forEach((r, i) => {
+          if (i === 0) return; // the title stays put
+          const b = r.getBoundingClientRect();
+          const k = (b.top + b.height / 2 - vh / 2) / vh; // -1 … 1 around the middle of the screen
+          r.style.transform = `translate3d(${(k * (i % 2 ? -5 : 5)).toFixed(2)}vw, 0, 0)`;
         });
+      inks.forEach((n) => {
+        const b = n.getBoundingClientRect();
+        n.style.setProperty('--rx', `${b.left.toFixed(0)}px`);
+        n.style.setProperty('--ry', `${b.top.toFixed(0)}px`);
+      });
+    });
+    // fit: a line wider than the screen (minus room for the drift) gets a smaller font, measured, in any language
+    const fit = () => {
+      const room = document.documentElement.clientWidth * 0.86;
+      rows.forEach((r) => {
+        r.style.fontSize = '';
+        const w = r.querySelector('.mu-line')?.getBoundingClientRect().width ?? 0;
+        if (w > room) r.style.fontSize = `${(parseFloat(getComputedStyle(r).fontSize) * room) / w}px`;
+      });
     };
-    s.addEventListener('pointermove', move);
+    fit();
+    void fontsReady().then(fit);
+    window.addEventListener('resize', fit);
     return () => {
-      s.removeEventListener('pointermove', move);
-      cancelAnimationFrame(id);
+      stop();
+      window.removeEventListener('resize', fit);
+      rows.forEach((r) => {
+        r.style.transform = '';
+        r.style.fontSize = '';
+      });
     };
-  }, []);
+  }, [lines.length]);
 
   return (
-    <section className="page" data-page="music" ref={root}>
-      <div className="inner stage" ref={stage}>
-        <RevealTitle text={t('common.nav.music')} />
-        <p className="lede fx">{t('music.lede')}</p>
-        <div className="fx">
-          <VelocityMarquee items={GENRES.map((g) => t(`music.genres.${g}`))} label={t('music.genresLabel')} />
+    <section className="page mu" data-page="music" ref={root}>
+      <StageLight />
+      <div className="inner">
+        <h1 className="mu-row rv" style={{ '--chars': [...title].length } as CSSProperties}>
+          <span className="mu-echo" aria-hidden="true">
+            {title}
+          </span>
+          <span className="ln">
+            <span className="mu-line">
+              <span className="mu-ink">{title}</span>
+            </span>
+          </span>
+          <span className="mu-echo" aria-hidden="true">
+            {title}
+          </span>
+        </h1>
+        <div className="mu-poster" aria-hidden="true">
+          {lines.map((l, i) => {
+            const disc = DISCS[i];
+            const style = { '--chars': [...l].length + (disc ? 1.4 : 0) } as CSSProperties;
+            return (
+              <div className="mu-row rv" key={i} style={style}>
+                <span className="mu-echo">{l}</span>
+                <span className="ln">
+                  <span className="mu-line">
+                    {disc && !disc.end && <Ornament kind={disc.kind} />}
+                    <span className="mu-ink">{l}</span>
+                    {disc?.end && <Ornament kind={disc.kind} />}
+                  </span>
+                </span>
+                <span className="mu-echo">{l}</span>
+              </div>
+            );
+          })}
         </div>
 
-        <section className="top fx" aria-labelledby="m-top">
-          <h2 id="m-top">{t('music.topTitle')}</h2>
-          <ol>
-            {SONGS.map((s) => {
-              const title = t(`music.songs.${s}.title`);
-              const artist = t(`music.songs.${s}.artist`);
-              return (
-                <li key={s}>
-                  <div>
-                    <b lang={langOf(title)}>{title}</b>
-                    <span className="artist" lang={langOf(artist)}>
-                      {artist}
-                    </span>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          <p>{t('music.topNote')}</p>
-        </section>
-
-        <section aria-labelledby="m-videos">
-          <h2 className="sr" id="m-videos">
-            {t('music.videos.title')}
-          </h2>
-          <div className="vids fx">
+        <div className="mu-body">
+          <p className="mu-story fx">{t('music.story')}</p>
+          <section className="mu-clip fx" aria-labelledby="m-videos">
+            <h2 className="sr" id="m-videos">
+              {t('music.videos.title')}
+            </h2>
             <VideoFacade
               id={VIDEOS.short.id}
               shape="v"
@@ -94,22 +187,9 @@ export function MusicPage() {
                 </>
               }
             />
-            <VideoFacade
-              id={VIDEOS.full.id}
-              shape="h"
-              label={t('music.videos.full')}
-              playLabel={t('music.videos.playFull')}
-              frameTitle={t('music.videos.frameFull')}
-              caption={
-                <>
-                  {t('music.videos.cover')} ·{' '}
-                  <ExternalLink href={VIDEOS.full.url}>{t('music.videos.open')}</ExternalLink>
-                </>
-              }
-            />
-          </div>
-          <p className="note fx">{t('music.videos.note')}</p>
-        </section>
+            <p className="note">{t('music.videos.note')}</p>
+          </section>
+        </div>
       </div>
     </section>
   );

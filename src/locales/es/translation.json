@@ -33,7 +33,7 @@
     },
     "education": {
       "title": "Educación | Rodion",
-      "description": "KBTU, Sistemas de Información, 3.er año; la escuela n.º 76 de Almatý; las asignaturas que he cursado."
+      "description": "KBTU, Sistemas de Información, 3.er año; la escuela n.º 76 de Almatý y mi resultado en la UNT; las asignaturas que he cursado."
     },
     "teaching": {
       "title": "Enseñanza | Rodion",
@@ -45,7 +45,7 @@
     },
     "music": {
       "title": "Música | Rodion",
-      "description": "Guitarra, un poco de piano y rock: vídeos tocando y las canciones que más escucho."
+      "description": "Guitarra, a veces piano y cantar: autodidacta desde los 12, con un vídeo tocando."
     },
     "future": {
       "title": "Futuro | Rodion",
@@ -142,6 +142,19 @@
       "cyber": "Fundamentos de ciberseguridad",
       "business": "Fundamentos empresariales para sistemas de información",
       "negotiations": "Negociaciones y correspondencia comerciales"
+    },
+    "ent": {
+      "title": "La escuela y la UNT",
+      "school": "Terminé la escuela n.º 76 con una nota media de 4 (en la escala escolar de 5 puntos).",
+      "total": "puntos de 140 en la UNT, la Prueba Nacional Unificada para entrar en la universidad en Kazajistán",
+      "listLabel": "Puntos de la UNT por asignatura",
+      "subjects": {
+        "reading": "Comprensión lectora",
+        "mathLit": "Alfabetización matemática",
+        "math": "Matemáticas",
+        "history": "Historia de Kazajistán",
+        "informatics": "Informática"
+      }
     }
   },
   "teaching": {
@@ -173,15 +186,6 @@
     "method": {
       "title": "Cómo enseño",
       "text": "Ruso a través de la música, la literatura y la cultura. La mayor parte de cada clase es conversación."
-    },
-    "langs": {
-      "title": "Idiomas",
-      "ru": "Ruso",
-      "ruLevel": "nativo",
-      "en": "Inglés",
-      "enLevel": "C1",
-      "kk": "Kazajo",
-      "kkLevel": "A1"
     },
     "reviewsTitle": "Qué dicen mis estudiantes",
     "reviews": {
@@ -232,66 +236,13 @@
     "learningTitle": "Estudiando ahora"
   },
   "music": {
-    "lede": "Guitarra y un poco de piano. Mi gusto es sencillo: le encanta el rock.",
-    "genres": {
-      "rock": "Rock",
-      "grunge": "Grunge",
-      "nineties": "Los 90",
-      "floyd": "Pink Floyd, los 70"
-    },
-    "genresLabel": "Rock, grunge, los noventa, Pink Floyd de los setenta",
-    "topTitle": "En bucle en 2026",
-    "songs": {
-      "s1": {
-        "title": "I Miss You",
-        "artist": "blink-182"
-      },
-      "s2": {
-        "title": "лимб",
-        "artist": "макулатура"
-      },
-      "s3": {
-        "title": "Parking Lot",
-        "artist": "Mineral"
-      },
-      "s4": {
-        "title": "Дверь",
-        "artist": "Dolphin"
-      },
-      "s5": {
-        "title": "нейт диаз",
-        "artist": "макулатура"
-      },
-      "s6": {
-        "title": "Adam's Song",
-        "artist": "blink-182"
-      },
-      "s7": {
-        "title": "Need 2",
-        "artist": "Pinegrove"
-      },
-      "s8": {
-        "title": "Through Glass",
-        "artist": "Stone Sour"
-      },
-      "s9": {
-        "title": "запястья",
-        "artist": "макулатура"
-      },
-      "s10": {
-        "title": "экзистенциальное поражение",
-        "artist": "ночные грузчики"
-      }
-    },
-    "topNote": "Las diez canciones que más escuché este año, de mi Spotify Top Songs 2026. En el top 18 hay tres artistas que vuelven una y otra vez: макулатура, blink-182 y Dolphin.",
+    "poster": "Guitarra\na veces piano\ny cantar\nautodidacta\ndesde los 12",
+    "story": "Empecé con el piano a los 12 y luego me enganché a la guitarra. Todo lo aprendí solo. También me encanta cantar. La música me mantiene con energía: no puedo vivir sin ella.",
     "videos": {
       "title": "Vídeos tocando",
       "short": "Clip corto",
-      "full": "Vídeo completo",
       "playShort": "Reproducir el clip corto en el que toco",
-      "playFull": "Reproducir el vídeo completo en el que toco",
       "frameShort": "Clip corto: toco la guitarra (reproductor de YouTube)",
-      "frameFull": "Vídeo completo: toco la guitarra (reproductor de YouTube)",
       "cover": "Versión a la guitarra",
       "open": "Abrir en YouTube",
       "note": "El reproductor se carga desde YouTube (youtube-nocookie.com) solo después de pulsar reproducir."

@@ -1,0 +1,138 @@
+/* Music, after Rodion's reference (awwwards: welcome page of tomomi-shibakusa.com): a poster of huge condensed lines
+   filled with warm stage colours, round ornaments set into the lines, outlined echoes bleeding off both edges, and a
+   light under the mouse that brightens the letters it passes. Sizes in rem / vw (DEC-32). */
+.mu {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  --lx: 50vw;
+  --ly: 35vh;
+}
+.mu .inner {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ---------- poster ---------- */
+.mu-row {
+  display: grid;
+  /* the echoes may be cut by the screen edge, the line in the middle never is */
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 0.22em;
+  margin: 0;
+  white-space: nowrap;
+  font: 600 min(17vw, calc(86vw / (var(--chars, 6) * 0.58))) / 0.92 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  will-change: transform;
+}
+.mu-echo {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--c-play) 45%, transparent);
+  opacity: 0.55;
+  user-select: none;
+}
+.mu-echo:first-child {
+  justify-self: end;
+}
+.mu-echo:last-child {
+  justify-self: start;
+}
+.mu-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12em;
+}
+/* the light under the mouse (--lx/--ly from StageLight) is moved into each line's own box (--rx/--ry, set on scroll) */
+.mu-ink {
+  padding: 0 0.02em;
+  background:
+    radial-gradient(
+      26rem circle at calc(var(--lx) - var(--rx, 0px)) calc(var(--ly) - var(--ry, 0px)),
+      #fff6e4 0%,
+      rgba(255, 246, 228, 0.55) 30%,
+      rgba(255, 246, 228, 0) 62%
+    ),
+    linear-gradient(105deg, #ffb13b 0%, #ff7a3d 32%, #ff7aac 58%, #ffcf6e 84%, #ffb13b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h1.mu-row .mu-ink {
+  background:
+    radial-gradient(
+      26rem circle at calc(var(--lx) - var(--rx, 0px)) calc(var(--ly) - var(--ry, 0px)),
+      #fff6e4 0%,
+      rgba(255, 246, 228, 0) 60%
+    ),
+    var(--c-play);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* round ornaments, the height of a capital */
+.mu-disc {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  margin-top: -0.1em; /* centred on the capitals, which sit high in the line box */
+}
+.mu-disc .spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mu-spin 7s linear infinite;
+}
+@keyframes mu-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------- story and the clip ---------- */
+.mu-body {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 6vh 6vw;
+  align-items: end;
+  margin-top: 14vh;
+  padding: 0 var(--pad);
+}
+.mu-story {
+  margin: 0;
+  max-width: 30ch;
+  font-size: clamp(1.4rem, 2.6vw, 2.6rem);
+  line-height: 1.4;
+}
+.mu-clip {
+  max-width: 22rem;
+  justify-self: end;
+  width: 100%;
+}
+.mu-clip .note {
+  margin: 2vh 0 0;
+  color: var(--mist);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .mu-row {
+    grid-template-columns: auto;
+    justify-content: center;
+  }
+  .mu-echo {
+    display: none;
+  }
+  .mu-body {
+    grid-template-columns: 1fr;
+  }
+  .mu-clip {
+    justify-self: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mu-disc .spin {
+    animation: none;
+  }
+}

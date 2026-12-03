@@ -6,9 +6,12 @@ import { InkFigure } from '../components/ink-figure';
 import { KbtuFill } from '../components/kbtu-fill';
 import { SubjectsWheel, type Semester } from '../components/subjects-wheel';
 import { SEMESTERS } from '../components/subjects-data';
+import { UntScore } from '../components/unt-score';
+import { StageLight } from '../components/stage-light';
 import './pages.css';
 
-/** Education (FR-06, AC-02): KBTU, SITE, Information Systems, 3rd year; school No. 76; subjects. */
+/** Education (FR-06, AC-02): KBTU, SITE, Information Systems, 3rd year; school No. 76 with its average and the UNT
+ *  result (DEC-31); subjects. */
 export function EducationPage() {
   const { t } = useTranslation();
   const root = useRef<HTMLElement>(null);
@@ -23,6 +26,7 @@ export function EducationPage() {
 
   return (
     <section className="page" data-page="education" ref={root}>
+      <StageLight />
       <div className="inner">
         <RevealTitle text={t('common.nav.education')} />
         <div className="two fx">
@@ -55,6 +59,7 @@ export function EducationPage() {
             tilt
           />
         </div>
+        <UntScore />
         <KbtuFill word={t('education.kbtuWord')} />
         <SubjectsWheel
           title={t('education.subjectsTitle')}

@@ -7,13 +7,14 @@ import { InkFigure } from '../components/ink-figure';
 import { Odometer } from '../components/odometer';
 import { ReviewQuote } from '../components/review-quote';
 import { PREPLY_URL } from '../components/links';
+import { StageLight } from '../components/stage-light';
 import './pages.css';
 
 const STATS = ['rating', 'reviews', 'lessons', 'years'] as const;
 const REVIEWS = ['sue', 'sydney', 'hugo', 'alaya', 'sehwan', 'nicki'] as const;
 
 /** Teaching (FR-08, AC-06, AC-07): Preply numbers with the snapshot date and a live link, where and how Rodion
- *  teaches, his languages, and six short review quotes (first names only, original English). */
+ *  teaches, and six short review quotes (first names only, original English). */
 export function TeachingPage() {
   const { t } = useTranslation();
   const root = useRef<HTMLElement>(null);
@@ -21,6 +22,7 @@ export function TeachingPage() {
 
   return (
     <section className="page" data-page="teaching" ref={root}>
+      <StageLight />
       <div className="inner">
         <RevealTitle text={t('common.nav.teaching')} />
         <p className="lede fx">{t('teaching.lede')}</p>
@@ -67,27 +69,12 @@ export function TeachingPage() {
               </li>
             </ul>
           </section>
-          <div>
-            <section aria-labelledby="t-method">
-              <h2 className="sub2" id="t-method">
-                {t('teaching.method.title')}
-              </h2>
-              <p className="method">{t('teaching.method.text')}</p>
-            </section>
-            <section aria-labelledby="t-langs">
-              <h2 className="sub2" id="t-langs">
-                {t('teaching.langs.title')}
-              </h2>
-              <dl className="tongues">
-                {(['ru', 'en', 'kk'] as const).map((l) => (
-                  <Fragment key={l}>
-                    <dt>{t(`teaching.langs.${l}`)}</dt>
-                    <dd>{t(`teaching.langs.${l}Level`)}</dd>
-                  </Fragment>
-                ))}
-              </dl>
-            </section>
-          </div>
+          <section aria-labelledby="t-method">
+            <h2 className="sub2" id="t-method">
+              {t('teaching.method.title')}
+            </h2>
+            <p className="method">{t('teaching.method.text')}</p>
+          </section>
         </div>
 
         <section className="reviews" aria-labelledby="t-reviews">

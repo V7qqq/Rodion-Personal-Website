@@ -9,3 +9,14 @@ export const SEMESTERS = [
 ] as const;
 
 export const CURRENT_SEMESTER = SEMESTERS[4];
+
+/** UNT (ЕНТ) result, by Rodion's decision to publish it (DEC-31): points per subject and the maximum of each part.
+ *  Names are keys in education.ent.subjects. 10 + 9 + 48 + 11 + 47 = 125 of 140. */
+export const UNT = [
+  { id: 'reading', score: 10, max: 10 },
+  { id: 'mathLit', score: 9, max: 10 },
+  { id: 'math', score: 48, max: 50 },
+  { id: 'history', score: 11, max: 20 },
+  { id: 'informatics', score: 47, max: 50 },
+] as const;
+export const UNT_TOTAL = { score: 125, max: 140 } as const;

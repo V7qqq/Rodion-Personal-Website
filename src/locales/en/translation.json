@@ -33,7 +33,7 @@
     },
     "education": {
       "title": "Education | Rodion",
-      "description": "KBTU, Information Systems, 3rd year; school No. 76 in Almaty; the subjects I have studied."
+      "description": "KBTU, Information Systems, 3rd year; school No. 76 in Almaty, my UNT result; the subjects I have studied."
     },
     "teaching": {
       "title": "Teaching | Rodion",
@@ -45,7 +45,7 @@
     },
     "music": {
       "title": "Music | Rodion",
-      "description": "Guitar, a little piano and rock: videos of me playing and the songs I play most."
+      "description": "Guitar, sometimes piano, and singing: self-taught since 12, with a clip of me playing."
     },
     "future": {
       "title": "Future | Rodion",
@@ -142,6 +142,19 @@
       "cyber": "Cybersecurity Fundamentals",
       "business": "Business Fundamentals for Information Systems",
       "negotiations": "Business Negotiations and Correspondence"
+    },
+    "ent": {
+      "title": "School and the UNT",
+      "school": "I finished school No. 76 with an average grade of 4 (on the 5-point school scale).",
+      "total": "points out of 140 in the UNT, the Unified National Testing taken to enter university in Kazakhstan",
+      "listLabel": "UNT points by subject",
+      "subjects": {
+        "reading": "Reading literacy",
+        "mathLit": "Mathematical literacy",
+        "math": "Mathematics",
+        "history": "History of Kazakhstan",
+        "informatics": "Computer science"
+      }
     }
   },
   "teaching": {
@@ -173,15 +186,6 @@
     "method": {
       "title": "How I teach",
       "text": "Russian through music, literature and culture. Most of each lesson is speaking."
-    },
-    "langs": {
-      "title": "Languages",
-      "ru": "Russian",
-      "ruLevel": "native",
-      "en": "English",
-      "enLevel": "C1",
-      "kk": "Kazakh",
-      "kkLevel": "A1"
     },
     "reviewsTitle": "What students say",
     "reviews": {
@@ -232,66 +236,13 @@
     "learningTitle": "Learning now"
   },
   "music": {
-    "lede": "Guitar, and a little piano. My taste is simple: it loves rock.",
-    "genres": {
-      "rock": "Rock",
-      "grunge": "Grunge",
-      "nineties": "The 90s",
-      "floyd": "Pink Floyd, the 70s"
-    },
-    "genresLabel": "Rock, grunge, the nineties, Pink Floyd from the seventies",
-    "topTitle": "On repeat in 2026",
-    "songs": {
-      "s1": {
-        "title": "I Miss You",
-        "artist": "blink-182"
-      },
-      "s2": {
-        "title": "лимб",
-        "artist": "макулатура"
-      },
-      "s3": {
-        "title": "Parking Lot",
-        "artist": "Mineral"
-      },
-      "s4": {
-        "title": "Дверь",
-        "artist": "Dolphin"
-      },
-      "s5": {
-        "title": "нейт диаз",
-        "artist": "макулатура"
-      },
-      "s6": {
-        "title": "Adam's Song",
-        "artist": "blink-182"
-      },
-      "s7": {
-        "title": "Need 2",
-        "artist": "Pinegrove"
-      },
-      "s8": {
-        "title": "Through Glass",
-        "artist": "Stone Sour"
-      },
-      "s9": {
-        "title": "запястья",
-        "artist": "макулатура"
-      },
-      "s10": {
-        "title": "экзистенциальное поражение",
-        "artist": "ночные грузчики"
-      }
-    },
-    "topNote": "The ten songs I played most this year, from my Spotify Top Songs 2026. In the top 18, three artists come back again and again: макулатура, blink-182 and Dolphin.",
+    "poster": "Guitar\nsometimes piano\nand singing\nself-taught\nsince 12",
+    "story": "I started on the piano at 12, then got hooked on the guitar. I taught myself everything. I also love to sing. Music keeps me going: I can't live without it.",
     "videos": {
       "title": "Videos of me playing",
       "short": "Short clip",
-      "full": "Full video",
       "playShort": "Play the short clip of me playing",
-      "playFull": "Play the full video of me playing",
       "frameShort": "Short clip: me playing guitar (YouTube player)",
-      "frameFull": "Full video: me playing guitar (YouTube player)",
       "cover": "Guitar cover",
       "open": "Open on YouTube",
       "note": "The player loads from YouTube (youtube-nocookie.com) only after you press play."
