@@ -1,4 +1,4 @@
-/* Code: the expo room (CodeExpo). One box seen from its open front: the room fills the screen, so its front edges are
+/* The expo room (ExpoRoom; Teaching reviews). One box seen from its open front: the room fills the screen, so its front edges are
    the screen's edges and the back wall sits P / (P + D) of the screen in size. Thin lines on the edges, a little teal
    light on the back wall, fog towards the front. Transforms only; the planes never change size while scrolling. */
 .expo {
@@ -119,18 +119,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 600 32vh / 1 var(--display);
+  padding: 0 8%;
+  text-align: center;
+  font: 600 18vh / 0.95 var(--display);
   letter-spacing: -0.01em;
   color: var(--accent);
-  white-space: nowrap;
 }
-.ex-title > span {
+.ex-title .pa {
   margin: 0 0.12em;
   color: color-mix(in srgb, var(--accent) 55%, transparent);
   font-weight: 300;
 }
 
-/* ---------- the belt ---------- */
+/* ---------- the belt and its pieces (review cards) ---------- */
 .ex-belt {
   position: absolute;
   left: 0;
@@ -138,75 +139,50 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24vh;
+  gap: 16vh;
   padding: 0 7%;
   will-change: transform;
 }
-.ex-piece {
-  margin: 0;
-  color: var(--moon);
-}
-.ex-img {
-  width: 58%;
-}
-.ex-img.c {
+.ex-card {
+  position: relative;
   width: 50%;
-  align-self: flex-end;
-}
-.ex-img img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 0.375rem solid #f1ece0; /* a mount around the picture, as in a gallery */
+  margin: 0;
+  padding: 7vh 3.4vw 4vh;
+  background: #f1ece0; /* paper */
+  color: var(--night);
   box-shadow: 0 2.5rem 5rem rgba(0, 0, 0, 0.55);
 }
-.ex-img figcaption,
-.ex-card,
-.ex-num {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6vh;
-}
-.ex-img figcaption {
-  margin-top: 2.4vh;
-  max-width: 70%;
-}
-.ex-piece b {
-  font: 600 calc(3.4 * var(--fvw)) / 1 var(--display);
-  letter-spacing: 0.01em;
-}
-.ex-piece span {
-  font: 400 calc(1.6 * var(--fvw)) / 1.35 var(--text);
-  color: var(--mist);
-}
-.ex-card {
+.ex-card:nth-child(even) {
   align-self: flex-end;
-  width: 46%;
-  padding: 4vh 3vw;
-  background: var(--c-code);
+}
+.ex-card:nth-child(3n) {
+  width: 44%;
+  margin-right: 10%;
+  background: var(--accent);
+}
+.ex-card::before {
+  content: '\201C';
+  position: absolute;
+  left: 2.4vw;
+  top: -0.32em;
+  font: 600 calc(12 * var(--fvw)) / 1 var(--display);
+  color: var(--accent);
+}
+.ex-card:nth-child(3n)::before {
   color: var(--night);
 }
-.ex-card b {
-  font-size: calc(5.6 * var(--fvw));
-  line-height: 0.92;
+.ex-card blockquote {
+  margin: 0;
+  font: italic 400 calc(2.7 * var(--fvw)) / 1.4 var(--text);
 }
-.ex-card span {
-  color: color-mix(in srgb, var(--night) 75%, transparent);
-  font-size: calc(1.9 * var(--fvw));
+.ex-card blockquote p {
+  margin: 0;
 }
-.ex-num {
-  width: 40%;
-  margin-left: 6%;
-}
-.ex-num b {
-  font-size: calc(22 * var(--fvw));
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 0.25rem var(--c-code);
-}
-.ex-num span {
-  font-size: calc(2.2 * var(--fvw));
-  color: var(--moon);
+.ex-card figcaption {
+  margin-top: 2.4vh;
+  font: 500 calc(1.5 * var(--fvw)) / 1.2 var(--display);
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--night) 70%, transparent);
 }
 
 .ex-hint {
@@ -226,30 +202,27 @@
     --D: 26vh;
   }
   .ex-title {
-    font-size: 24vw;
+    font-size: 13vw;
   }
   .ex-belt {
     padding: 0 5%;
-    gap: 22vh;
+    gap: 10vh;
   }
-  .ex-img,
-  .ex-img.c,
   .ex-card,
-  .ex-num {
-    width: 90%;
-    margin-left: 0;
+  .ex-card:nth-child(3n) {
+    width: 92%;
+    margin-right: 0;
+    padding: 4.5vh 5vw 3vh;
   }
-  .ex-piece b {
-    font-size: 7vw;
+  .ex-card::before {
+    font-size: 22vw;
+    left: 4vw;
   }
-  .ex-piece span {
-    font-size: 4vw;
+  .ex-card blockquote {
+    font-size: 4.4vw;
   }
-  .ex-card b {
-    font-size: 10vw;
-  }
-  .ex-num b {
-    font-size: 40vw;
+  .ex-card figcaption {
+    font-size: 3.6vw;
   }
   .ex-left span,
   .ex-right span {
@@ -260,9 +233,4 @@
   .ex-hint {
     display: none;
   }
-}
-
-/* the articles under the room: the room already did the big opening */
-.inner.after-expo {
-  padding-top: 14vh;
 }

@@ -188,6 +188,7 @@
       "text": "Russian through music, literature and culture. Most of each lesson is speaking."
     },
     "reviewsTitle": "What students say",
+    "reviewsHint": "Scroll: the reviews ride through the room",
     "reviews": {
       "sue": {
         "quote": "Very responsible and adaptive to the student's needs. Keeps the lessons fun and informative.",
@@ -233,14 +234,7 @@
       "alt": "Beebo Board: a dotted canvas with sticky notes, an arrow and a hand-drawn line",
       "caption": "A board with sticky notes and a sketch."
     },
-    "learningTitle": "Learning now",
-    "expo": {
-      "stack": "React · Vite · Vercel",
-      "features": "Lessons, flashcards, a trainer, a dictionary, grammar and homework",
-      "license": "Open source, Apache-2.0",
-      "commits": "of the commits in Beebo Board are mine",
-      "hint": "Scroll: the exhibits ride through the room"
-    }
+    "learningTitle": "Learning now"
   },
   "music": {
     "poster": "Guitar\npiano\nand singing\nself-taught\nsince 12",

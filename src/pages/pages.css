@@ -152,3 +152,11 @@
     margin-bottom: 0;
   }
 }
+
+/* Teaching: the reviews room sits full-width between two .inner blocks */
+.inner.after-room {
+  padding-top: 8vh;
+}
+.reviews-room {
+  margin-top: 4vh;
+}

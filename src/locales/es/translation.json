@@ -188,6 +188,7 @@
       "text": "Ruso a través de la música, la literatura y la cultura. La mayor parte de cada clase es conversación."
     },
     "reviewsTitle": "Qué dicen mis estudiantes",
+    "reviewsHint": "Desplázate: las reseñas recorren la sala",
     "reviews": {
       "sue": {
         "quote": "Very responsible and adaptive to the student's needs. Keeps the lessons fun and informative.",
@@ -233,14 +234,7 @@
       "alt": "Beebo Board: un lienzo punteado con notas adhesivas, una flecha y una línea a mano alzada",
       "caption": "Una pizarra con notas adhesivas y un boceto."
     },
-    "learningTitle": "Estudiando ahora",
-    "expo": {
-      "stack": "React · Vite · Vercel",
-      "features": "Lecciones, tarjetas, un entrenador, un diccionario, gramática y deberes",
-      "license": "Código abierto, Apache-2.0",
-      "commits": "de los commits de Beebo Board son míos",
-      "hint": "Desplázate: las piezas recorren la sala"
-    }
+    "learningTitle": "Estudiando ahora"
   },
   "music": {
     "poster": "Guitarra\npiano\ny cantar\nautodidacta\ndesde los 12",

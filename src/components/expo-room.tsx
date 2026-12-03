@@ -1,50 +1,29 @@
-import { useEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
-import { media } from '../media';
-import { calm, clamp, onScrollFrame, touchTier } from '../components/motion-kit';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { calm, clamp, onScrollFrame, touchTier } from './motion-kit';
 import { fontsReady } from '../shell/env';
-import './code.css';
+import './expo-room.css';
 
-/** The exhibits that ride through the room: the two projects of the page (decorative; the articles below the room
- *  carry the same content for screen readers). Rendered once per surface, so a piece folds over the room's edges. */
-function Belt() {
-  const { t } = useTranslation();
-  return (
-    <div className="ex-belt" aria-hidden="true">
-      <figure className="ex-piece ex-img a">
-        <img src={media('platform-lesson.webp')} width={1400} height={570} alt="" loading="lazy" decoding="async" />
-        <figcaption>
-          <b>{t('code.projectName')}</b>
-          <span>{t('code.expo.stack')}</span>
-        </figcaption>
-      </figure>
-      <div className="ex-piece ex-card b">
-        <b>{t('code.projectName')}</b>
-        <span>{t('code.expo.features')}</span>
-      </div>
-      <figure className="ex-piece ex-img c">
-        <img src={media('beebo-board.webp')} width={1280} height={800} alt="" loading="lazy" decoding="async" />
-        <figcaption>
-          <b>{t('code.beebo.title')}</b>
-          <span>{t('code.expo.license')}</span>
-        </figcaption>
-      </figure>
-      <div className="ex-piece ex-num d">
-        <b>15</b>
-        <span>{t('code.expo.commits')}</span>
-      </div>
-    </div>
-  );
-}
+type Props = {
+  /** The heading on the back wall (an h1 or h2 element). */
+  title: ReactNode;
+  /** The exhibits. Rendered three times (ceiling, wall, floor); only the wall copy is read by screen readers. */
+  children: ReactNode;
+  /** Words on the side walls (decorative). */
+  left?: string;
+  right?: string;
+  /** "Scroll…" under the room until the belt starts moving (decorative). */
+  hint?: string;
+  className?: string;
+};
 
-/** Code's opening, after the reference Rodion picked (awwwards: "Expo page — Warhol Arts", a dark gallery room where
- *  the artworks ride along the ceiling, down the back wall and over the floor). Here it is plain CSS 3D, no WebGL
- *  (DEC-30): five planes of one box seen from its open front, each with a copy of the same belt of exhibits, shifted
- *  so the belt runs on unbroken from floor to wall to ceiling while the page scrolls. The room stays put (sticky).
- *  Every frame writes three transforms and nothing else. The camera leans a little towards the mouse.
- *  Tiers: reduced motion → no scroll-through, the belt rests with its middle on the back wall; touch → no lean. */
-export function CodeExpo({ title }: { title: string }) {
-  const { t } = useTranslation();
+/** A dark gallery room the exhibits ride through as the page scrolls, after the reference Rodion picked (awwwards:
+ *  "Expo page — Warhol Arts"): over the floor, up the back wall, across the ceiling, folding over the edges.
+ *  Plain CSS 3D, no WebGL (DEC-30): five planes of one box seen from its open front, each with its own copy of the
+ *  belt, shifted to where that plane starts in the unrolled strip, and clipped by the plane. The room stays put
+ *  (sticky) and every scroll frame writes three transforms, nothing else. The camera leans a little to the mouse.
+ *  First on Code (log 008); Rodion moved it to the Teaching reviews (log 009).
+ *  Tiers: reduced motion → the belt rests with its middle on the back wall; touch → no lean. */
+export function ExpoRoom({ title, children, left, right, hint, className }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const room = useRef<HTMLDivElement>(null);
 
@@ -55,7 +34,7 @@ export function CodeExpo({ title }: { title: string }) {
     const belts = ['.ex-ceil', '.ex-wall', '.ex-floor'].map((s) => rm.querySelector<HTMLElement>(`${s} .ex-belt`));
     const [ceil, wall] = [rm.querySelector<HTMLElement>('.ex-ceil'), rm.querySelector<HTMLElement>('.ex-wall')];
     const still = calm();
-    const hint = rm.querySelector<HTMLElement>('.ex-hint');
+    const hintEl = rm.querySelector<HTMLElement>('.ex-hint');
     let shown = true;
     // the strip unrolled: ceiling 0…D (front to back), wall D…D+H, floor D+H…2D+H (back to front)
     let D = 0;
@@ -75,9 +54,9 @@ export function CodeExpo({ title }: { title: string }) {
       const p = clamp((window.scrollY - top) / span, 0, 1);
       place(from + (to - from) * p);
       const show = p <= 0.02; // only on a change: a style write on every frame would restyle the whole room
-      if (hint && show !== shown) {
+      if (hintEl && show !== shown) {
         shown = show;
-        hint.style.opacity = show ? '' : '0';
+        hintEl.style.opacity = show ? '' : '0';
       }
     };
     const measure = () => {
@@ -121,8 +100,7 @@ export function CodeExpo({ title }: { title: string }) {
       ty = (e.clientY / window.innerHeight - 0.5) * -10;
       if (!lean) lean = requestAnimationFrame(step);
     };
-    const leanOn = !still && !touchTier();
-    if (leanOn) window.addEventListener('pointermove', move, { passive: true });
+    if (!still && !touchTier()) window.addEventListener('pointermove', move, { passive: true });
 
     return () => {
       stop();
@@ -134,31 +112,29 @@ export function CodeExpo({ title }: { title: string }) {
   }, []);
 
   return (
-    <div className="expo" ref={box}>
+    <div className={`expo ${className ?? ''}`} ref={box}>
       <div className="ex-room" ref={room}>
-        <div className="ex-s ex-ceil">
-          <Belt />
+        <div className="ex-s ex-ceil" aria-hidden="true">
+          <div className="ex-belt">{children}</div>
         </div>
         <div className="ex-s ex-left" aria-hidden="true">
-          <span>( {t('code.projectName')} )</span>
+          {left && <span>( {left} )</span>}
         </div>
         <div className="ex-s ex-right" aria-hidden="true">
-          <span>( {t('code.beebo.title')} )</span>
+          {right && <span>( {right} )</span>}
         </div>
-        <div className="ex-s ex-floor">
-          <Belt />
+        <div className="ex-s ex-floor" aria-hidden="true">
+          <div className="ex-belt">{children}</div>
         </div>
         <div className="ex-s ex-wall">
-          <h1 className="ex-title">
-            <span aria-hidden="true">( </span>
-            {title}
-            <span aria-hidden="true"> )</span>
-          </h1>
-          <Belt />
+          {title}
+          <div className="ex-belt">{children}</div>
         </div>
-        <p className="ex-hint" aria-hidden="true">
-          {t('code.expo.hint')}
-        </p>
+        {hint && (
+          <p className="ex-hint" aria-hidden="true">
+            {hint}
+          </p>
+        )}
       </div>
     </div>
   );

@@ -188,6 +188,7 @@
       "text": "Русский через музыку, литературу и культуру. Большая часть урока — разговорная практика."
     },
     "reviewsTitle": "Что говорят ученики",
+    "reviewsHint": "Листайте: отзывы едут через зал",
     "reviews": {
       "sue": {
         "quote": "Very responsible and adaptive to the student's needs. Keeps the lessons fun and informative.",
@@ -233,14 +234,7 @@
       "alt": "Beebo Board: холст в точку со стикерами, стрелкой и линией от руки",
       "caption": "Доска со стикерами и наброском."
     },
-    "learningTitle": "Изучаю сейчас",
-    "expo": {
-      "stack": "React · Vite · Vercel",
-      "features": "Уроки, карточки, тренажёр, словарь, грамматика и домашние задания",
-      "license": "Открытый код, Apache-2.0",
-      "commits": "коммитов в Beebo Board — мои",
-      "hint": "Листайте: экспонаты едут через зал"
-    }
+    "learningTitle": "Изучаю сейчас"
   },
   "music": {
     "poster": "Гитара\nпианино\nи песни\nсамоучка\nс 12 лет",
