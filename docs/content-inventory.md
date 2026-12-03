@@ -20,6 +20,7 @@ Every item on the site: where it comes from, who owns it, whether it is publishe
 | C-08 | Course projects (Smart Campus, Task Tracker, Cybersite) | — | public repos | omitted (DEC-20) | — | — | — | — |
 | C-09 | VocalGame | — | repo (private) | omitted (DEC-20) | — | — | — | — |
 | C-10 | Forks (allkaraoke, beebo-board, dpgsim, online-shop) | — | forks of others' repos | omitted unless Rodion contributed (then "contribution", not "my project") | — | — | — | — |
+| C-10a | Beebo Board: Rodion **contributes** (15 commits in `DTravkov/beebo-board`, GitHub API 2026-12-03); screenshot from Rodion | Code | GitHub, README, Rodion | public, as a contribution (DEC-29) | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-11 | Tutoring: Russian tutor 3 years, levels A0–B2; Ok-Bolashak educational centre (Tutor 2022–2025, Professional Tutor 2025–2026); Preply "Professional Tutor" with verified certificate | Teaching | public Preply profile, Rodion | public | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-12 | Preply stats snapshot **as of 2026-12-03**: rating 4.9 · 26 reviews · 452 lessons | Teaching | public Preply profile | public (with date + link) | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-13 | Teaching method: Russian through music, literature and culture; 80/20 speaking | Teaching | Preply "About me" (Rodion's own text, rewritten for the site) | public | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -65,7 +66,8 @@ pipeline (resize, WebP, metadata stripped) into `public/media/`.
 | M-06 | `Gemini_Generated_Image_…jpg` | AI-generated image: "cybersecurity" scene, laptop, beer can | generated with Google Gemini by Rodion | no | public (DEC-13) — **must be labelled "AI-generated image"**; not presented as a real photo | Code |
 | M-07 | `preply.JPG` | Rodion in costume (ushanka, striped shirt), Soviet flag, guitar on the wall; image stored upside down | Rodion (iPhone) | **YES → strip** | public (DEC-12) | Teaching |
 | M-08 | `preply 2.jpg` | Rodion's Preply promo banner "BOSS RODION" (Soviet symbols, "free vodka" joke) | Rodion's own design | no | public (DEC-12), with caption explaining it is a humorous ad | Teaching |
-| M-09 | screenshot of `websiterodion.vercel.app/lesson/2` | Rodion's learning platform | Rodion | no | public **after edits**: blur the student's name in the sidebar; textbook page scans belong to the textbook's publisher → crop or blur | Code / Teaching |
+| M-09 | screenshot of `websiterodion.vercel.app/lesson/2` | Rodion's learning platform | Rodion | no | public **after edits**: blur the student's name in the sidebar; textbook page scans belong to the textbook's publisher → crop or blur. **Done 2026-12-03:** student name and address bar cropped out, no blur (Rodion: nothing confidential, DEC-29) → `platform-lesson.jpg` | Code / Teaching / menu |
+| M-11 | Beebo Board screenshot (1280×800) → `beebo-board.jpg` | the whiteboard app with sample sticky notes | Rodion | no | public (DEC-29) | Code / menu |
 | M-10 | Spotify screenshot | his playlist | Rodion; album covers © labels | no | omitted (used only as a source for C-17) | — |
 | V-01 | `1 video.MOV` (38 s, 720×1280, 15 MB) | Rodion playing electric guitar at home | Rodion | — | public as clip ≤ 4 MB + full on YouTube | Music |
 | V-02 | `2 video.MOV` (72 s, 720×1280, 27 MB) | Rodion playing electric guitar standing | Rodion | — | public as clip ≤ 4 MB + full on YouTube | Music |
