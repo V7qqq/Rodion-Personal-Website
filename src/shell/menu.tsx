@@ -41,7 +41,7 @@ export function Menu({ open, instant, button, onClose }: Props) {
   const nav = useRef<HTMLElement>(null);
   const prev = useRef<HTMLDivElement>(null);
   const was = useRef(false);
-  const fx = useRef<{ enter: (p: Page) => void; leave: () => void } | null>(null);
+  const fx = useRef<{ enter: (p: Page) => void; leave: (now?: boolean) => void } | null>(null);
 
   const circle = (r: number) => {
     const b = button.current?.getBoundingClientRect();
@@ -82,7 +82,7 @@ export function Menu({ open, instant, button, onClose }: Props) {
           });
       }
     } else {
-      fx.current?.leave();
+      fx.current?.leave(true); // the preview goes with the menu, or it lingers over the next page
       if (instant.current || reduce) {
         gsap.killTweensOf(el);
         el.hidden = true;
@@ -174,9 +174,12 @@ export function Menu({ open, instant, button, onClose }: Props) {
           cyc = window.setInterval(() => show(list[++k % list.length] ?? list[0]!), 900);
         gsap.to(box, { scale: 1, rotate: (Math.random() - 0.5) * 8, duration: 0.5, ease: 'expo.out' });
       },
-      leave() {
+      leave(now) {
         clearInterval(cyc);
-        gsap.to(box, { scale: 0, duration: 0.35, ease: 'power2.in' });
+        if (now) {
+          gsap.killTweensOf(box);
+          gsap.set(box, { scale: 0 });
+        } else gsap.to(box, { scale: 0, duration: 0.35, ease: 'power2.in' });
       },
     };
     return () => {
