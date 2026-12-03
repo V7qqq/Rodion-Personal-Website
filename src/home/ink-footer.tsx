@@ -1,15 +1,15 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { gsap } from 'gsap';
 import { AppLink } from '../shell/app-link';
-import { RMark } from '../shell/r-mark';
+import { RStickerArt } from '../components/r-sticker';
 import { fontsReady, reducedMotion, smallOrTouch } from '../shell/env';
 
 /* Ink footer: a giant RODION that leads to Contact. A letter under the cursor changes its ink (another typeface and
    colour) with a wobble of noise that calms down; idle letters change by themselves every 1.5 s, but never while the
    page scrolls. Every letter's width and the word's height are measured once in the plain font and locked, so the
    page never changes height when a letter changes typeface (bug Rodion reported in the draft). Above the word: an
-   orange Telegram sticker with rotating text that leans towards the cursor. */
+   cream Telegram sticker (cream, so the orange foot of the R shows) with rotating text that leans towards the cursor. */
 const WORD = ['R', 'O', 'D', 'I', 'O', 'N'];
 const STY = ['ital', 'out', 'lit'];
 const TELEGRAM = 'https://t.me/V7qq1';
@@ -20,7 +20,6 @@ export function InkFooter() {
   const word = useRef<HTMLAnchorElement>(null);
   const sticker = useRef<HTMLAnchorElement>(null);
   const disp = useRef<SVGFEDisplacementMapElement>(null);
-  const pathId = `stk${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   useEffect(() => {
     const el = box.current;
@@ -188,20 +187,7 @@ export function InkFooter() {
         rel="noopener noreferrer"
         aria-label={t('home.stickerLabel')}
       >
-        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-          <defs>
-            <path id={pathId} d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0" />
-          </defs>
-          <circle className="disc" cx="100" cy="100" r="99" />
-          <g className="ring">
-            <text>
-              <textPath href={`#${pathId}`} textLength="474" lengthAdjust="spacing">
-                {t('home.sticker')}
-              </textPath>
-            </text>
-          </g>
-          <RMark x="76" y="66" width="48" height="67" />
-        </svg>
+        <RStickerArt text={t('home.sticker')} />
       </a>
     </div>
   );

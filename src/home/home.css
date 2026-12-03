@@ -325,7 +325,7 @@
   overflow: visible;
 }
 .home .sticker .disc {
-  fill: var(--c-play);
+  fill: #f1ece0; /* the cream of Contact, where it leads; on orange the orange foot of the R disappeared */
 }
 .home .sticker text {
   font: 600 0.9375rem var(--display);
