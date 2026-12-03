@@ -29,7 +29,8 @@
 | 005 | 2026-12-03 | implementation | T4: первая версия сайта, каркас + 2 агента (промпты дословно) | Claude Code (desktop) / Claude Opus 5.5 + 2 субагента | [005-t4-implementation.md](005-t4-implementation.md) |
 | 006 | 2026-12-03 | implementation + debugging | Отзыв Родиона: правки, Music по референсу, свои переходы, ЕНТ (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [006-feedback-redesign.md](006-feedback-redesign.md) |
 | 007 | 2026-12-04 | debugging + refactoring | Второй отзыв: полосы, масштаб, оптимизация Music, переход Education (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [007-feedback-2.md](007-feedback-2.md) |
-| 008 | | testing | Автотесты + трассируемость | | |
-| 009 | | debugging | Исправление дефектов | | |
-| 010 | | refactoring | Рефакторинг | | |
-| 011 | | review | Agentic review | | |
+| 008 | 2026-12-04 | implementation + testing | Третий отзыв: Code «экспо-зал» по Warhol, вау-контакты, наклейка (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [008-feedback-3.md](008-feedback-3.md) |
+| 009 | | testing | Автотесты + трассируемость | | |
+| 010 | | debugging | Исправление дефектов | | |
+| 011 | | refactoring | Рефакторинг | | |
+| 012 | | review | Agentic review | | |
