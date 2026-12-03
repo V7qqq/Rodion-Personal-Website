@@ -103,37 +103,30 @@ test('Home: the round sticker opens Contact', async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/contact(\?.*)?$/);
 });
 
-test('Contact (log 011): an envelope with the email first, GitHub and Preply as stamps, no Telegram', async ({
-  page,
-}) => {
+test('Contact (log 012): the email first, in the main sentence; GitHub and Preply; no Telegram', async ({ page }) => {
   await open(page, '/en/contact');
   const main = page.locator('main');
-  const env = main.locator('.env');
-  // the email comes first: the show-email button is the first control on the envelope
-  await expect(env.locator('a, button').first()).toHaveText('Show email');
-  const stamps = env.getByRole('list', { name: 'Also find me on' }).getByRole('link');
-  await expect(stamps).toHaveCount(2);
-  await expect(env.locator('a[href^="https://github.com/"]')).toBeVisible();
-  await expect(env.locator('a[href*="preply.com"]')).toBeVisible();
+  // the first control of the page is the email, at the end of "…Write to me here."
+  await expect(main.locator('a, button').first()).toHaveAccessibleName('here: show email');
+  await expect(main.locator('.csay')).toContainText('Write to me here');
+  await expect(main.locator('a[href^="https://github.com/"]')).toBeVisible();
+  await expect(main.locator('a.clearn[href*="preply.com"]')).toBeVisible();
   await expect(main).not.toContainText('Telegram');
   await expect(main.locator('a[href^="https://t.me/"]')).toHaveCount(0);
   await expect(main).toContainText(/In Kazakhstan it is \d\d:\d\d now/);
   await expect(main.getByRole('heading', { name: 'Privacy' })).toBeVisible();
   await expect(main).toContainText('only the school average and the UNT result');
+  // the ring is decoration: hidden from screen readers
+  await expect(main.locator('.cring')).toHaveAttribute('aria-hidden', 'true');
 });
 
-test('Contact with motion: the stamps land and the envelope ends straight, nothing left hidden', async ({ page }) => {
+test('Contact with motion: the rings turn, faster while scrolling, and leave no sideways scroll', async ({ page }) => {
   await open(page, '/en/contact', { motion: true });
-  const env = page.locator('.env-fly');
-  await expect(env).toBeVisible();
-  await expect
-    .poll(
-      () => page.locator('.stamp, .pmark, .env-fly').evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity)),
-      {
-        timeout: 6000,
-      },
-    )
-    .toEqual(['1', '1', '1', '1', '1']);
+  const spin = page.locator('.cring-spin');
+  await expect.poll(() => spin.evaluate((el) => el.style.transform), { timeout: 6000 }).toMatch(/rotate/);
+  const a = await spin.evaluate((el) => el.style.transform);
+  await expect.poll(() => spin.evaluate((el) => el.style.transform)).not.toBe(a);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test('Home (log 010): Rodion in eleven keywords, and four keys that lead into the site', async ({ page }) => {
