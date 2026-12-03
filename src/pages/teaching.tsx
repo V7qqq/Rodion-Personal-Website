@@ -1,12 +1,108 @@
+import { Fragment, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useReveal } from '../motion/use-reveal';
+import { ExternalLink } from '../shell/external-link';
+import { RevealTitle } from '../components/reveal-title';
+import { InkFigure } from '../components/ink-figure';
+import { Odometer } from '../components/odometer';
+import { ReviewQuote } from '../components/review-quote';
+import { PREPLY_URL } from '../components/links';
+import './pages.css';
 
-/** Placeholder from the scaffold; the pages agent fills it from the approved draft and src/locales. */
+const STATS = ['rating', 'reviews', 'lessons', 'years'] as const;
+const REVIEWS = ['sue', 'sydney', 'hugo', 'alaya', 'sehwan', 'nicki'] as const;
+
+/** Teaching (FR-08, AC-06, AC-07): Preply numbers with the snapshot date and a live link, where and how Rodion
+ *  teaches, his languages, and six short review quotes (first names only, original English). */
 export function TeachingPage() {
   const { t } = useTranslation();
+  const root = useRef<HTMLElement>(null);
+  useReveal(root);
+
   return (
-    <section className="page" data-page="teaching">
+    <section className="page" data-page="teaching" ref={root}>
       <div className="inner">
-        <h1 className="ptitle">{t('common.nav.teaching')}</h1>
+        <RevealTitle text={t('common.nav.teaching')} />
+        <p className="lede fx">{t('teaching.lede')}</p>
+        <div className="two fx">
+          <InkFigure
+            src="preply-banner.webp"
+            width={1280}
+            height={720}
+            alt={t('teaching.banner.alt')}
+            caption={t('teaching.banner.caption')}
+            tilt
+          />
+          <div>
+            <dl className="facts">
+              {STATS.map((s) => (
+                <Fragment key={s}>
+                  <dt>
+                    <Odometer value={t(`teaching.stats.${s}Term`)} />
+                  </dt>
+                  <dd>{t(`teaching.stats.${s}`)}</dd>
+                </Fragment>
+              ))}
+            </dl>
+            <p className="asof">
+              {t('teaching.stats.asOf')} <ExternalLink href={PREPLY_URL}>{t('teaching.stats.profile')}</ExternalLink>
+            </p>
+          </div>
+        </div>
+
+        <div className="two tinfo fx">
+          <section aria-labelledby="t-work">
+            <h2 className="sub2" id="t-work">
+              {t('teaching.work.title')}
+            </h2>
+            <ul className="jobs">
+              <li>
+                <b>{t('teaching.work.preply')}</b>
+                <span>{t('teaching.work.preplyRole')}</span>
+              </li>
+              <li>
+                <b>{t('teaching.work.okb')}</b>
+                <span>{t('teaching.work.okbTutor')}</span>
+                <span>{t('teaching.work.okbPro')}</span>
+              </li>
+            </ul>
+          </section>
+          <div>
+            <section aria-labelledby="t-method">
+              <h2 className="sub2" id="t-method">
+                {t('teaching.method.title')}
+              </h2>
+              <p className="method">{t('teaching.method.text')}</p>
+            </section>
+            <section aria-labelledby="t-langs">
+              <h2 className="sub2" id="t-langs">
+                {t('teaching.langs.title')}
+              </h2>
+              <dl className="tongues">
+                {(['ru', 'en', 'kk'] as const).map((l) => (
+                  <Fragment key={l}>
+                    <dt>{t(`teaching.langs.${l}`)}</dt>
+                    <dd>{t(`teaching.langs.${l}Level`)}</dd>
+                  </Fragment>
+                ))}
+              </dl>
+            </section>
+          </div>
+        </div>
+
+        <section className="reviews" aria-labelledby="t-reviews">
+          <RevealTitle as="h2" size="sub" id="t-reviews" text={t('teaching.reviewsTitle')} />
+          <div className="quotes fx">
+            {REVIEWS.map((r) => (
+              <ReviewQuote
+                key={r}
+                quote={t(`teaching.reviews.${r}.quote`)}
+                caption={t(`teaching.reviews.${r}.caption`)}
+              />
+            ))}
+          </div>
+          <p className="qsrc fx">{t('teaching.source')}</p>
+        </section>
       </div>
     </section>
   );

@@ -82,5 +82,236 @@
     "title": "Página no encontrada",
     "text": "En esta dirección no hay nada. Quizá se perdió una letra por el camino.",
     "back": "Volver al inicio"
+  },
+  "education": {
+    "lede": "Universidad Técnica Kazajo-Británica (KBTU), Escuela de TI e Ingeniería (SITE), Sistemas de Información, 3.er año.",
+    "facts": {
+      "kbtuTerm": "KBTU",
+      "kbtu": "Escuela de TI e Ingeniería (SITE), Sistemas de Información, desde 2024",
+      "yearTerm": "3.º",
+      "year": "año; la carrera se imparte en inglés",
+      "schoolTerm": "76",
+      "school": "Antes de la KBTU: escuela secundaria n.º 76, Almaty"
+    },
+    "photos": {
+      "schoolAlt": "Entrada de la escuela secundaria n.º 76 de Almaty",
+      "schoolCaption": "Antes de la KBTU: escuela n.º 76, Almaty.",
+      "kbtuAlt": "Edificio principal de la KBTU en Almaty",
+      "kbtuCaption": "Ahora: KBTU, Sistemas de Información."
+    },
+    "kbtuWord": "KBTU",
+    "subjectsTitle": "Asignaturas",
+    "view": {
+      "label": "Vista de asignaturas",
+      "wheel": "Rueda",
+      "grid": "Cuadrícula"
+    },
+    "now": "ahora",
+    "semesters": {
+      "f24": "Otoño 2024",
+      "s25": "Primavera 2025",
+      "f25": "Otoño 2025",
+      "s26": "Primavera 2026",
+      "f26": "Otoño 2026"
+    },
+    "subjects": {
+      "pp1": "Principios de programación I",
+      "calc1": "Cálculo 1",
+      "linalg": "Álgebra lineal para ingenieros",
+      "ict": "Tecnologías de la información y la comunicación",
+      "history": "Historia de Kazajistán",
+      "english": "Inglés (B2)",
+      "pp2": "Principios de programación II",
+      "discrete": "Estructuras discretas",
+      "calc2": "Cálculo 2",
+      "sociopol": "Módulo sociopolítico",
+      "algo": "Algoritmos y estructuras de datos",
+      "arch": "Arquitectura de sistemas informáticos",
+      "db": "Bases de datos",
+      "stats": "Estadística",
+      "kaz1": "Lengua kazaja 1 (A1)",
+      "pe": "Educación física",
+      "web": "Desarrollo web",
+      "oop": "Programación y diseño orientados a objetos",
+      "infra": "Infraestructura de TI y redes informáticas",
+      "blender": "Modelado 3D poligonal en Blender I",
+      "kaz2": "Lengua kazaja 2 (A2)",
+      "tools": "Herramientas de desarrollo de software",
+      "openSource": "Introducción al código abierto",
+      "fis": "Fundamentos de sistemas de información",
+      "cyber": "Fundamentos de ciberseguridad",
+      "business": "Fundamentos empresariales para sistemas de información",
+      "negotiations": "Negociaciones y correspondencia comerciales"
+    }
+  },
+  "teaching": {
+    "lede": "Enseño ruso en Preply, del nivel A0 al B2.",
+    "banner": {
+      "alt": "«BOSS RODION»: mi banner publicitario para Preply con símbolos soviéticos",
+      "caption": "Mi propio anuncio humorístico para Preply. La broma es intencionada."
+    },
+    "stats": {
+      "ratingTerm": "4,9",
+      "rating": "valoración media",
+      "reviewsTerm": "26",
+      "reviews": "reseñas de estudiantes",
+      "lessonsTerm": "452",
+      "lessons": "clases impartidas",
+      "yearsTerm": "3",
+      "years": "años en Preply",
+      "asOf": "Datos del 3 de diciembre de 2026, de mi perfil público en Preply.",
+      "profile": "Ver mi perfil en Preply"
+    },
+    "work": {
+      "title": "Dónde enseño",
+      "preply": "Preply",
+      "preplyRole": "Professional Tutor, con un certificado verificado por Preply",
+      "okb": "Centro educativo Ok-Bolashak",
+      "okbTutor": "Tutor, 2022–2025",
+      "okbPro": "Tutor profesional, 2025–2026"
+    },
+    "method": {
+      "title": "Cómo enseño",
+      "text": "Ruso a través de la música, la literatura y la cultura. La mayor parte de cada clase es conversación."
+    },
+    "langs": {
+      "title": "Idiomas",
+      "ru": "Ruso",
+      "ruLevel": "nativo",
+      "en": "Inglés",
+      "enLevel": "C1",
+      "kk": "Kazajo",
+      "kkLevel": "A1"
+    },
+    "reviewsTitle": "Qué dicen mis estudiantes",
+    "reviews": {
+      "sue": {
+        "quote": "Very responsible and adaptive to the student's needs. Keeps the lessons fun and informative.",
+        "caption": "Sue, octubre de 2026"
+      },
+      "sydney": {
+        "quote": "He often uses visuals and stories to help reinforce vocab, making new words much easier to remember.",
+        "caption": "Sydney, octubre de 2026"
+      },
+      "hugo": {
+        "quote": "Rodion is a very entertaining, funny and well structured teacher.",
+        "caption": "Hugo, junio de 2026"
+      },
+      "alaya": {
+        "quote": "Rodion is excellent at breaking down various complex rules in Russian.",
+        "caption": "Alaya, agosto de 2026"
+      },
+      "sehwan": {
+        "quote": "Rodion is a very talented and systematic tutor.",
+        "caption": "Sehwan, agosto de 2026"
+      },
+      "nicki": {
+        "quote": "Rodion is a wonderful teacher that makes learning the Russian language feel fun and engaging.",
+        "caption": "Nicki, noviembre de 2026"
+      }
+    },
+    "source": "Citas breves de las reseñas de mis estudiantes en Preply, en su inglés original; solo nombres de pila."
+  },
+  "code": {
+    "projectKicker": "Mi proyecto",
+    "projectName": "Russian with Rodion",
+    "lede": "Una web que hice para mis estudiantes de ruso.",
+    "p1": "Las lecciones siguen el libro de texto A1 «Privet, Rossiya!»: los ejercicios se corrigen en la misma página. A su alrededor: tarjetas de memoria, un entrenador, un diccionario, gramática, reglas de lectura, una ficha del estudiante y deberes.",
+    "p2": "React y Vite, alojada en Vercel. Los estudiantes inician sesión, así que el código y las lecciones no son públicos.",
+    "shotAlt": "Una lección en la plataforma Russian with Rodion: un diálogo en burbujas de chat, un recuadro «Recuerda», un recuadro con un calendario y una respuesta para comprobar",
+    "shotCaption": "Una página de lección: un diálogo, dos recuadros de ayuda y una pregunta con un botón para comprobar.",
+    "beebo": {
+      "kicker": "Contribución de código abierto",
+      "title": "Beebo Board",
+      "p1": "Una pizarra de código abierto para clases particulares, grupos de estudio y pensar en equipo: bocetos, notas e imágenes, hasta ocho personas en una pizarra, sin cuentas y sin rastreo.",
+      "p2": "Contribuyo a ella junto con su autor: 15 de los commits del repositorio principal son míos. Licencia Apache-2.0.",
+      "link": "github.com/V7qqq/beebo-board",
+      "alt": "Beebo Board: un lienzo punteado con notas adhesivas, una flecha y una línea a mano alzada",
+      "caption": "Una pizarra con notas adhesivas y un boceto."
+    },
+    "learningTitle": "Estudiando ahora"
+  },
+  "music": {
+    "lede": "Guitarra y un poco de piano. Mi gusto es sencillo: le encanta el rock.",
+    "genres": {
+      "rock": "Rock",
+      "grunge": "Grunge",
+      "nineties": "Los 90",
+      "floyd": "Pink Floyd, los 70"
+    },
+    "genresLabel": "Rock, grunge, los noventa, Pink Floyd de los setenta",
+    "topTitle": "En bucle en 2026",
+    "songs": {
+      "s1": {
+        "title": "I Miss You",
+        "artist": "blink-182"
+      },
+      "s2": {
+        "title": "лимб",
+        "artist": "макулатура"
+      },
+      "s3": {
+        "title": "Parking Lot",
+        "artist": "Mineral"
+      },
+      "s4": {
+        "title": "Дверь",
+        "artist": "Dolphin"
+      },
+      "s5": {
+        "title": "нейт диаз",
+        "artist": "макулатура"
+      },
+      "s6": {
+        "title": "Adam's Song",
+        "artist": "blink-182"
+      },
+      "s7": {
+        "title": "Need 2",
+        "artist": "Pinegrove"
+      },
+      "s8": {
+        "title": "Through Glass",
+        "artist": "Stone Sour"
+      },
+      "s9": {
+        "title": "запястья",
+        "artist": "макулатура"
+      },
+      "s10": {
+        "title": "экзистенциальное поражение",
+        "artist": "ночные грузчики"
+      }
+    },
+    "topNote": "Las diez canciones que más escuché este año, de mi Spotify Top Songs 2026. En el top 18 hay tres artistas que vuelven una y otra vez: макулатура, blink-182 y Dolphin.",
+    "videos": {
+      "title": "Vídeos tocando",
+      "short": "Clip corto",
+      "full": "Vídeo completo",
+      "playShort": "Reproducir el clip corto en el que toco",
+      "playFull": "Reproducir el vídeo completo en el que toco",
+      "frameShort": "Clip corto: toco la guitarra (reproductor de YouTube)",
+      "frameFull": "Vídeo completo: toco la guitarra (reproductor de YouTube)",
+      "cover": "Versión a la guitarra",
+      "open": "Abrir en YouTube",
+      "note": "El reproductor se carga desde YouTube (youtube-nocookie.com) solo después de pulsar reproducir."
+    }
+  },
+  "future": {
+    "s1": "Ganar experiencia\nen programación.",
+    "s2": "Crecer como profesor.",
+    "s3": "Y al final, ganarme una autoridad\nreal en ambos campos."
+  },
+  "contact": {
+    "preply": "Perfil en Preply",
+    "show": "Mostrar correo",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "mailNote": "La dirección se forma en tu navegador solo después del clic, para mantenerla lejos de los bots de spam.",
+    "privacyTitle": "Privacidad",
+    "privacy1": "Este sitio no te rastrea: sin analíticas ni rastreadores. Tu navegador guarda solo el idioma que elegiste.",
+    "privacy2": "Aquí no hay número de teléfono, dirección ni notas, a propósito.",
+    "privacy3": "Los vídeos se cargan desde YouTube solo después de pulsar reproducir; a partir de ahí se aplica la política de privacidad de YouTube. Las fotos se publican sin metadatos.",
+    "privacy4": "Si apareces en este sitio y quieres que retire algo, escríbeme por los enlaces de arriba."
   }
 }

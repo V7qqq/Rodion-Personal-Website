@@ -82,5 +82,236 @@
     "title": "Page not found",
     "text": "There is no page at this address. Maybe a letter got lost on the way.",
     "back": "Back to home"
+  },
+  "education": {
+    "lede": "Kazakh-British Technical University (KBTU), School of IT and Engineering (SITE), Information Systems, 3rd year.",
+    "facts": {
+      "kbtuTerm": "KBTU",
+      "kbtu": "School of IT and Engineering (SITE), Information Systems, 2024 to now",
+      "yearTerm": "3rd",
+      "year": "year; the programme is taught in English",
+      "schoolTerm": "76",
+      "school": "Before KBTU: secondary school No. 76, Almaty"
+    },
+    "photos": {
+      "schoolAlt": "Entrance of secondary school No. 76 in Almaty",
+      "schoolCaption": "Before KBTU: secondary school No. 76, Almaty.",
+      "kbtuAlt": "Main building of KBTU in Almaty",
+      "kbtuCaption": "Now: KBTU, Information Systems."
+    },
+    "kbtuWord": "KBTU",
+    "subjectsTitle": "Subjects",
+    "view": {
+      "label": "Subjects view",
+      "wheel": "Wheel",
+      "grid": "Grid"
+    },
+    "now": "now",
+    "semesters": {
+      "f24": "Fall 2024",
+      "s25": "Spring 2025",
+      "f25": "Fall 2025",
+      "s26": "Spring 2026",
+      "f26": "Fall 2026"
+    },
+    "subjects": {
+      "pp1": "Programming Principles I",
+      "calc1": "Calculus 1",
+      "linalg": "Linear Algebra for Engineers",
+      "ict": "Information and Communication Technologies",
+      "history": "History of Kazakhstan",
+      "english": "English (B2)",
+      "pp2": "Programming Principles II",
+      "discrete": "Discrete Structures",
+      "calc2": "Calculus 2",
+      "sociopol": "Socio-political module",
+      "algo": "Algorithms and Data Structures",
+      "arch": "Computer Systems Architecture",
+      "db": "Databases",
+      "stats": "Statistics",
+      "kaz1": "Kazakh language 1 (A1)",
+      "pe": "Physical Education",
+      "web": "Web Development",
+      "oop": "Object-Oriented Programming and Design",
+      "infra": "IT Infrastructure and Computer Networks",
+      "blender": "Polygonal 3D Modeling in Blender I",
+      "kaz2": "Kazakh language 2 (A2)",
+      "tools": "Software Development Tools",
+      "openSource": "Introduction to Open Source",
+      "fis": "Fundamentals of Information Systems",
+      "cyber": "Cybersecurity Fundamentals",
+      "business": "Business Fundamentals for Information Systems",
+      "negotiations": "Business Negotiations and Correspondence"
+    }
+  },
+  "teaching": {
+    "lede": "I teach Russian on Preply, from level A0 to B2.",
+    "banner": {
+      "alt": "“BOSS RODION”: my Preply ad banner with Soviet symbols",
+      "caption": "My own humorous ad for Preply. The joke is on purpose."
+    },
+    "stats": {
+      "ratingTerm": "4.9",
+      "rating": "average rating",
+      "reviewsTerm": "26",
+      "reviews": "reviews from students",
+      "lessonsTerm": "452",
+      "lessons": "lessons taught",
+      "yearsTerm": "3",
+      "years": "years on Preply",
+      "asOf": "As of 3 December 2026, from my public Preply profile.",
+      "profile": "See my live profile on Preply"
+    },
+    "work": {
+      "title": "Where I teach",
+      "preply": "Preply",
+      "preplyRole": "Professional Tutor, with a certificate verified by Preply",
+      "okb": "Ok-Bolashak educational centre",
+      "okbTutor": "Tutor, 2022–2025",
+      "okbPro": "Professional Tutor, 2025–2026"
+    },
+    "method": {
+      "title": "How I teach",
+      "text": "Russian through music, literature and culture. Most of each lesson is speaking."
+    },
+    "langs": {
+      "title": "Languages",
+      "ru": "Russian",
+      "ruLevel": "native",
+      "en": "English",
+      "enLevel": "C1",
+      "kk": "Kazakh",
+      "kkLevel": "A1"
+    },
+    "reviewsTitle": "What students say",
+    "reviews": {
+      "sue": {
+        "quote": "Very responsible and adaptive to the student's needs. Keeps the lessons fun and informative.",
+        "caption": "Sue, October 2026"
+      },
+      "sydney": {
+        "quote": "He often uses visuals and stories to help reinforce vocab, making new words much easier to remember.",
+        "caption": "Sydney, October 2026"
+      },
+      "hugo": {
+        "quote": "Rodion is a very entertaining, funny and well structured teacher.",
+        "caption": "Hugo, June 2026"
+      },
+      "alaya": {
+        "quote": "Rodion is excellent at breaking down various complex rules in Russian.",
+        "caption": "Alaya, August 2026"
+      },
+      "sehwan": {
+        "quote": "Rodion is a very talented and systematic tutor.",
+        "caption": "Sehwan, August 2026"
+      },
+      "nicki": {
+        "quote": "Rodion is a wonderful teacher that makes learning the Russian language feel fun and engaging.",
+        "caption": "Nicki, November 2026"
+      }
+    },
+    "source": "Short quotes from my students' reviews on Preply, in their original English; first names only."
+  },
+  "code": {
+    "projectKicker": "My project",
+    "projectName": "Russian with Rodion",
+    "lede": "A website I built for my Russian students.",
+    "p1": "Lessons follow the A1 textbook “Privet, Rossiya!”: exercises are checked right on the page. Around them: flashcards, a trainer, a dictionary, grammar, reading rules, a student file and homework.",
+    "p2": "React and Vite, hosted on Vercel. Students sign in, so the code and the lessons are not public.",
+    "shotAlt": "A lesson on the Russian with Rodion platform: a dialogue in chat bubbles, a Remember box, a calendar box and an answer to check",
+    "shotCaption": "A lesson page: a dialogue, two hint boxes and a question with a Check button.",
+    "beebo": {
+      "kicker": "Open-source contribution",
+      "title": "Beebo Board",
+      "p1": "An open-source whiteboard for tutoring, study groups and thinking together: sketches, notes and images, up to eight people on one board, no accounts and no tracking.",
+      "p2": "I contribute to it together with its author: 15 of the commits in the main repository are mine. Apache-2.0 license.",
+      "link": "github.com/V7qqq/beebo-board",
+      "alt": "Beebo Board: a dotted canvas with sticky notes, an arrow and a hand-drawn line",
+      "caption": "A board with sticky notes and a sketch."
+    },
+    "learningTitle": "Learning now"
+  },
+  "music": {
+    "lede": "Guitar, and a little piano. My taste is simple: it loves rock.",
+    "genres": {
+      "rock": "Rock",
+      "grunge": "Grunge",
+      "nineties": "The 90s",
+      "floyd": "Pink Floyd, the 70s"
+    },
+    "genresLabel": "Rock, grunge, the nineties, Pink Floyd from the seventies",
+    "topTitle": "On repeat in 2026",
+    "songs": {
+      "s1": {
+        "title": "I Miss You",
+        "artist": "blink-182"
+      },
+      "s2": {
+        "title": "лимб",
+        "artist": "макулатура"
+      },
+      "s3": {
+        "title": "Parking Lot",
+        "artist": "Mineral"
+      },
+      "s4": {
+        "title": "Дверь",
+        "artist": "Dolphin"
+      },
+      "s5": {
+        "title": "нейт диаз",
+        "artist": "макулатура"
+      },
+      "s6": {
+        "title": "Adam's Song",
+        "artist": "blink-182"
+      },
+      "s7": {
+        "title": "Need 2",
+        "artist": "Pinegrove"
+      },
+      "s8": {
+        "title": "Through Glass",
+        "artist": "Stone Sour"
+      },
+      "s9": {
+        "title": "запястья",
+        "artist": "макулатура"
+      },
+      "s10": {
+        "title": "экзистенциальное поражение",
+        "artist": "ночные грузчики"
+      }
+    },
+    "topNote": "The ten songs I played most this year, from my Spotify Top Songs 2026. In the top 18, three artists come back again and again: макулатура, blink-182 and Dolphin.",
+    "videos": {
+      "title": "Videos of me playing",
+      "short": "Short clip",
+      "full": "Full video",
+      "playShort": "Play the short clip of me playing",
+      "playFull": "Play the full video of me playing",
+      "frameShort": "Short clip: me playing guitar (YouTube player)",
+      "frameFull": "Full video: me playing guitar (YouTube player)",
+      "cover": "Guitar cover",
+      "open": "Open on YouTube",
+      "note": "The player loads from YouTube (youtube-nocookie.com) only after you press play."
+    }
+  },
+  "future": {
+    "s1": "Build up my experience\nin programming.",
+    "s2": "Grow as a teacher.",
+    "s3": "In the end, earn real\nauthority in both."
+  },
+  "contact": {
+    "preply": "Preply profile",
+    "show": "Show email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "mailNote": "The address is put together in your browser only after the click, to keep it away from spam bots.",
+    "privacyTitle": "Privacy",
+    "privacy1": "No tracking on this site: no analytics and no trackers. Your browser keeps only your language choice.",
+    "privacy2": "There is no phone number, address or grades here on purpose.",
+    "privacy3": "Videos load from YouTube only after you press play; from then on YouTube's privacy policy applies. Photos are published with their metadata removed.",
+    "privacy4": "If you appear on this site and want something removed, write to me through the links above."
   }
 }

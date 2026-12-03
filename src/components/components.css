@@ -1,0 +1,455 @@
+/* Inner-page components, ported from the approved motion draft (docs/design/prototype/draft-1.html).
+   Everything is scoped under .inner so nothing leaks into the shell or the home page. */
+
+/* ---------- titles: shrink for long words, so a long Russian or Kazakh word never runs off a phone ---------- */
+.inner .ptitle {
+  overflow-wrap: break-word;
+}
+.inner .ptitle.fit-page {
+  font-size: min(clamp(4.4rem, 15vw, 15rem), calc((100vw - 2 * var(--pad)) / (var(--chars, 6) * 0.56)));
+}
+.inner .ptitle.fit-sub {
+  font-size: min(clamp(2.6rem, 6vw, 5.6rem), calc((100vw - 2 * var(--pad)) / (var(--chars, 6) * 0.56)));
+  margin: 0;
+}
+
+/* ---------- ink figure + tilt ---------- */
+.inner .inkdefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.inner .has-tilt {
+  perspective: 900px;
+}
+.inner .tl {
+  display: block;
+  position: relative;
+  border-radius: 3px;
+}
+.inner .tl.tilt-on {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.inner .tl .glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(40% 50% at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.75), transparent 70%);
+}
+.inner .tl.tilt-on:hover .glare {
+  opacity: 1;
+}
+
+/* ---------- odometer: each digit is a column 0-9 twice, rolled to its digit ---------- */
+.inner .odo {
+  display: inline-flex;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1;
+  vertical-align: top;
+}
+.inner .odo .col {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.inner .odo .col > span {
+  height: 1em;
+}
+.inner .odo .sep {
+  display: inline-block;
+}
+
+/* ---------- KBTU outline that fills on scroll ---------- */
+.inner .kbtu {
+  position: relative;
+  margin: 12vh 0 8vh;
+  font: 700 clamp(6rem, 30vw, 30rem) / 0.8 var(--display);
+  letter-spacing: -0.02em;
+  user-select: none;
+  white-space: nowrap;
+}
+.inner .kbtu span {
+  display: block;
+}
+.inner .kbtu .o {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+}
+.inner .kbtu .f {
+  position: absolute;
+  inset: 0;
+  color: var(--accent);
+  clip-path: inset(-10% 100% -30% 0);
+}
+
+/* ---------- subjects: wheel or grid ---------- */
+.inner .subhead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 0 0 6vh;
+  position: relative;
+}
+.inner .view {
+  display: flex;
+  gap: 4px;
+  font: 500 1rem var(--display);
+  letter-spacing: 0.06em;
+}
+.inner .view button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--mist);
+  transition:
+    color 0.3s,
+    background-color 0.3s;
+}
+.inner .view button:hover {
+  color: var(--moon);
+}
+.inner .view button[aria-pressed='true'] {
+  color: var(--night);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.inner .wheel {
+  position: relative;
+  height: calc(var(--n, 30) * 9vh + 100vh);
+  margin: -40vh calc(var(--pad) * -1) 0;
+  pointer-events: none;
+}
+.inner .wheel .stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.inner .wheel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.inner .wheel li {
+  position: absolute;
+  left: var(--pad);
+  top: 50%;
+  margin-top: -0.6em;
+  max-width: calc((100vw - 2 * var(--pad)) / 1.18);
+  transform-origin: calc(var(--r, 800px) * -1) 50%;
+  font: 500 clamp(1.4rem, 3.6vw, 3.4rem) / 1.2 var(--display);
+  color: var(--moon);
+  opacity: 0;
+  overflow-wrap: break-word;
+}
+.inner .wheel .t {
+  display: inline-block;
+  transform-origin: 0 60%;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s;
+}
+.inner .wheel li.on .t {
+  transform: scale(1.18);
+  color: var(--accent);
+}
+.inner .wheel i {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: 0.35em;
+  font: 500 0.85rem/1 var(--display);
+  font-style: normal;
+  letter-spacing: 0.06em;
+  padding: 5px 9px;
+  border-radius: 2px;
+  white-space: nowrap;
+  background: rgba(236, 232, 246, 0.1);
+  color: var(--mist);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.inner .wheel li.on i {
+  opacity: 1;
+}
+.inner .sem {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0 22px;
+}
+.inner .sem section {
+  border-top: 2px solid var(--accent);
+  padding-top: 14px;
+  margin-bottom: 34px;
+}
+.inner .sem h3 {
+  margin: 0 0 10px;
+  font: 500 1.35rem var(--display);
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+.inner .sem .nowtag {
+  color: var(--mist);
+  font-size: 1rem;
+}
+.inner .sem ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.inner .sem li {
+  padding: 4px 0;
+  overflow-wrap: break-word;
+}
+
+/* ---------- project name with letter scramble ---------- */
+.inner .proj {
+  font: 600 clamp(3rem, 9vw, 9rem) / 0.95 var(--display);
+  margin: 0 0 4vh;
+  cursor: default;
+  color: var(--moon);
+}
+.inner .proj .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.inner .proj .ch {
+  display: inline-block;
+  min-width: 0.2em;
+}
+
+/* ---------- terminal ---------- */
+.inner .term {
+  background: #050b0c;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 4px;
+  padding: 22px 24px;
+  font:
+    400 0.98rem/1.7 ui-monospace,
+    'Cascadia Mono',
+    Consolas,
+    monospace;
+  color: #bfefea;
+  min-height: 16em;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.inner .term .k {
+  color: var(--accent);
+}
+.inner .caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: inner-blink 1s steps(1) infinite;
+}
+@keyframes inner-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- reviews ---------- */
+.inner .q {
+  margin: 0;
+  border-top: 2px solid var(--accent);
+  padding-top: 18px;
+}
+.inner .q blockquote {
+  margin: 0;
+  font: italic 400 clamp(1.2rem, 1.7vw, 1.5rem) / 1.5 var(--text);
+  color: var(--moon);
+}
+.inner .q blockquote p {
+  margin: 0;
+}
+.inner .q blockquote p::before {
+  content: '\201C';
+}
+.inner .q blockquote p::after {
+  content: '\201D';
+}
+.inner .q figcaption {
+  margin-top: 14px;
+  font: 500 1rem var(--display);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+/* ---------- velocity marquee ---------- */
+.inner .marq {
+  overflow: hidden;
+  margin: 4vh calc(var(--pad) * -1) 10vh;
+  border-block: 1px solid var(--line);
+  padding: 2vh 0;
+}
+.inner .marq .tr {
+  display: flex;
+  width: max-content;
+  animation: inner-marq 26s linear infinite;
+}
+.inner .marq span {
+  font: 600 clamp(3rem, 9vw, 8.5rem) / 1 var(--display);
+  padding-right: 0.6em;
+  white-space: nowrap;
+}
+.inner .marq span:nth-child(odd) {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+.inner .marq span:nth-child(even) {
+  color: var(--accent);
+}
+@keyframes inner-marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- video facades: a vertical Short and a 16:9 video, columns sized so both are the same height ---------- */
+.inner .vbox {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: radial-gradient(80% 60% at 50% 0%, rgba(255, 177, 59, 0.35), transparent 70%), #0b0805;
+}
+.inner .vbox.v {
+  aspect-ratio: 9/16;
+}
+.inner .vbox.h {
+  aspect-ratio: 16/9;
+}
+.inner .vbox iframe,
+.inner .vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.inner .vid {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 12px;
+  text-align: center;
+  font: 500 1.3rem var(--display);
+  letter-spacing: 0.04em;
+  color: var(--moon);
+}
+.inner .vid b {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s;
+}
+.inner .vid b::before {
+  content: '';
+  border-left: 20px solid var(--accent);
+  border-block: 12px solid transparent;
+  margin-left: 6px;
+}
+.inner .vid:hover b,
+.inner .vid:focus-visible b {
+  transform: scale(1.08);
+  background-color: rgba(255, 177, 59, 0.14);
+}
+.inner .vid:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- reading line (Future) ---------- */
+.inner .big {
+  font: 500 clamp(2.4rem, 6.4vw, 6.4rem) / 1.02 var(--display);
+  margin: 0 0 4vh;
+  max-width: 18ch;
+  overflow-wrap: break-word;
+}
+.inner .big-2 {
+  padding-left: 8vw;
+}
+.inner .big-3 {
+  padding-left: 16vw;
+  color: var(--accent);
+}
+.inner .reading .w {
+  opacity: 0.16;
+  transition: opacity 0.5s;
+}
+.inner .reading .w.lit {
+  opacity: 1;
+}
+
+/* ---------- email reveal ---------- */
+.inner .mailrow {
+  margin: 5vh 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px 22px;
+}
+.inner .reveal {
+  font: 500 1.3rem var(--display);
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+  text-decoration: none;
+  color: var(--moon);
+  overflow-wrap: anywhere;
+}
+.inner a.reveal {
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+}
+.inner .copy {
+  font: 500 0.95rem var(--display);
+  letter-spacing: 0.06em;
+  color: var(--mist);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.inner .copy:hover {
+  color: var(--moon);
+}
+
+/* ---------- tiers ---------- */
+@media (max-width: 767px), (pointer: coarse) {
+  .inner .big-2,
+  .inner .big-3 {
+    padding-left: 0;
+  }
+  .inner .vbox.v {
+    max-width: 340px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inner .marq .tr,
+  .inner .caret {
+    animation: none;
+  }
+  .inner .odo .col,
+  .inner .wheel .t,
+  .inner .reading .w {
+    transition: none;
+  }
+}
