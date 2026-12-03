@@ -193,35 +193,48 @@
 
 ## C. Стек сайта (решение DEC-02)
 
-### Vite 🟡
+### Vite 8 ✅ (T4)
 - Сборщик и dev-сервер: мгновенный HMR, `npm run build` → оптимизированная статика в `dist/`, code splitting.
 - **Почему важен для InfinityFree:** результат — обычные файлы, их можно залить в `htdocs/`.
+- В проекте: `npm run build` = `tsc` (проверка типов) + `vite build`; `npm run preview` отдаёт `dist/` как статика
+  (так ближе всего к хостингу). Файлы из `public/` (`.htaccess`, `media/`, `robots.txt`) копируются в `dist/` как есть.
+- Шрифты подключены через `@font-face` в `src/styles/fonts.css`: Vite кладёт их в `dist/assets/` с хешем в имени,
+  поэтому их можно кешировать «навсегда».
 
-### React 19 + TypeScript 🟡
+### React 19 + TypeScript 🟡 → ✅ (T4)
 - Компонентный UI. TypeScript ловит ошибки до запуска, в том числе отсутствующие ключи переводов.
+- `strict` + `noUncheckedIndexedAccess`: доступ `arr[i]` имеет тип «может быть undefined», что ловит ошибки на краях.
+- `StrictMode` в разработке монтирует компоненты дважды: поэтому каждый эффект (GSAP, слушатели, таймеры, rAF)
+  обязан убирать за собой в функции очистки `useEffect`.
 - React 19 умеет рендерить `<title>`/`<meta>` прямо из компонента: метаданные на каждом языке без лишних библиотек.
 
-### React Router 🟡
+### React Router 8 ✅ (T4)
 - Клиентская маршрутизация `/:lang/:page`. На Apache нужен **SPA-fallback** в `.htaccess`: любой путь → `index.html`.
+- `<Route path="/:lang" element={<LanguageLayout/>}>` с вложенными страницами и `<Outlet/>`; `*` внутри языка → 404.
+- `RootRedirect` для `/` и путей без языка: сохранённый язык → язык браузера → `en` (`pickLanguage`, покрыт тестами).
+- `AppLink` — обёртка над `<Link>`, которая подставляет текущий язык; переход может идти через «шторку» оболочки
+  (контекст `NavContext`).
 
-### Three.js / React Three Fiber / drei 🟡
+### Three.js / React Three Fiber / drei ⏸ (не используется, DEC-30)
 - **Three.js:** 3D в браузере поверх WebGL. **R3F:** описание 3D-сцены React-компонентами (`<Canvas>`, `<mesh>`).
   **drei:** готовые помощники (камеры, тексты, окружение, `PerformanceMonitor`).
 - **Правила:** `React.lazy` + `Suspense` (3D грузится после текста), `frameloop="demand"`/пауза вне экрана,
   fallback-постер без WebGL и при reduced motion.
 
-### Motion (бывший Framer Motion) 🟡
+### Motion (бывший Framer Motion) ⏸ (не используется, DEC-30)
 - Анимации React-компонентов: `motion.div`, `AnimatePresence` (анимация выхода при смене страницы), `useScroll`, `layout`.
 
-### GSAP + ScrollTrigger 🟡
+### GSAP 3 ✅ (черновик → T4)
 - Профессиональные таймлайны; ScrollTrigger привязывает анимацию к скроллу (scrub, pin).
-- Используем точечно (скролл-таймлайн «Школа → KBTU → Будущее»), чтобы не тащить две библиотеки везде.
+- Утверждённый черновик сделан на GSAP, поэтому сайт тоже на GSAP (пакет `gsap` из npm, лицензия «no charge»).
+  Анимации, привязанные к прокрутке, сделаны своим кодом (один rAF на кадр), ScrollTrigger не понадобился.
+- В React: таймлайны создаются в `useEffect` и убиваются (`tl.kill()`, `gsap.killTweensOf`) в очистке.
 
-### Tailwind CSS v4 🟡
+### Tailwind CSS v4 ⏸ (не используется, DEC-30)
 - Utility-first CSS; v4 подключается плагином Vite, конфиг через CSS (`@theme`).
 - Дизайн-токены тёмной темы в CSS-переменных.
 
-### i18n: i18next + react-i18next 🟡 (DEC-25)
+### i18n: i18next + react-i18next ✅ (DEC-25, T4)
 - **i18n** = internationalization (между i и n 18 букв): архитектура, в которой тексты отделены от кода и бывают на разных языках.
 - **i18next:** самая распространённая JS-библиотека i18n. Хранит переводы как ресурсы (JSON), даёт `t('key')`,
   интерполяцию (`{{count}} lessons`), множественное число (у русского и казахского свои правила форм), fallback-язык.
@@ -234,6 +247,9 @@
 - **Испанский (`es`)** добавлен по желанию Родиона (DEC-19): новый язык = одна папка с JSON. Это проверка NFR-07.
 - **Было → стало:** сначала планировали свои словари (меньше зависимостей); Родион выбрал i18next, стандарт индустрии,
   его знают работодатели, и он лучше масштабируется.
+- **В коде (T4):** все 4 языка в бандле, детектор не нужен: `LanguageLayout` берёт язык из URL и вызывает
+  `changeLanguage` синхронно, поэтому первая отрисовка уже на нужном языке; там же `<html lang>`, `<title>`,
+  `meta description`, `localStorage.lang`. Ключи `meta.<страница>.title/description` — переводимые заголовки (FR-13).
 
 ---
 
@@ -248,6 +264,17 @@
 | **Lighthouse** | производительность, доступность, SEO, best practices |
 | **ESLint + Prettier** | стиль и типичные ошибки кода |
 | **GitHub Actions** | CI: на каждый push lint → test → build |
+
+**Как устроено в проекте (T4):**
+- `npm test` — Vitest в `jsdom`: `tests/unit/translations.test.ts` (одинаковые ключи, нет пустых строк и TODO, в kk есть
+  казахские буквы, у каждой страницы есть заголовок), `languages.test.ts` (выбор языка, смена языка с сохранением
+  страницы), `routing.test.tsx` (`MemoryRouter`: редирект `/`, `<html lang>`, заголовок, 404), `external-link.test.tsx`.
+- `npm run test:e2e` — Playwright поднимает `npm run build && npm run preview` и гоняет `tests/e2e/*.spec.ts` в
+  Chromium, Firefox, WebKit и на эмуляции телефона: смена языка, 404, все 28 страниц, контент по AC, axe (WCAG 2.1 AA),
+  skip-link, нет горизонтальной прокрутки на 360–1920 px, reduced motion.
+- `@axe-core/playwright`: `new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()`.
+- CI: `.github/workflows/ci.yml` — `npm ci` → lint → unit → build → проверка медиа в `dist/` → e2e в Chromium; отчёт
+  Playwright сохраняется как артефакт.
 
 ---
 
@@ -267,15 +294,23 @@
 ### EXIF и приватность изображений 🟡
 - Фото с телефона хранят метаданные: дату, модель, **GPS-координаты**. Браузер их не показывает, но любой может их прочитать.
 - В конвейере ассетов: ресайз → WebP/AVIF → **без метаданных**; проверка скриптом по `dist/`.
+- **В проекте (T4):** `npm run assets` (`scripts/assets.mjs`, библиотека **sharp**, Apache-2.0) берёт оригиналы из
+  папки над репозиторием, поворачивает по EXIF, уменьшает, сохраняет WebP в `public/media/`; sharp по умолчанию
+  метаданные не переносит. `npm run check:media [папка]` (**exifr**, MIT) ищет GPS, Make/Model, серийный номер и
+  файлы больше 10 МБ; в CI запускается по `dist/` (AC-15).
 
 ### Защита email от спам-ботов 🟡
 - Боты собирают адреса из HTML (`mailto:` и текст с `@`). Приём: адрес не лежит в HTML и в репо целиком,
   хранится закодированным (например, частями или в base64) и собирается JS-ом **по клику** «Показать email».
 - Компромисс: без JavaScript адрес не виден, но Telegram-ссылка работает всегда.
 
-### `.htaccess` (Apache)
+### `.htaccess` (Apache) ✅ (T4, `public/.htaccess`)
 - `RewriteRule` для редиректа HTTP → HTTPS; SPA-fallback на `index.html`;
   security-заголовки: `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`.
+- HTTPS у InfinityFree заканчивается на прокси перед Apache, поэтому проверяются и `%{HTTPS}`, и `X-Forwarded-Proto`.
+- CSP: скрипты только свои, YouTube только как фрейм `youtube-nocookie.com` (после клика), картинки свои и `data:`
+  (курсор и шум нарисованы data-URL), `style-src 'unsafe-inline'` оставлен: GSAP и React пишут инлайн-стили.
+- Кеш: файлы с хешем (`.js/.css/.woff2`) — год, `index.html` — `no-cache`, чтобы новый деплой виден сразу.
 
 ---
 

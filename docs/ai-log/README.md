@@ -26,7 +26,7 @@
 | 002 | 2026-12-03 | planning | Требования T1 + контент и приватность T2 | Claude Code (desktop) / Claude Opus 5.5 | [002-requirements-content.md](002-requirements-content.md) |
 | 003 | 2026-12-03 | planning (design) | Дизайн T3: концепция, шрифты, UML, wireframes | Claude Code (desktop) / Claude Opus 5.5 + скилл frontend-design | [003-design.md](003-design.md) |
 | 004 | 2026-12-03 | planning (design) | Черновик анимаций + 5 логотипов по фидбеку Родиона | Claude Code (desktop) / Claude Opus 5.5 + скиллы анимации | [004-motion-draft-logo.md](004-motion-draft-logo.md) |
-| 005 | | implementation | Первый промпт генерации сайта (T4, сохранить дословно!) | | |
+| 005 | 2026-12-03 | implementation | T4: первая версия сайта, каркас + 2 агента (промпты дословно) | Claude Code (desktop) / Claude Opus 5.5 + 2 субагента | [005-t4-implementation.md](005-t4-implementation.md) |
 | 006 | | testing | Автотесты + трассируемость | | |
 | 007 | | debugging | Исправление дефектов | | |
 | 008 | | refactoring | Рефакторинг | | |

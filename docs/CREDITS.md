@@ -7,16 +7,13 @@ Every reused component, asset and tool (TSIS T3: "identify and license every reu
 
 | Component | Purpose | License | Status |
 |---|---|---|---|
-| React, React DOM | UI | MIT | 🟡 |
-| React Router | routing `/:lang/:page` | MIT | 🟡 |
-| i18next, react-i18next | translations kk/ru/en/es | MIT | 🟡 |
-| three | 3D engine | MIT | 🟡 |
-| @react-three/fiber | React renderer for three | MIT | 🟡 |
-| @react-three/drei | R3F helpers | MIT | 🟡 |
-| motion (Motion for React) | UI and page transitions | MIT | 🟡 |
-| GSAP + ScrollTrigger | only if a scroll-scrubbed timeline is needed | GSAP Standard "no charge" license (not OSI open source) | 🟡 optional |
+| React, React DOM | UI | MIT | ✅ |
+| React Router | routing `/:lang/:page` | MIT | ✅ |
+| i18next, react-i18next | translations kk/ru/en/es | MIT | ✅ |
+| GSAP | timelines: intro, menu, page curtain, effects (the approved draft is built on it) | GSAP Standard "no charge" license (not OSI open source) | ✅ |
+| three, @react-three/fiber, @react-three/drei, motion | planned 3D hero and transitions | MIT | ⏸ not used (DEC-30) |
 
-## Fonts (self-hosted via Fontsource)
+## Fonts (self-hosted woff2 files in `src/assets/fonts/`, from Fontsource)
 
 | Font | Role | License | Kazakh glyph test |
 |---|---|---|---|
@@ -24,13 +21,15 @@ Every reused component, asset and tool (TSIS T3: "identify and license every reu
 | Literata | text | SIL Open Font License 1.1 | ✅ passed |
 | IBM Plex Mono | code fragments | SIL Open Font License 1.1 | ✅ passed |
 | Jost | logo options only (converted to outlines) | SIL Open Font License 1.1 | not needed (Latin name) |
-| Instrument Serif | logo option 5 only (outlines) | SIL Open Font License 1.1 | not needed (Latin name) |
+| Instrument Serif | logo option 5 (outlines) and the italic letters of the RODION footer on Home | SIL Open Font License 1.1 | not needed (Latin letters only) |
 
 ## Build, test and tooling (not shipped)
 
 | Tool | License |
 |---|---|
-| Vite, TypeScript, Tailwind CSS, ESLint, Prettier, Vitest, Testing Library, Playwright, axe-core | MIT / Apache-2.0 / MPL-2.0 (axe-core) |
+| Vite, TypeScript, ESLint, Prettier, Vitest, Testing Library, jsdom, Playwright, axe-core | MIT / Apache-2.0 / MPL-2.0 (axe-core) |
+| sharp (image pipeline: resize, WebP, strip metadata) | Apache-2.0 (bundles libvips, LGPL-3.0, not shipped) |
+| exifr (metadata check of published images) | MIT |
 | Mermaid (diagram rendering) | MIT |
 | GSAP (motion draft only, `design/prototype/vendor/`) | GSAP Standard "no charge" license |
 | Agent skills: iart-ai/web-animation-skills, Harmitx7/tribunal-kit | MIT |
