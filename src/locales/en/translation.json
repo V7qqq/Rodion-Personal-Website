@@ -233,7 +233,14 @@
       "alt": "Beebo Board: a dotted canvas with sticky notes, an arrow and a hand-drawn line",
       "caption": "A board with sticky notes and a sketch."
     },
-    "learningTitle": "Learning now"
+    "learningTitle": "Learning now",
+    "expo": {
+      "stack": "React · Vite · Vercel",
+      "features": "Lessons, flashcards, a trainer, a dictionary, grammar and homework",
+      "license": "Open source, Apache-2.0",
+      "commits": "of the commits in Beebo Board are mine",
+      "hint": "Scroll: the exhibits ride through the room"
+    }
   },
   "music": {
     "poster": "Guitar\npiano\nand singing\nself-taught\nsince 12",

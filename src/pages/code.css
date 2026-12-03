@@ -1,0 +1,268 @@
+/* Code: the expo room (CodeExpo). One box seen from its open front: the room fills the screen, so its front edges are
+   the screen's edges and the back wall sits P / (P + D) of the screen in size. Thin lines on the edges, a little teal
+   light on the back wall, fog towards the front. Transforms only; the planes never change size while scrolling. */
+.expo {
+  --P: 80vh; /* the camera's distance to the screen */
+  --D: 56vh; /* the room's depth */
+  position: relative;
+  height: 100vh; /* the script adds the scroll-through length */
+}
+.ex-room {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  perspective: var(--P);
+  perspective-origin: 50% 50%;
+}
+.ex-s {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.ex-wall {
+  width: 100%;
+  height: 100%;
+  transform: translateZ(calc(-1 * var(--D)));
+  border: 0.25rem solid color-mix(in srgb, var(--moon) 22%, transparent);
+  background: radial-gradient(70% 60% at 50% 42%, color-mix(in srgb, var(--c-code) 13%, transparent), transparent 75%);
+}
+.ex-ceil,
+.ex-floor {
+  width: 100%;
+  height: var(--D);
+  /* boards running towards the back wall, so the floor and the ceiling read as surfaces in depth */
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--moon) 7%, transparent) 0 1px,
+    transparent 1px 8.333%
+  );
+}
+.ex-ceil {
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+}
+.ex-floor {
+  top: auto;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+}
+.ex-left,
+.ex-right {
+  width: var(--D);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--moon) 4%, transparent));
+}
+.ex-left {
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+.ex-right {
+  left: auto;
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+  background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--moon) 4%, transparent));
+}
+.ex-left span,
+.ex-right span {
+  font: 500 calc(2.4 * var(--fvw)) / 1 var(--display);
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--moon) 45%, transparent);
+  white-space: nowrap;
+}
+/* fog: the parts of the floor and ceiling nearest the camera are darker, the back is lit */
+.ex-ceil::after,
+.ex-floor::after,
+.ex-left::after,
+.ex-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ex-ceil::after {
+  background: linear-gradient(180deg, var(--night) 0%, transparent 85%);
+}
+.ex-floor::after {
+  background: linear-gradient(0deg, var(--night) 0%, transparent 85%);
+}
+.ex-left::after {
+  background: linear-gradient(90deg, var(--night) 0%, transparent 80%);
+}
+.ex-right::after {
+  background: linear-gradient(270deg, var(--night) 0%, transparent 80%);
+}
+/* lines where the walls meet: each plane draws its own back edge */
+.ex-ceil {
+  border-bottom: 2px solid color-mix(in srgb, var(--moon) 28%, transparent);
+}
+.ex-floor {
+  border-top: 2px solid color-mix(in srgb, var(--moon) 28%, transparent);
+}
+.ex-left {
+  border-right: 2px solid color-mix(in srgb, var(--moon) 28%, transparent);
+}
+.ex-right {
+  border-left: 2px solid color-mix(in srgb, var(--moon) 28%, transparent);
+}
+
+.ex-title {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 32vh / 1 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ex-title > span {
+  margin: 0 0.12em;
+  color: color-mix(in srgb, var(--accent) 55%, transparent);
+  font-weight: 300;
+}
+
+/* ---------- the belt ---------- */
+.ex-belt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24vh;
+  padding: 0 7%;
+  will-change: transform;
+}
+.ex-piece {
+  margin: 0;
+  color: var(--moon);
+}
+.ex-img {
+  width: 58%;
+}
+.ex-img.c {
+  width: 50%;
+  align-self: flex-end;
+}
+.ex-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.375rem solid #f1ece0; /* a mount around the picture, as in a gallery */
+  box-shadow: 0 2.5rem 5rem rgba(0, 0, 0, 0.55);
+}
+.ex-img figcaption,
+.ex-card,
+.ex-num {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6vh;
+}
+.ex-img figcaption {
+  margin-top: 2.4vh;
+  max-width: 70%;
+}
+.ex-piece b {
+  font: 600 calc(3.4 * var(--fvw)) / 1 var(--display);
+  letter-spacing: 0.01em;
+}
+.ex-piece span {
+  font: 400 calc(1.6 * var(--fvw)) / 1.35 var(--text);
+  color: var(--mist);
+}
+.ex-card {
+  align-self: flex-end;
+  width: 46%;
+  padding: 4vh 3vw;
+  background: var(--c-code);
+  color: var(--night);
+}
+.ex-card b {
+  font-size: calc(5.6 * var(--fvw));
+  line-height: 0.92;
+}
+.ex-card span {
+  color: color-mix(in srgb, var(--night) 75%, transparent);
+  font-size: calc(1.9 * var(--fvw));
+}
+.ex-num {
+  width: 40%;
+  margin-left: 6%;
+}
+.ex-num b {
+  font-size: calc(22 * var(--fvw));
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 0.25rem var(--c-code);
+}
+.ex-num span {
+  font-size: calc(2.2 * var(--fvw));
+  color: var(--moon);
+}
+
+.ex-hint {
+  position: absolute;
+  left: var(--pad);
+  bottom: 3.5vh;
+  margin: 0;
+  font: 400 0.95rem var(--text);
+  color: var(--mist);
+  transition: opacity 0.6s;
+}
+
+/* phones: a shallower room, so the back wall is wide enough to read, and one column of bigger pieces */
+@media (max-width: 767px), (pointer: coarse) {
+  .expo {
+    --P: 70vh;
+    --D: 26vh;
+  }
+  .ex-title {
+    font-size: 24vw;
+  }
+  .ex-belt {
+    padding: 0 5%;
+    gap: 22vh;
+  }
+  .ex-img,
+  .ex-img.c,
+  .ex-card,
+  .ex-num {
+    width: 90%;
+    margin-left: 0;
+  }
+  .ex-piece b {
+    font-size: 7vw;
+  }
+  .ex-piece span {
+    font-size: 4vw;
+  }
+  .ex-card b {
+    font-size: 10vw;
+  }
+  .ex-num b {
+    font-size: 40vw;
+  }
+  .ex-left span,
+  .ex-right span {
+    display: none; /* too narrow to read on a phone */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-hint {
+    display: none;
+  }
+}
+
+/* the articles under the room: the room already did the big opening */
+.inner.after-expo {
+  padding-top: 14vh;
+}

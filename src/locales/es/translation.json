@@ -233,7 +233,14 @@
       "alt": "Beebo Board: un lienzo punteado con notas adhesivas, una flecha y una línea a mano alzada",
       "caption": "Una pizarra con notas adhesivas y un boceto."
     },
-    "learningTitle": "Estudiando ahora"
+    "learningTitle": "Estudiando ahora",
+    "expo": {
+      "stack": "React · Vite · Vercel",
+      "features": "Lecciones, tarjetas, un entrenador, un diccionario, gramática y deberes",
+      "license": "Código abierto, Apache-2.0",
+      "commits": "de los commits de Beebo Board son míos",
+      "hint": "Desplázate: las piezas recorren la sala"
+    }
   },
   "music": {
     "poster": "Guitarra\npiano\ny cantar\nautodidacta\ndesde los 12",
