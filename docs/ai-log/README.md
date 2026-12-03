@@ -31,7 +31,8 @@
 | 007 | 2026-12-04 | debugging + refactoring | Второй отзыв: полосы, масштаб, оптимизация Music, переход Education (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [007-feedback-2.md](007-feedback-2.md) |
 | 008 | 2026-12-04 | implementation + testing | Третий отзыв: Code «экспо-зал» по Warhol, вау-контакты, наклейка (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [008-feedback-3.md](008-feedback-3.md) |
 | 009 | 2026-12-04 | implementation + debugging | Четвёртый отзыв: Code назад, зал для отзывов, наклейка → Контакты, переход «взрыв», фото КБТУ, масштаб, буквы (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [009-feedback-4.md](009-feedback-4.md) |
-| 010 | | testing | Автотесты + трассируемость | | |
-| 011 | | debugging | Исправление дефектов | | |
-| 012 | | refactoring | Рефакторинг | | |
-| 013 | | review | Agentic review | | |
+| 010 | 2026-12-04 | implementation + testing | Пятый отзыв: «вау» Home — стикеры с ключевыми словами падают на четыре клавиши; первый вариант отклонён (промпты дословно) | Claude Code (desktop) / Claude Opus 5.5 | [010-home-keywords.md](010-home-keywords.md) |
+| 011 | | testing | Автотесты + трассируемость | | |
+| 012 | | debugging | Исправление дефектов | | |
+| 013 | | refactoring | Рефакторинг | | |
+| 014 | | review | Agentic review | | |
