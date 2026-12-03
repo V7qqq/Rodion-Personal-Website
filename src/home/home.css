@@ -1,5 +1,5 @@
 /* Home styles ported from the approved motion draft (docs/design/prototype/draft-1.html):
-   preloader, intro, hero (photo, sky, name, tagline, code lanes), teaser and the ink footer with the Telegram sticker. */
+   preloader, intro, hero (photo, sky, name, tagline, scroll cue), keyword stickers on the four keys, teaser and the ink footer with the sticker. */
 
 /* ---------- preloader: a real 0-100 count of fonts and photos, then the curtain lifts into the intro ---------- */
 #pre {
@@ -121,7 +121,7 @@
   position: absolute;
   left: var(--pad);
   right: var(--pad);
-  top: 14vh;
+  top: 26vh;
   text-align: center;
 }
 .home .name {
@@ -157,92 +157,257 @@
   max-width: 30ch;
 }
 
-/* code lanes: four full-width bars, the label in the middle; on hover a bar shrinks to the left into a line,
-   a caret blinks as if waiting for input, then the function types out */
-.home .lanes {
+/* scroll cue: a word and a line that keeps running down */
+.home .cue {
+  position: absolute;
+  left: 50%;
+  bottom: 5vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2vh;
+  translate: -50% 0;
+  font: 500 0.95rem var(--display);
+  letter-spacing: 0.14em;
+  color: var(--mist);
+}
+.home .cue i {
+  position: relative;
+  width: 1px;
+  height: 9vh;
+  overflow: hidden;
+  background: var(--line);
+}
+.home .cue i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--moon);
+  transform: translateY(-100%);
+  animation: home-cue 2.2s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+@keyframes home-cue {
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Rodion in keywords: stickers rain onto four keys (KeywordPile, log 010) ---------- */
+.home .pile-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 40rem;
+  overflow: clip;
+}
+.home .pile-head {
   position: absolute;
   left: var(--pad);
   right: var(--pad);
-  top: 61%;
-  bottom: 6%;
-  display: grid;
-  grid-template-rows: repeat(4, 1fr);
-  gap: 0.5rem;
+  top: 11vh;
 }
-.home .lane {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 0;
-  min-width: 0;
-  overflow: hidden;
-  text-decoration: none;
-  color: var(--mist);
-}
-.home .lane .tab {
-  position: absolute;
-  inset: 0;
-  background: var(--sc);
-  border-radius: 2px;
-  transform-origin: 0 50%;
-  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
-}
-.home .lane .tab b {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font: 600 clamp(1.1rem, calc(1.7 * var(--fvw)), 1.6rem)/1 var(--display);
-  letter-spacing: 0.06em;
-  color: var(--night);
-  white-space: nowrap;
-  transition: opacity 0.25s 0.2s;
-}
-.home .lane.open .tab {
-  transform: scaleX(var(--k, 0.005));
-} /* --k = 5 px / lane width, set by the lanes' fit() */
-.home .lane.open .tab b {
-  opacity: 0;
-  transition-delay: 0s;
-  transition-duration: 0.12s;
-}
-.home .lane:focus-visible {
-  outline-offset: 2px;
-}
-.home .cline {
-  position: relative;
-  margin-left: calc(0.3125rem + clamp(0.875rem, 1.6vw, 1.375rem));
-  min-width: 0;
-  font:
-    400 clamp(0.78rem, 1.15vw, 1.05rem)/1.5 ui-monospace,
-    'Cascadia Mono',
-    Consolas,
-    monospace;
-  color: var(--mist);
-  white-space: pre-wrap;
-}
-.home .cline .o {
+/* one line across the top, so the pile can grow under it without hiding it */
+.home .pile-t {
+  margin: 0;
+  font: 600 clamp(2.6rem, calc(5.4 * var(--fvw)), 6.4rem)/0.9 var(--display);
+  letter-spacing: -0.01em;
   color: var(--moon);
 }
-.home .cline .m,
-.home .cline .n {
-  color: var(--sc);
+.home .pile-hint {
+  margin: 2.4vh 0 0;
+  font: italic 400 clamp(1rem, calc(1.6 * var(--fvw)), 1.35rem)/1.3 var(--text);
+  color: var(--mist);
 }
-.home .cline .s {
-  color: #d9d4ea;
+.home .pile-kw {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.home .cline .caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  vertical-align: -0.15em;
-  background: var(--sc);
-  animation: home-blink 1s steps(1) infinite;
+.home .stk {
+  --d: 9rem;
+  width: var(--d);
+  height: var(--d);
+  user-select: none;
 }
-@keyframes home-blink {
-  50% {
-    opacity: 0;
-  }
+.js .home .pile:not(.still) .pile-kw {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.js .home .pile:not(.still) .stk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: manipulation;
+  will-change: transform;
+}
+.js .home .pile .stk.live {
+  visibility: visible;
+}
+.home .stk.held {
+  cursor: grabbing;
+  z-index: 3;
+}
+.home .stk-in {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: drop-shadow(0 0.5rem 0.9rem rgba(0, 0, 0, 0.5));
+  transition: scale 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.home .stk.held .stk-in {
+  scale: 1.08;
+}
+.home .stk svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home .stk-disc {
+  fill: #f1ece0; /* the cream of the R sticker */
+}
+.home .stk-line {
+  fill: none;
+  stroke: var(--sc);
+  stroke-width: 8;
+}
+.home .stk text {
+  font: 600 13px var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--night);
+  fill-opacity: 0.72;
+}
+.home .stk-w {
+  position: absolute;
+  inset: 20%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.home .stk-w b {
+  font: 600 calc(var(--d) * var(--k))/0.92 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--night);
+}
+
+/* the keys: four slabs in the colours of the R with a darker side, like keys of a keyboard; they press down under
+   the mouse, a light runs over the top, and the stickers on them hop (the script) */
+.home .keys {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 0;
+  height: 34vh;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  z-index: 1;
+}
+.home .key {
+  --lip: 1rem;
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: var(--night);
+  border-radius: 1.4rem 1.4rem 0 0;
+  transition: transform 1.1s cubic-bezier(0.2, 1.25, 0.3, 1) calc(var(--i) * 0.09s);
+}
+.js .home .pile:not(.still):not(.on) .key {
+  transform: translateY(110%);
+}
+.home .key::before {
+  content: '';
+  position: absolute;
+  inset: var(--lip) 0 0;
+  border-radius: 1.4rem 1.4rem 0 0;
+  background: color-mix(in srgb, var(--kc) 52%, #000);
+}
+.home .key-face {
+  position: absolute;
+  inset: 0 0 var(--lip);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.6rem 1.7rem;
+  border-radius: 1.4rem;
+  background: var(--kc);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.4, 1);
+}
+.home .key-face::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-120%) skewX(-12deg);
+  pointer-events: none;
+}
+.home .key-s {
+  position: relative;
+  font: 500 clamp(0.85rem, calc(1.05 * var(--fvw)), 1.05rem)/1.35 var(--display);
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+.home .key-l {
+  position: relative;
+  font: 600 clamp(3rem, calc(6.6 * var(--fvw)), 7.6rem)/0.82 var(--display);
+  letter-spacing: -0.015em;
+  transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.home .key:hover .key-face,
+.home .key:focus-visible .key-face {
+  transform: translateY(calc(var(--lip) * 0.4));
+}
+.home .key:active .key-face {
+  transform: translateY(var(--lip));
+}
+.home .key:hover .key-face::after,
+.home .key:focus-visible .key-face::after {
+  transform: translateX(320%) skewX(-12deg);
+  transition: transform 0.75s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.home .key:hover .key-l,
+.home .key:focus-visible .key-l {
+  transform: translateY(-0.12em);
+}
+.home .key:focus-visible {
+  outline: 3px solid var(--moon);
+  outline-offset: 5px;
+}
+
+/* reduced motion: no physics; the stickers stand in a row over the keys */
+.home .pile.still .pile-stage {
+  height: auto;
+  min-height: 0;
+  padding: 14vh var(--pad) 0;
+}
+.home .pile.still .pile-head {
+  position: static;
+  max-width: none;
+}
+.home .pile.still .pile-kw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 5vh 0;
+}
+.home .pile.still .keys {
+  position: relative;
+  left: auto;
+  right: auto;
+  height: 34vh;
 }
 
 /* ---------- teaser ---------- */
@@ -349,13 +514,38 @@
 
 /* ---------- phones and touch ---------- */
 @media (max-width: 767px), (pointer: coarse) {
-  .home .lanes {
-    top: 58%;
-    bottom: 5%;
+  .home .pile-stage {
+    min-height: 44rem;
   }
-  .home .cline {
-    font-size: 0.72rem;
-    line-height: 1.4;
+  .home .pile-head {
+    top: 9vh;
+  }
+  .home .pile-t {
+    font-size: 2.9rem;
+  }
+  .home .pile-hint {
+    display: none; /* on a touch screen a sticker only hops when tapped */
+  }
+  .home .keys {
+    height: 38vh;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .home .key {
+    --lip: 0.6rem;
+  }
+  .home .key-face {
+    padding: 1rem 1.05rem 1.1rem;
+    border-radius: 1rem;
+  }
+  .home .key-s {
+    font-size: 0.78rem;
+  }
+  .home .key-l {
+    font-size: 2.5rem;
+  }
+  .home .pile.still .stk {
+    --d: 7rem;
   }
   .home .ink {
     padding-top: 12vh;
@@ -369,11 +559,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home .sticker .ring,
-  .home .cline .caret {
-    animation: none;
+  .home .cue i::after {
+    animation: none !important;
   }
-  .home .lane .tab,
-  .home .lane .tab b,
+  .home .key,
+  .home .key-face,
+  .home .key-face::after,
+  .home .key-l,
   .home .ink-word .g {
     transition: none;
   }

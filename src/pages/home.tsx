@@ -7,12 +7,14 @@ import { onIntroReplay } from '../shell/intro-bus';
 import { Hero, type HeroHandle } from '../home/hero';
 import { Intro, type IntroHandle } from '../home/intro';
 import { InkFooter } from '../home/ink-footer';
+import { KeywordPile } from '../home/pile';
 import { useHomeReveal } from '../home/use-home-reveal';
 import { cancelIntroMark, introWanted, markIntroPlayed, markIntroPlayedSoon } from '../home/intro-state';
 import '../home/home.css';
 
-/** Home (FR-05): intro on the first visit, hero with the name, tagline and the four branches, a teaser of the plans,
- *  and the ink footer that leads to Contact and Telegram. Ported from the approved motion draft. */
+/** Home (FR-05): intro on the first visit, hero with the name and tagline, then Rodion in eleven keywords: round
+ *  stickers that rain onto four big keys, the ways into the site, once you scroll down to them (log 010); a teaser
+ *  of the plans, and the ink footer that leads to Contact. */
 export function HomePage() {
   const { t } = useTranslation();
   const root = useRef<HTMLElement>(null);
@@ -79,6 +81,7 @@ export function HomePage() {
   return (
     <section className="page home" data-page="home" ref={root}>
       <Hero ref={hero} />
+      <KeywordPile />
       <div className="teaser rv">
         <AppLink to="future">
           <span className="ln">

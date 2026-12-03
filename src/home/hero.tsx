@@ -8,12 +8,12 @@ import { ensureRShape } from '../shell/r-shape';
 import { fontsReady, reducedMotion, smallOrTouch } from '../shell/env';
 import { createSky, type Sky } from './sky';
 import { fitHeroR } from './fit-hero-r';
-import { Lanes, type LanesHandle } from './lanes';
 
 /* Home hero: my photo out of focus behind a sky of stars, the name with the drawn R as its first letter, the tagline
-   and the four code lanes. The intro hides it and then brings it on (HeroHandle). */
+   and a cue to scroll (the keyword stickers and the four keys come below, log 010). The intro hides it and then
+   brings it on (HeroHandle). */
 export type HeroHandle = {
-  /** before the intro: letters down, lanes and photo hidden, R hidden (the intro's R lands on it) */
+  /** before the intro: letters down, scroll cue and photo hidden, R hidden (the intro's R lands on it) */
   hide(): void;
   /** after the intro (or at once without one) */
   show(instant: boolean): void;
@@ -32,7 +32,6 @@ export function Hero({ ref }: { ref?: Ref<HeroHandle> }) {
   const name = useRef<HTMLHeadingElement>(null);
   const r = useRef<SVGSVGElement>(null);
   const tag = useRef<HTMLParagraphElement>(null);
-  const lanes = useRef<LanesHandle>(null);
   const sky = useRef<Sky | null>(null);
   const text = useRef(tagline);
   const tagShown = useRef(false);
@@ -50,7 +49,6 @@ export function Hero({ ref }: { ref?: Ref<HeroHandle> }) {
     const fit = () => {
       if (name.current && r.current) fitHeroR(name.current, r.current);
       s.layout();
-      lanes.current?.fit();
     };
     fit();
     let dead = false;
@@ -80,7 +78,7 @@ export function Hero({ ref }: { ref?: Ref<HeroHandle> }) {
       window.removeEventListener('resize', onResize);
       if (onMove) h.removeEventListener('pointermove', onMove);
       clearTimeout(timer.current);
-      gsap.killTweensOf([photo, ...h.querySelectorAll('.name .l, .lane')]);
+      gsap.killTweensOf([photo, ...h.querySelectorAll('.name .l, .cue')]);
     };
   }, []);
 
@@ -102,9 +100,9 @@ export function Hero({ ref }: { ref?: Ref<HeroHandle> }) {
         const h = hero.current;
         if (!h) return;
         clearTimeout(timer.current);
-        gsap.killTweensOf(h.querySelectorAll('.name .l, .lane'));
+        gsap.killTweensOf(h.querySelectorAll('.name .l, .cue'));
         gsap.set(h.querySelectorAll('.name .l'), { yPercent: 130 });
-        gsap.set(h.querySelectorAll('.lane'), { opacity: 0, x: -24 });
+        gsap.set(h.querySelectorAll('.cue'), { opacity: 0, y: 16 });
         if (me.current) {
           gsap.killTweensOf(me.current);
           gsap.set(me.current, { opacity: 0 });
@@ -112,14 +110,13 @@ export function Hero({ ref }: { ref?: Ref<HeroHandle> }) {
         if (r.current) r.current.style.visibility = 'hidden';
         tagShown.current = false;
         if (tag.current) tag.current.textContent = '';
-        lanes.current?.reset();
       },
       show(instant) {
         const h = hero.current;
         if (!h) return;
         if (r.current) r.current.style.visibility = 'visible';
         const letters = h.querySelectorAll('.name .l');
-        const ln = h.querySelectorAll('.lane');
+        const ln = h.querySelectorAll('.cue');
         const photo = me.current;
         const s = sky.current;
         tagShown.current = true;
@@ -132,7 +129,7 @@ export function Hero({ ref }: { ref?: Ref<HeroHandle> }) {
           return;
         }
         gsap.to(letters, { yPercent: 0, duration: 1.1, stagger: 0.06, ease: 'expo.out' });
-        gsap.to(ln, { opacity: 1, x: 0, duration: 0.9, stagger: 0.08, delay: 0.55, ease: 'expo.out' });
+        gsap.to(ln, { opacity: 1, y: 0, duration: 0.9, delay: 1.1, ease: 'expo.out' });
         if (photo)
           gsap.fromTo(
             photo,
@@ -174,7 +171,10 @@ export function Hero({ ref }: { ref?: Ref<HeroHandle> }) {
         </h1>
         <p className="tag" ref={tag} />
       </div>
-      <Lanes ref={lanes} />
+      <p className="cue" aria-hidden="true">
+        <span>{t('home.scroll')}</span>
+        <i />
+      </p>
     </div>
   );
 }

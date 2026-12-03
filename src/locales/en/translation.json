@@ -76,7 +76,62 @@
     "sticker": "write me on Telegram ✦ write me on Telegram ✦",
     "stickerLabel": "Write me: open Contacts",
     "skipIntro": "Skip intro",
-    "replayIntro": "Replay intro"
+    "replayIntro": "Replay intro",
+    "kwTitle": "Rodion in eleven words",
+    "pileHint": "grab a sticker and throw it",
+    "scroll": "scroll",
+    "kw": {
+      "kbtu": {
+        "word": "KBTU",
+        "note": "Kazakh-British Technical University"
+      },
+      "is": {
+        "word": "Information Systems",
+        "note": "3rd year, taught in English"
+      },
+      "unt": {
+        "word": "UNT 125",
+        "note": "out of 140"
+      },
+      "tutor": {
+        "word": "Russian tutor",
+        "note": "levels A0 to B2"
+      },
+      "rating": {
+        "word": "4.9",
+        "note": "average rating on Preply"
+      },
+      "lessons": {
+        "word": "452 lessons",
+        "note": "taught on Preply"
+      },
+      "react": {
+        "word": "React",
+        "note": "a platform for my students"
+      },
+      "oss": {
+        "word": "Open source",
+        "note": "15 commits in Beebo Board"
+      },
+      "guitar": {
+        "word": "Guitar",
+        "note": "self-taught"
+      },
+      "piano": {
+        "word": "Piano",
+        "note": "since I was 12"
+      },
+      "voice": {
+        "word": "Singing",
+        "note": "can’t live without music"
+      }
+    },
+    "doors": {
+      "study": "KBTU · Information Systems · UNT 125",
+      "teach": "Russian · 4.9 on Preply · 452 lessons",
+      "code": "React · Vite · open source",
+      "play": "guitar · piano · voice"
+    }
   },
   "notFound": {
     "title": "Page not found",

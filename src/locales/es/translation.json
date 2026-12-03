@@ -76,7 +76,62 @@
     "sticker": "escríbeme en Telegram ✦ escríbeme en Telegram ✦",
     "stickerLabel": "Escríbeme: abrir Contacto",
     "skipIntro": "Saltar la intro",
-    "replayIntro": "Repetir la intro"
+    "replayIntro": "Repetir la intro",
+    "kwTitle": "Rodion en once palabras",
+    "pileHint": "agarra una pegatina y lánzala",
+    "scroll": "desliza",
+    "kw": {
+      "kbtu": {
+        "word": "KBTU",
+        "note": "Universidad Técnica Kazajo-Británica"
+      },
+      "is": {
+        "word": "Sistemas de Información",
+        "note": "3.er año, en inglés"
+      },
+      "unt": {
+        "word": "UNT 125",
+        "note": "de 140"
+      },
+      "tutor": {
+        "word": "Tutor de ruso",
+        "note": "niveles A0–B2"
+      },
+      "rating": {
+        "word": "4,9",
+        "note": "valoración media en Preply"
+      },
+      "lessons": {
+        "word": "452 clases",
+        "note": "impartidas en Preply"
+      },
+      "react": {
+        "word": "React",
+        "note": "una plataforma para mis estudiantes"
+      },
+      "oss": {
+        "word": "Código abierto",
+        "note": "15 commits en Beebo Board"
+      },
+      "guitar": {
+        "word": "Guitarra",
+        "note": "autodidacta"
+      },
+      "piano": {
+        "word": "Piano",
+        "note": "desde los 12 años"
+      },
+      "voice": {
+        "word": "Canto",
+        "note": "no puedo vivir sin música"
+      }
+    },
+    "doors": {
+      "study": "KBTU · Sistemas de Información · UNT 125",
+      "teach": "ruso · 4,9 en Preply · 452 clases",
+      "code": "React · Vite · código abierto",
+      "play": "guitarra · piano · voz"
+    }
   },
   "notFound": {
     "title": "Página no encontrada",
