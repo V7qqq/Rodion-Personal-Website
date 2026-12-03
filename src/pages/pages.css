@@ -14,7 +14,7 @@
 }
 .inner h2.sub2 {
   margin: 0 0 3vh;
-  font: 500 clamp(1.7rem, 3vw, 2.6rem) / 1.1 var(--display);
+  font: 500 clamp(1.7rem, calc(3 * var(--fvw)), 2.6rem) / 1.1 var(--display);
   letter-spacing: 0.02em;
   color: var(--accent);
 }
@@ -118,7 +118,7 @@
 }
 .inner .contrib h2 {
   margin: 0 0 4vh;
-  font: 600 clamp(2.4rem, 5vw, 4.6rem) / 0.95 var(--display);
+  font: 600 clamp(2.4rem, calc(5 * var(--fvw)), 4.6rem) / 0.95 var(--display);
   color: var(--accent);
 }
 .inner .learning {
@@ -139,12 +139,12 @@
 }
 .inner .clinks a {
   text-decoration: none;
-  font: 600 clamp(1.8rem, 4.4vw, 4.2rem) / 1 var(--display);
+  font: 600 clamp(1.8rem, calc(4.4 * var(--fvw)), 4.2rem) / 1 var(--display);
   color: var(--moon);
   overflow-wrap: anywhere;
 }
 .inner .clinks a.tg {
-  font-size: clamp(2.4rem, 7vw, 7rem);
+  font-size: clamp(2.4rem, calc(7 * var(--fvw)), 7rem);
   color: var(--accent);
 }
 .inner .clinks a:hover {

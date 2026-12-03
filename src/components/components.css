@@ -6,10 +6,16 @@
   overflow-wrap: break-word;
 }
 .inner .ptitle.fit-page {
-  font-size: min(clamp(4.4rem, 15vw, 15rem), calc((100vw - 2 * var(--pad)) / (var(--chars, 6) * 0.56)));
+  font-size: min(
+    clamp(4.4rem, calc(15 * var(--fvw)), 15rem),
+    calc((100vw - 2 * var(--pad)) / (var(--chars, 6) * 0.56))
+  );
 }
 .inner .ptitle.fit-sub {
-  font-size: min(clamp(2.6rem, 6vw, 5.6rem), calc((100vw - 2 * var(--pad)) / (var(--chars, 6) * 0.56)));
+  font-size: min(
+    clamp(2.6rem, calc(6 * var(--fvw)), 5.6rem),
+    calc((100vw - 2 * var(--pad)) / (var(--chars, 6) * 0.56))
+  );
   margin: 0;
 }
 
@@ -70,7 +76,7 @@
 .inner .kbtu {
   position: relative;
   margin: 12vh 0 8vh;
-  font: 700 clamp(6rem, 30vw, 30rem) / 0.8 var(--display);
+  font: 700 clamp(6rem, calc(30 * var(--fvw)), 30rem) / 0.8 var(--display);
   letter-spacing: -0.02em;
   user-select: none;
   white-space: nowrap;
@@ -146,7 +152,7 @@
   margin-top: -0.6em;
   max-width: calc((100vw - 2 * var(--pad)) / 1.18);
   transform-origin: calc(var(--r, 50rem) * -1) 50%;
-  font: 500 clamp(1.4rem, 3.6vw, 3.4rem) / 1.2 var(--display);
+  font: 500 clamp(1.4rem, calc(3.6 * var(--fvw)), 3.4rem) / 1.2 var(--display);
   color: var(--moon);
   opacity: 0;
   overflow-wrap: break-word;
@@ -215,7 +221,7 @@
 
 /* ---------- project name with letter scramble ---------- */
 .inner .proj {
-  font: 600 clamp(3rem, 9vw, 9rem) / 0.95 var(--display);
+  font: 600 clamp(3rem, calc(9 * var(--fvw)), 9rem) / 0.95 var(--display);
   margin: 0 0 4vh;
   cursor: default;
   color: var(--moon);
@@ -270,7 +276,7 @@
 }
 .inner .q blockquote {
   margin: 0;
-  font: italic 400 clamp(1.2rem, 1.7vw, 1.5rem) / 1.5 var(--text);
+  font: italic 400 clamp(1.2rem, calc(1.7 * var(--fvw)), 1.5rem) / 1.5 var(--text);
   color: var(--moon);
 }
 .inner .q blockquote p {
@@ -350,7 +356,7 @@
 
 /* ---------- reading line (Future) ---------- */
 .inner .big {
-  font: 500 clamp(2.4rem, 6.4vw, 6.4rem) / 1.02 var(--display);
+  font: 500 clamp(2.4rem, calc(6.4 * var(--fvw)), 6.4rem) / 1.02 var(--display);
   margin: 0 0 4vh;
   max-width: 18ch;
   overflow-wrap: break-word;
@@ -388,7 +394,7 @@
   overflow-wrap: anywhere;
 }
 .inner a.reveal {
-  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  font-size: clamp(1.3rem, calc(3 * var(--fvw)), 2.2rem);
 }
 .inner .copy {
   font: 500 0.95rem var(--display);
@@ -431,7 +437,7 @@
 .inner .unt-school {
   max-width: 40ch;
   margin: 0 0 6vh;
-  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-size: clamp(1.2rem, calc(1.8 * var(--fvw)), 1.6rem);
   line-height: 1.45;
 }
 .inner .unt-grid {
@@ -446,7 +452,7 @@
 .inner .unt-num {
   display: flex;
   align-items: baseline;
-  font: 600 clamp(6rem, 16vw, 15rem) / 0.9 var(--display);
+  font: 600 clamp(6rem, calc(16 * var(--fvw)), 15rem) / 0.9 var(--display);
   color: var(--accent);
   letter-spacing: -0.01em;
 }
@@ -475,11 +481,11 @@
   border-bottom: 1px solid var(--line);
 }
 .inner .unt-name {
-  font: 500 clamp(1.15rem, 1.6vw, 1.45rem) / 1.2 var(--display);
+  font: 500 clamp(1.15rem, calc(1.6 * var(--fvw)), 1.45rem) / 1.2 var(--display);
   letter-spacing: 0.02em;
 }
 .inner .unt-pts {
-  font: 600 clamp(1.15rem, 1.6vw, 1.45rem) / 1.2 var(--display);
+  font: 600 clamp(1.15rem, calc(1.6 * var(--fvw)), 1.45rem) / 1.2 var(--display);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
