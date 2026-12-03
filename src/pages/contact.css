@@ -1,257 +1,384 @@
-/* Contact: four huge rows in the four colours of the R, the spinning sticker, the "write me" band. A row's colour is
-   --rc; the wipe is a scaleY layer that grows from the side the mouse came in (--o, set by the page). */
+/* Contact (log 011): an airmail envelope in the four colours of the R. The address on it is the email, GitHub and
+   Preply are postage stamps, the postmark is the time in Kazakhstan; the privacy statement is a letter under it.
+   Everything that moves moves with transform or opacity. */
 .inner.contact {
-  max-width: none;
-}
-.chero {
-  position: relative;
-  padding-right: clamp(9rem, 24vw, 22rem); /* room for the sticker */
+  --paper: #f1ece0; /* the cream of the R sticker */
+  --ink: #1b2466; /* postmark ink */
+  --serif: 'Instrument Serif', Georgia, serif;
 }
 .chero .ptitle {
-  margin-bottom: 3vh;
+  margin-bottom: 2.4vh;
 }
 .clead {
   hyphens: manual;
   margin: 0;
-  max-width: 34ch;
-  font: 400 clamp(1.25rem, calc(2.1 * var(--fvw)), 2rem) / 1.35 var(--text);
-}
-.ctime {
-  margin: 2.4vh 0 0;
+  max-width: 40ch;
+  font: 400 clamp(1.15rem, calc(1.7 * var(--fvw)), 1.6rem) / 1.4 var(--text);
   color: var(--mist);
-  font-size: 0.95rem;
-}
-.ctime time {
-  color: var(--moon);
-  font: 500 1.15em var(--display);
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-}
-.ctime .colon {
-  animation: c-blink 2s steps(1) infinite;
-}
-@keyframes c-blink {
-  50% {
-    opacity: 0.2;
-  }
 }
 
-/* the sticker: spins on its own, faster under the mouse; .cstk-in leans towards the cursor (script) */
-.cstk {
+/* ---------- the envelope ---------- */
+.env-stage {
+  position: relative;
+  z-index: 2;
+  max-width: min(60rem, calc((100svh - 22rem) * 1.62)); /* the whole envelope fits under the title */
+  margin: 5vh auto 0;
+  perspective: 140rem;
+}
+.env {
+  position: relative;
+  aspect-ratio: 1.62;
+  padding: 0.95rem;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  /* the airmail edge, in the colours of the R */
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--c-study) 0 1.5rem,
+    var(--paper) 0 2.25rem,
+    var(--c-teach) 0 3.75rem,
+    var(--paper) 0 4.5rem,
+    var(--c-code) 0 6rem,
+    var(--paper) 0 6.75rem,
+    var(--c-play) 0 8.25rem,
+    var(--paper) 0 9rem
+  );
+  box-shadow:
+    0 3.5rem 7rem -1.5rem rgba(0, 0, 0, 0.75),
+    0 1rem 2rem -0.5rem rgba(0, 0, 0, 0.5);
+  will-change: transform;
+}
+.env-paper {
+  position: relative;
+  height: 100%;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  color: var(--night);
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(165deg, #f6f2e8, #e9e2d1);
+}
+/* a light that follows the mouse (the script moves it) */
+.env-glare {
   position: absolute;
-  right: 0;
-  top: 50%;
-  width: clamp(9rem, 21vw, 20rem);
-  aspect-ratio: 1;
-  translate: 0 -50%;
+  left: 20%;
+  top: 10%;
+  width: 60%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.4), transparent);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
-.cstk-in {
-  width: 100%;
-  height: 100%;
-}
-.cstk svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 1.5rem 3rem rgba(0, 0, 0, 0.5));
-}
-.cstk .disc {
-  fill: #f1ece0;
-}
-.cstk text {
-  font: 600 0.9375rem var(--display);
-  letter-spacing: 0.08em;
+.env-air {
+  position: absolute;
+  left: 4.5%;
+  top: 8%;
+  margin: 0;
+  padding: 0.45rem 0.8rem 0.4rem;
+  border: 2px solid currentColor;
+  border-radius: 0.25rem;
+  font: 600 0.95rem/1 var(--display);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  fill: var(--night);
-}
-.cstk .ring {
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-  animation: c-spin 18s linear infinite;
-}
-@keyframes c-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  color: color-mix(in srgb, var(--c-study) 70%, #000);
+  rotate: -2deg;
 }
 
-/* ---------- the rows ---------- */
-.crows {
-  list-style: none;
-  margin: 12vh 0 0;
+/* the address: the email, first */
+.env-to {
+  position: absolute;
+  left: 33%;
+  right: 6%;
+  top: 47%;
+}
+.env-to > p {
+  margin: 0;
+}
+.env-k {
+  font: italic 400 1.05rem var(--text);
+  opacity: 0.6;
+}
+.env-name {
+  margin: 0.1rem 0 1.4rem;
+  font: italic 400 clamp(2.6rem, calc(4.6 * var(--fvw)), 4.8rem) / 1 var(--serif);
+}
+.inner .env .mailrow {
+  margin: 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(3, 4, 10, 0.25);
+}
+.inner .env .reveal {
+  font: 500 clamp(1.2rem, calc(2.1 * var(--fvw)), 2rem) / 1.15 var(--display);
+  color: var(--night);
+  border-bottom: 2px solid var(--night);
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+.inner .env .reveal:hover {
+  border-bottom-color: var(--c-teach);
+}
+.inner .env .copy {
+  color: var(--night);
+  border-color: rgba(3, 4, 10, 0.3);
+}
+.inner .env .copy:hover {
+  color: var(--night);
+  background: rgba(3, 4, 10, 0.06);
+}
+.inner .env :focus-visible {
+  outline: 3px solid var(--night);
+  outline-offset: 3px;
+}
+.env-country {
+  margin-top: 0.9rem !important;
+  font: 600 0.95rem var(--display);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ---------- the stamps: perforated edges cut with a mask ---------- */
+.stamps {
+  position: absolute;
+  top: 7%;
+  right: 4.5%;
+  display: flex;
+  gap: 1.1rem;
+  margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
+  list-style: none;
 }
-.crows li {
-  border-bottom: 1px solid var(--line);
+.stamp {
+  --r: 0.36rem;
+  position: relative;
+  width: 8.6rem;
+  aspect-ratio: 0.8;
+  rotate: var(--tilt);
+  filter: drop-shadow(0 0.3rem 0.35rem rgba(0, 0, 0, 0.28));
+  transition:
+    translate 0.4s cubic-bezier(0.3, 1.6, 0.4, 1),
+    scale 0.4s cubic-bezier(0.3, 1.6, 0.4, 1),
+    rotate 0.4s cubic-bezier(0.3, 1.6, 0.4, 1);
 }
-.crow {
-  --o: 100%;
+.stamp:hover,
+.stamp:focus-within {
+  z-index: 1;
+  translate: 0 -0.5rem;
+  scale: 1.08;
+  rotate: 0deg;
+}
+.stamp-a {
+  display: block;
+  height: 100%;
+  color: var(--night);
+  text-decoration: none;
+}
+.stamp-in {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0 clamp(1rem, 2.4vw, 2.6rem);
-  padding: 2.2vh var(--pad);
-  margin: 0 calc(-1 * var(--pad));
-  color: var(--moon);
-  text-decoration: none;
-  transition: color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(var(--r) * 2.4 + 0.55rem);
+  background: #fffaf0;
+  -webkit-mask:
+    radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r))
+      calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+  mask:
+    radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r))
+      calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
 }
-.crow::before {
+.stamp-in::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: calc(var(--r) * 2.4);
   z-index: -1;
-  background: var(--rc);
-  transform: scaleY(0);
-  transform-origin: 50% var(--o);
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--sc);
 }
-.crow:hover,
-.crow:focus-visible,
-.crow.mail:focus-within {
-  color: var(--night);
+.stamp-g {
+  font: 600 2.1rem/1 var(--display);
 }
-.crow:hover::before,
-.crow:focus-visible::before,
-.crow.mail:focus-within::before {
-  transform: scaleY(1);
+.stamp b {
+  margin-top: auto;
+  font: 600 1.4rem/1 var(--display);
 }
-.crow .dot {
-  width: clamp(0.9rem, 1.6vw, 1.6rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--rc);
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+.stamp-s {
+  margin-top: 0.25rem;
+  font: 500 0.8rem var(--display);
+  letter-spacing: 0.04em;
 }
-.crow:hover .dot,
-.crow:focus-visible .dot,
-.crow.mail:focus-within .dot {
-  transform: scale(0.45);
-  background: var(--night);
+.stamp-n {
+  font: italic 400 0.85rem var(--text);
+  opacity: 0.75;
 }
-.roll {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  font: 600 clamp(3.2rem, calc(10 * var(--fvw)), 11rem) / 1 var(--display);
-  letter-spacing: -0.005em;
-  padding-bottom: 0.04em;
+.stamp.rr .stamp-in {
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
 }
-.roll span {
-  display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+.stamp-r {
+  height: 58%;
+  width: auto;
 }
-.roll span + span {
+.stamp.rr .stamp-n {
+  font: 600 0.8rem var(--display);
+  letter-spacing: 0.3em;
+  font-style: normal;
+}
+
+/* ---------- the postmark: over the stamps, in ink ---------- */
+.pmark {
   position: absolute;
-  left: 0;
-  top: 100%;
+  top: 4%;
+  right: calc(4.5% + 14.5rem);
+  width: 22rem;
+  z-index: 2;
+  rotate: -9deg;
+  pointer-events: none;
+  mix-blend-mode: multiply;
 }
-.crow:hover .roll span,
-.crow:focus-visible .roll span {
-  transform: translateY(-100%);
+.pmark svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
 }
-.crow .side {
-  font: 500 clamp(1.1rem, calc(2 * var(--fvw)), 2rem) / 1.1 var(--display);
-  letter-spacing: 0.04em;
-  text-align: right;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+.pm-ink {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  opacity: 0.82;
 }
-.crow:hover .side,
-.crow:focus-visible .side {
-  transform: translateX(-1.2rem);
+.pm-ink text {
+  fill: var(--ink);
+  stroke: none;
+  font-family: var(--display);
+  font-weight: 600;
 }
-a.crow:focus-visible {
-  outline-offset: -0.375rem;
+.pm-ring {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-/* the email row: the address is revealed in place of the handle */
-.crow.mail .mailrow {
-  margin: 0;
-  justify-content: flex-end;
+.pm-time {
+  font-size: 36px;
+  font-variant-numeric: tabular-nums;
 }
-.crow.mail .reveal {
-  font: 500 clamp(1.1rem, calc(2 * var(--fvw)), 2rem) / 1.1 var(--display);
-  letter-spacing: 0.04em;
-  color: inherit;
-  border-bottom-color: currentColor;
+.pm-date {
+  font-size: 14px;
+  letter-spacing: 0.1em;
 }
-.crow.mail button.reveal {
-  cursor: pointer;
-}
-.crow.mail .copy {
-  color: inherit;
-  border-color: currentColor;
-}
+
 .contact .mailnote {
-  margin-top: 2.4vh;
+  max-width: 60rem;
+  margin: 3.5vh auto 0;
+  text-align: center;
 }
 
-/* ---------- "write me" in the four languages ---------- */
-.cband {
-  margin: 14vh calc(-1 * var(--pad)) 0;
-  overflow: hidden;
-  border-block: 1px solid var(--line);
-  padding: 2vh 0;
+/* ---------- the letter: privacy, on lined paper, coming out of the envelope ---------- */
+.letter {
+  --lh: 1.95rem;
+  position: relative;
+  z-index: 1;
+  max-width: 54rem;
+  margin: 12vh auto 6vh;
+  padding: calc(var(--lh) * 2) 4.5rem calc(var(--lh) * 1.5);
+  border-radius: 0.3rem;
+  color: var(--night);
+  background:
+    linear-gradient(90deg, transparent 3rem, rgba(255, 122, 172, 0.5) 3rem 3.1rem, transparent 3.1rem),
+    repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px), rgba(91, 151, 255, 0.28) 0 var(--lh)), #faf6ec;
+  background-position:
+    0 0,
+    0 calc(var(--lh) * 1.78),
+    0 0;
+  box-shadow: 0 2.5rem 5rem -1rem rgba(0, 0, 0, 0.7);
+  rotate: 0.6deg;
 }
-.cband-tr {
-  display: flex;
-  width: max-content;
-  animation: c-band 40s linear infinite;
+.letter-t {
+  margin: 0 0 var(--lh);
+  font: italic 400 2.8rem / calc(var(--lh) * 2) var(--serif);
+  margin-top: calc(var(--lh) * -1);
 }
-.cband span {
-  padding-right: 0.3em;
-  font: 600 clamp(3rem, calc(9 * var(--fvw)), 10rem) / 1 var(--display);
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 70%, transparent);
+.letter p {
+  margin: 0 0 var(--lh);
+  font: 400 1.05rem / var(--lh) var(--text);
 }
-@keyframes c-band {
-  to {
-    transform: translateX(-50%);
-  }
+.letter .letter-sign {
+  margin: 0;
+  text-align: right;
+  font: italic 400 3rem / calc(var(--lh) * 2) var(--serif);
+  color: var(--c-teach);
 }
 
+/* ---------- phones: the envelope grows as tall as it needs ---------- */
 @media (max-width: 767px), (pointer: coarse) {
-  .chero {
-    padding-right: 0;
+  .env-stage {
+    margin-top: 5vh;
   }
-  .cstk {
-    position: relative;
-    top: auto;
-    translate: none;
-    width: 9rem;
-    margin: 4vh 0 0 auto;
+  .env {
+    aspect-ratio: auto;
+    padding: 0.6rem;
   }
-  .crows {
-    margin-top: 6vh;
+  .env-paper {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 4.2rem 1.2rem 1.6rem;
   }
-  .crow {
-    grid-template-columns: auto 1fr;
-    row-gap: 0.6vh;
+  .env-air {
+    left: 1.2rem;
+    top: 1.2rem;
+    font-size: 0.75rem;
   }
-  .crow .side,
-  .crow.mail .mailrow {
-    grid-column: 2;
-    text-align: left;
-    justify-content: flex-start;
+  .env-to {
+    position: static;
   }
-  .roll {
-    font-size: 15vw;
+  .env-name {
+    font-size: 2.6rem;
+  }
+  .stamps {
+    position: static;
+    gap: 0.7rem;
+  }
+  .stamp {
+    width: 5.9rem;
+    --r: 0.28rem;
+  }
+  .stamp-g {
+    font-size: 1.4rem;
+  }
+  .stamp b {
+    font-size: 1rem;
+  }
+  .stamp-s,
+  .stamp-n {
+    font-size: 0.68rem;
+  }
+  .pmark {
+    top: 0.4rem;
+    right: -7.5rem;
+    width: 15rem;
+  }
+  .letter {
+    --lh: 1.75rem;
+    padding: calc(var(--lh) * 2) 1.4rem calc(var(--lh) * 1.2) 2.6rem;
+    background-position:
+      -1.4rem 0,
+      0 calc(var(--lh) * 1.78),
+      0 0;
+  }
+  .letter-t {
+    font-size: 2.2rem;
+  }
+  .letter p {
+    font-size: 0.95rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cstk .ring,
-  .cband-tr,
-  .ctime .colon {
-    animation: none;
-  }
-  .crow::before,
-  .roll span,
-  .crow .side,
-  .crow .dot {
+  .stamp,
+  .inner .env .reveal {
     transition: none;
   }
 }

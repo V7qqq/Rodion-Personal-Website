@@ -53,7 +53,7 @@
     },
     "contact": {
       "title": "Contacto | Rodion",
-      "description": "Escríbeme por Telegram o por correo. Este sitio no rastrea a nadie."
+      "description": "Escríbeme por correo; mi código está en GitHub y mis clases, en Preply. Este sitio no rastrea a nadie."
     },
     "notFound": {
       "title": "Página no encontrada | Rodion",
@@ -73,7 +73,7 @@
     "teaser1": "Crecer como programador",
     "teaser2": "y como profesor.",
     "inkLabel": "Rodion: contacto",
-    "sticker": "escríbeme en Telegram ✦ escríbeme en Telegram ✦",
+    "sticker": "escríbeme un correo ✦ escríbeme un correo ✦",
     "stickerLabel": "Escríbeme: abrir Contacto",
     "skipIntro": "Saltar la intro",
     "replayIntro": "Repetir la intro",
@@ -310,11 +310,18 @@
     "s3": "Y al final, ganarme una autoridad\nreal en ambos campos."
   },
   "contact": {
-    "lead": "Cuatro formas de escribirme, en los cuatro colores de la R.",
+    "lead": "La mejor forma de escribirme es por correo. Mi código está en GitHub y mis clases, en Preply.",
+    "to": "Para",
+    "toName": "Rodion",
+    "country": "Kazajistán",
+    "airmail": "por avión",
+    "postmark": "hora local en Kazajistán",
+    "ghNote": "mi código",
+    "preplyNote": "mis clases",
+    "rating": "4,9 / 5",
+    "stampsLabel": "También estoy en",
     "time": "En Kazajistán son las {{time}}",
     "writeMe": "escríbeme",
-    "email": "Correo",
-    "preply": "Perfil en Preply",
     "show": "Mostrar correo",
     "copy": "Copiar",
     "copied": "Copiado",

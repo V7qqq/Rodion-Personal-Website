@@ -135,14 +135,6 @@
   font-size: 0.95rem;
   max-width: 58ch;
 }
-.inner .priv {
-  max-width: 58ch;
-  margin-top: 10vh;
-  color: var(--mist);
-}
-.inner .priv p {
-  margin: 0 0 1.4em;
-}
 
 @media (max-width: 767px), (pointer: coarse) {
   .inner .path {
