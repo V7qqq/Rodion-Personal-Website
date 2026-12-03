@@ -6,10 +6,15 @@ import { pageOf } from '../i18n/languages';
 import { NavContext } from './nav-context';
 import { THEME } from './theme';
 import { reducedMotion } from './env';
+import { BUILD, KIND_OF, resetCurtain } from './transitions';
 
-/* Page transition from the draft ("curtain"): five columns sweep up in the colour of the next page with its title,
-   the page is swapped while the screen is covered, then the title leaves and the columns fall away.
+/* Page transitions ("curtain"): the screen is covered in the colour of the next page with its title, the page is
+   swapped while it is covered, then it is uncovered. Each destination has its own way of doing it (transitions.ts):
+   columns from the draft, sheets for Teaching, a switched-off monitor for Code, a record for Music.
    With reduced motion the page changes at once. Provides NavContext, so every AppLink goes through it. */
+/** Milliseconds since a performance.now() time (called from the navigation handler, not during render). */
+const msSince = (t: number) => performance.now() - t;
+
 export function PageTransition({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
@@ -19,10 +24,18 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const live = useRef({ path: pathname, search, t });
   const q = useRef<{ busy: boolean; pending: string | null }>({ busy: false, pending: null });
   const page = pageOf(pathname);
+  // the last click, so the record of the Music transition grows from where you clicked (keyboard: the middle)
+  const press = useRef({ x: 0, y: 0, at: -1e9 });
 
   useEffect(() => {
     live.current = { path: pathname, search, t };
   }, [pathname, search, t]);
+
+  useEffect(() => {
+    const down = (e: PointerEvent) => (press.current = { x: e.clientX, y: e.clientY, at: performance.now() });
+    window.addEventListener('pointerdown', down, { capture: true, passive: true });
+    return () => window.removeEventListener('pointerdown', down, { capture: true });
+  }, []);
 
   const go = useMemo(() => {
     const root = document.documentElement;
@@ -45,7 +58,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
       const next = pageOf(path);
       const th = THEME[next];
       cur.style.setProperty('--cc', th.deep);
+      cur.style.setProperty('--cg', th.glow);
       ct.style.color = th.ink;
+      const kind = KIND_OF[next] ?? 'columns';
+      cur.dataset.kind = kind;
       const word = document.createElement('span');
       word.className = 'w';
       const name = next === 'notFound' ? live.current.t('notFound.title') : live.current.t(`common.nav.${next}`);
@@ -56,37 +72,35 @@ export function PageTransition({ children }: { children: ReactNode }) {
         word.append(s);
       }
       ct.replaceChildren(word);
-      const cols = cur.querySelectorAll('.col');
-      const chars = ct.querySelectorAll('.c');
-      gsap
-        .timeline({
-          onComplete: () => {
-            s.busy = false;
-            const p = s.pending;
-            s.pending = null;
-            if (p) run(p);
-          },
-          onInterrupt: () => {
-            s.busy = false;
-            root.classList.remove('covering');
-          },
-        })
-        .set(cur, { visibility: 'visible' })
-        .fromTo(
-          cols,
-          { scaleY: 0, transformOrigin: '50% 100%' },
-          { scaleY: 1, duration: 0.75, ease: 'expo.inOut', stagger: 0.055 },
-        )
-        .fromTo(chars, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: 'expo.out', stagger: 0.03 }, '-=.35')
-        // the screen is covered: swap the page; reveals of the new page wait (html.covering) until the curtain lifts
-        .add(() => {
+      resetCurtain(cur);
+      const p = press.current;
+      const fresh = msSince(p.at) < 1500;
+      const tl = gsap.timeline({
+        onComplete: () => {
+          s.busy = false;
+          gsap.set(cur, { visibility: 'hidden' });
+          const n = s.pending;
+          s.pending = null;
+          if (n) run(n);
+        },
+        onInterrupt: () => {
+          s.busy = false;
+          root.classList.remove('covering');
+        },
+      });
+      tl.set(cur, { visibility: 'visible' });
+      BUILD[kind](tl, {
+        cur,
+        title: ct,
+        chars: [...ct.querySelectorAll<HTMLElement>('.c')],
+        // the screen is covered: swap the page; reveals of the new page wait (html.covering) until it is uncovered
+        swap: () => {
           root.classList.add('covering');
           void navigate(to);
-        })
-        .to(chars, { yPercent: -110, duration: 0.5, ease: 'expo.in', stagger: 0.02 }, '+=.2')
-        .to(cols, { scaleY: 0, transformOrigin: '50% 0%', duration: 0.75, ease: 'expo.inOut', stagger: 0.055 }, '-=.2')
-        .add(() => root.classList.remove('covering'), '-=.55')
-        .set(cur, { visibility: 'hidden' });
+        },
+        uncover: () => root.classList.remove('covering'),
+        point: fresh ? { x: p.x, y: p.y } : { x: window.innerWidth / 2, y: window.innerHeight / 2 },
+      });
     };
     return run;
   }, [navigate]);
@@ -103,7 +117,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   useEffect(
     () => () => {
       const cur = curtain.current;
-      if (cur) gsap.killTweensOf(cur.querySelectorAll('.col'));
+      if (cur) resetCurtain(cur);
       document.documentElement.classList.remove('covering');
     },
     [],
@@ -116,6 +130,15 @@ export function PageTransition({ children }: { children: ReactNode }) {
         {[0, 20, 40, 60, 80].map((left) => (
           <div key={left} className="col" style={{ left: `${left}%` }} />
         ))}
+        {[0, 1, 2].map((i) => (
+          <div key={i} className={`sheet s${i}`} />
+        ))}
+        <div className="crt">
+          {Array.from({ length: 12 }, (_, i) => (
+            <div key={i} className="slice" style={{ top: `${(i * 100) / 12}%` }} />
+          ))}
+        </div>
+        <div className="disc" />
         <div className="ct" ref={title} />
       </div>
     </NavContext.Provider>
