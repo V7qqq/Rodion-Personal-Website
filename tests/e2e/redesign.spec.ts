@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { open } from './helpers';
 
-/* Checks for Rodion's change request of 3 Dec 2026 (docs/ai-log/006): UNT block, new Music, Teaching without the
+/* Checks for Rodion's change requests of 3–4 Dec 2026 (docs/ai-log/006–008): UNT block, new Music, Teaching without the
    languages block, one composition at any desktop zoom (DEC-32), and the per-page transitions. */
 
 test('DEC-31: Education shows the school average and the UNT result with every subject', async ({ page }) => {
@@ -68,4 +68,34 @@ test('every page has its own transition and each one ends on the new page with t
     await expect(page.locator('#curtain')).toBeHidden({ timeout: 6000 });
     await expect(page.locator('html')).not.toHaveClass(/covering/);
   }
+});
+
+test('Code: the expo room carries the title, and its exhibits ride through it as the page scrolls', async ({
+  page,
+  isMobile,
+}) => {
+  await open(page, '/en/code', { motion: true });
+  await expect(page.locator('main h1')).toHaveText(/Code/);
+  await expect(page.locator('.ex-wall h1')).toBeVisible();
+  const belt = page.locator('.ex-wall .ex-belt');
+  const before = await belt.evaluate((el) => el.style.transform);
+  await page.evaluate((y) => window.scrollBy(0, y), isMobile ? 600 : 1200);
+  await expect.poll(() => belt.evaluate((el) => el.style.transform)).not.toBe(before);
+  // the articles are still there under the room
+  await expect(page.locator('main')).toContainText('Russian with Rodion');
+  await expect(page.getByRole('heading', { name: 'Beebo Board' })).toBeVisible();
+});
+
+test('Contact: four ways to write, one per colour of the R, and a privacy text that matches DEC-31', async ({
+  page,
+}) => {
+  await open(page, '/en/contact');
+  const main = page.locator('main');
+  await expect(main.locator('.crow')).toHaveCount(4);
+  await expect(main.locator('a.crow[href^="https://t.me/"]')).toBeVisible();
+  await expect(main.locator('a.crow[href^="https://github.com/"]')).toBeVisible();
+  await expect(main.locator('a.crow[href*="preply.com"]')).toBeVisible();
+  await expect(main).toContainText(/In Kazakhstan it is \d\d:\d\d now/);
+  await expect(main).not.toContainText('address or grades');
+  await expect(main).toContainText('only the school average and the UNT result');
 });
