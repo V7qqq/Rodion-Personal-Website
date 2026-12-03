@@ -294,6 +294,53 @@
     ),
     repeating-radial-gradient(circle, rgba(3, 4, 10, 0) 0 0.9rem, rgba(3, 4, 10, 0.16) 0.9rem 1.05rem), var(--cc);
 }
+/* burst (Contact): circles in the four colours of the R, then the page's cream; a ring of "write me" */
+#curtain:not([data-kind='burst']) .burst,
+#curtain:not([data-kind='burst']) .bring {
+  display: none;
+}
+#curtain .burst i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  transform: scale(0);
+}
+#curtain .burst .b0 {
+  background: var(--c-study);
+}
+#curtain .burst .b1 {
+  background: var(--c-code);
+}
+#curtain .burst .b2 {
+  background: var(--c-teach);
+}
+#curtain .burst .b3 {
+  background: var(--c-play);
+}
+#curtain .burst .b4 {
+  background: var(--cc);
+}
+#curtain .bring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100vmin, 72rem);
+  height: min(100vmin, 72rem);
+  overflow: visible;
+  opacity: 0;
+}
+#curtain[data-kind='burst'] .ct {
+  font-size: clamp(2.8rem, calc(9 * var(--fvw)), 9rem); /* inside the ring */
+}
+#curtain .bring text {
+  font: 600 7.4px var(--display); /* user units of the 200-wide ring, so it scales with it */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--night);
+}
 #curtain .ct {
   position: absolute;
   inset: 0;
@@ -313,7 +360,7 @@
 }
 /* while the curtain covers the new page its reveals wait, so they play when it lifts (as in the draft) */
 html.covering.js .rv .ln > span {
-  transform: translateY(108%) !important;
+  transform: translateY(calc(100% + 0.45em)) !important;
 }
 html.covering.js .fx {
   opacity: 0 !important;

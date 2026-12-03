@@ -9,10 +9,10 @@ import { fontsReady, reducedMotion, smallOrTouch } from '../shell/env';
    colour) with a wobble of noise that calms down; idle letters change by themselves every 1.5 s, but never while the
    page scrolls. Every letter's width and the word's height are measured once in the plain font and locked, so the
    page never changes height when a letter changes typeface (bug Rodion reported in the draft). Above the word: an
-   cream Telegram sticker (cream, so the orange foot of the R shows) with rotating text that leans towards the cursor. */
+   cream sticker (so the orange foot of the R shows) with rotating text that leans towards the cursor; it opens
+   Contact (Rodion, log 009), with that page's own transition. */
 const WORD = ['R', 'O', 'D', 'I', 'O', 'N'];
 const STY = ['ital', 'out', 'lit'];
-const TELEGRAM = 'https://t.me/V7qq1';
 
 export function InkFooter() {
   const { t } = useTranslation();
@@ -179,16 +179,9 @@ export function InkFooter() {
           </span>
         ))}
       </AppLink>
-      <a
-        className="sticker"
-        ref={sticker}
-        href={TELEGRAM}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t('home.stickerLabel')}
-      >
+      <AppLink to="contact" className="sticker" ref={sticker} aria-label={t('home.stickerLabel')}>
         <RStickerArt text={t('home.sticker')} />
-      </a>
+      </AppLink>
     </div>
   );
 }

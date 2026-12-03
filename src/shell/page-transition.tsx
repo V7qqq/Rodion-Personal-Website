@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { gsap } from 'gsap';
-import { pageOf } from '../i18n/languages';
+import { LANGS, pageOf } from '../i18n/languages';
 import { NavContext } from './nav-context';
 import { THEME } from './theme';
 import { reducedMotion } from './env';
@@ -10,7 +10,8 @@ import { BUILD, KIND_OF, resetCurtain, TILE_MAX } from './transitions';
 
 /* Page transitions ("curtain"): the screen is covered in the colour of the next page with its title, the page is
    swapped while it is covered, then it is uncovered. Each destination has its own way of doing it (transitions.ts):
-   columns from the draft, flipping cards for Education, sheets for Teaching, a switched-off monitor for Code, a record for Music.
+   columns from the draft, flipping cards for Education, sheets for Teaching, a switched-off monitor for Code, a record
+   for Music, a burst of the R's four colours for Contact.
    With reduced motion the page changes at once. Provides NavContext, so every AppLink goes through it. */
 /** Milliseconds since a performance.now() time (called from the navigation handler, not during render). */
 const msSince = (t: number) => performance.now() - t;
@@ -18,7 +19,9 @@ const msSince = (t: number) => performance.now() - t;
 export function PageTransition({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // the ring of the Contact transition: "write me" in all four languages of the site
+  const ring = `${LANGS.map((l) => i18n.getFixedT(l)('contact.writeMe')).join(' ✦ ')} ✦ `.repeat(2);
   const curtain = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLDivElement>(null);
   const live = useRef({ path: pathname, search, t });
@@ -147,6 +150,21 @@ export function PageTransition({ children }: { children: ReactNode }) {
           ))}
         </div>
         <div className="disc" />
+        <div className="burst">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <i key={i} className={`b${i}`} />
+          ))}
+        </div>
+        <svg className="bring" viewBox="0 0 200 200" focusable="false">
+          <defs>
+            <path id="bring-path" d="M100 100m-88 0a88 88 0 1 1 176 0a88 88 0 1 1-176 0" />
+          </defs>
+          <text>
+            <textPath href="#bring-path" textLength="550" lengthAdjust="spacing">
+              {ring}
+            </textPath>
+          </text>
+        </svg>
         <div className="ct" ref={title} />
       </div>
     </NavContext.Provider>

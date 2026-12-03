@@ -10,14 +10,18 @@ import type { Page } from '../i18n/languages';
    - sheets (Teaching): three sheets slide on at an angle, like pages of an exercise book, and slide off the other way
    - crt (Code): scan lines slide in from alternating sides, the title decodes from random code glyphs, and the screen
      switches off like an old monitor (to a line, to a dot)
-   - vinyl (Music): a record grows from the point you clicked, turning, and spins away into the centre */
-export type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl';
+   - vinyl (Music): a record grows from the point you clicked, turning, and spins away into the centre
+   - burst (Contact): the four colours of the R burst out of the point you clicked one after another, then the cream
+     of Contact; a ring of "write me" in the four languages spins in around the title, whose letters pop up; on the
+     way out the circles close one by one into the middle, so the colours flash past in reverse */
+export type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl' | 'burst';
 
 export const KIND_OF: Partial<Record<Page | 'notFound', Kind>> = {
   education: 'tiles',
   teaching: 'sheets',
   code: 'crt',
   music: 'vinyl',
+  contact: 'burst',
 };
 
 export type Ctx = {
@@ -32,6 +36,10 @@ export type Ctx = {
   point: { x: number; y: number };
 };
 
+/** How far a title letter hides below (or above) its line. The line box has .26em of room under the letters for
+ *  descenders, so 110 % left the top of a capital peeking out (Rodion: "a small part of the first letter"). */
+const HIDE = 150;
+
 const q = (c: Ctx, sel: string) => [...c.cur.querySelectorAll<HTMLElement>(sel)];
 
 function columns(tl: gsap.core.Timeline, c: Ctx) {
@@ -41,9 +49,9 @@ function columns(tl: gsap.core.Timeline, c: Ctx) {
     { scaleY: 0, transformOrigin: '50% 100%' },
     { scaleY: 1, duration: 0.75, ease: 'expo.inOut', stagger: 0.055 },
   )
-    .fromTo(c.chars, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: 'expo.out', stagger: 0.03 }, '-=.35')
+    .fromTo(c.chars, { yPercent: HIDE }, { yPercent: 0, duration: 0.7, ease: 'expo.out', stagger: 0.03 }, '-=.35')
     .add(c.swap)
-    .to(c.chars, { yPercent: -110, duration: 0.5, ease: 'expo.in', stagger: 0.02 }, '+=.2')
+    .to(c.chars, { yPercent: -HIDE, duration: 0.5, ease: 'expo.in', stagger: 0.02 }, '+=.2')
     .to(cols, { scaleY: 0, transformOrigin: '50% 0%', duration: 0.75, ease: 'expo.inOut', stagger: 0.055 }, '-=.2')
     .add(c.uncover, '-=.55');
 }
@@ -116,12 +124,12 @@ function sheets(tl: gsap.core.Timeline, c: Ctx) {
   )
     .fromTo(
       c.chars,
-      { yPercent: 120, rotate: 8 },
+      { yPercent: HIDE, rotate: 8 },
       { yPercent: 0, rotate: 0, duration: 0.75, ease: 'expo.out', stagger: 0.025 },
       '-=.4',
     )
     .add(c.swap)
-    .to(c.chars, { yPercent: -120, rotate: -6, duration: 0.5, ease: 'expo.in', stagger: 0.015 }, '+=.15')
+    .to(c.chars, { yPercent: -HIDE, rotate: -6, duration: 0.5, ease: 'expo.in', stagger: 0.015 }, '+=.15')
     // the top sheet leaves first, as if the page were turned
     .to(
       [...sh].reverse(),
@@ -185,16 +193,71 @@ function vinyl(tl: gsap.core.Timeline, c: Ctx) {
     .add(c.uncover, '-=.7');
 }
 
-export const BUILD: Record<Kind, (tl: gsap.core.Timeline, c: Ctx) => void> = { columns, tiles, sheets, crt, vinyl };
+function burst(tl: gsap.core.Timeline, c: Ctx) {
+  const discs = q(c, '.burst i'); // blue, teal, pink, orange, cream
+  const ring = c.cur.querySelector<HTMLElement>('.bring');
+  if (!discs.length || !ring) return columns(tl, c);
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+  const { x, y } = c.point;
+  const r = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * 1.02;
+  tl.set(discs, { width: r * 2, height: r * 2, left: x - r, top: y - r, x: 0, y: 0, scale: 0 })
+    .set(ring, { opacity: 0 })
+    .to(discs, { scale: 1, duration: 1.05, ease: 'expo.inOut', stagger: 0.085 })
+    .fromTo(
+      ring,
+      { scale: 2.4, rotate: -140, opacity: 0 },
+      { scale: 1, rotate: 0, opacity: 1, duration: 1.1, ease: 'expo.out' },
+      '-=.5',
+    )
+    .fromTo(
+      c.chars,
+      { yPercent: 40, scale: 0, rotate: (i: number) => (i % 2 ? 28 : -28), opacity: 0 },
+      { yPercent: 0, scale: 1, rotate: 0, opacity: 1, duration: 0.75, ease: 'back.out(2.4)', stagger: 0.04 },
+      '<.1',
+    )
+    .add(c.swap)
+    .to(ring, { rotate: 70, duration: 0.6, ease: 'none' })
+    .to(
+      c.chars,
+      {
+        scale: 0,
+        rotate: (i: number) => (i % 2 ? -30 : 30),
+        opacity: 0,
+        duration: 0.4,
+        ease: 'power3.in',
+        stagger: 0.02,
+      },
+      '<.15',
+    )
+    .to(ring, { scale: 0.2, rotate: 260, opacity: 0, duration: 0.6, ease: 'power3.in' }, '<')
+    // the circles close one by one into the middle, the cream first: the four colours flash past in reverse
+    .to(
+      [...discs].reverse(),
+      { scale: 0, x: W / 2 - x, y: H / 2 - y, duration: 0.95, ease: 'expo.inOut', stagger: 0.075 },
+      '-=.3',
+    )
+    .add(c.uncover, '-=.7');
+}
+
+export const BUILD: Record<Kind, (tl: gsap.core.Timeline, c: Ctx) => void> = {
+  columns,
+  tiles,
+  sheets,
+  crt,
+  vinyl,
+  burst,
+};
 
 /** Puts every curtain layer back to "off screen", so a transition interrupted halfway leaves nothing behind. */
 export function resetCurtain(cur: HTMLElement) {
-  const all = cur.querySelectorAll<HTMLElement>('.col, .tile, .sheet, .slice, .disc, .crt, .ct');
+  const all = cur.querySelectorAll<HTMLElement>('.col, .tile, .sheet, .slice, .disc, .crt, .ct, .burst i, .bring');
   gsap.killTweensOf(all);
   gsap.set(cur.querySelectorAll('.col'), { scaleY: 0 });
   gsap.set(cur.querySelectorAll('.tile'), { scale: 0 });
   gsap.set(cur.querySelectorAll('.sheet'), { x: 0, y: 0, xPercent: 70, yPercent: 120, rotate: 16 });
   gsap.set(cur.querySelectorAll('.slice'), { x: 0, xPercent: 101 });
-  gsap.set(cur.querySelectorAll('.disc'), { scale: 0, x: 0, y: 0 });
+  gsap.set(cur.querySelectorAll('.disc, .burst i'), { scale: 0, x: 0, y: 0 });
+  gsap.set(cur.querySelectorAll('.bring'), { opacity: 0 });
   gsap.set(cur.querySelectorAll('.crt, .ct'), { clearProps: 'transform,opacity' });
 }
