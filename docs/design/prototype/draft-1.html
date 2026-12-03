@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodion — motion draft 1</title>
+<meta name="description" content="Motion draft for Rodion's personal website (not the final site).">
+<style>
+/* ---------- fonts (self-hosted, OFL-1.1, Kazakh glyphs checked in DEC-27) ---------- */
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(fonts/oswald-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(fonts/oswald-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF}
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(fonts/literata-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(fonts/literata-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+
+/* ---------- tokens: "night + four branch colours" ---------- */
+:root{
+  --night:#03040A;        /* sky at zenith */
+  --dusk:#0B1030;         /* sky at the horizon */
+  --moon:#ECE8F6;         /* text */
+  --mist:#9198B4;         /* secondary text */
+  --line:rgba(236,232,246,.14);
+  --c-study:#5B97FF;      /* KBTU blue, lifted for contrast on night (KBTU #0D6EFD / #002F6C) */
+  --c-teach:#FF7AAC;      /* Preply pink */
+  --c-code:#2BD9C8;       /* teal of the "Russian with Rodion" platform */
+  --c-play:#FFB13B;       /* stage light */
+  --accent:#E6E0FF;       /* tweened per branch */
+  --glow:#141A44;         /* tweened per branch */
+  --display:Oswald,"Arial Narrow",sans-serif;
+  --text:Literata,Georgia,serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night);color:var(--moon);-webkit-text-size-adjust:100%;scrollbar-gutter:stable}  /* no jump when the intro unlocks scrolling */
+body{margin:0;font:400 1.125rem/1.65 var(--text);min-height:100vh;
+  background:radial-gradient(130% 70% at 50% 115%,var(--glow) 0%,transparent 60%),
+             linear-gradient(180deg,var(--night) 0%,#05071A 55%,var(--dusk) 100%) fixed}
+body.locked{overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:95;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--moon);color:var(--night);padding:8px 14px}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+
+/* ---------- R mark: stem = study, bowl = teach, leg = code; widths are measured from Oswald SemiBold (shapeR) ---------- */
+.rmark{display:block;overflow:visible}
+.rmark .st{fill:none;stroke-linecap:butt;stroke-linejoin:miter}
+.rmark .s1{stroke:var(--c-study);stroke-width:var(--rws,14)}
+.rmark .s2{stroke:var(--c-teach);stroke-width:var(--rwb,14)}
+.rmark .s3{stroke:var(--c-code);stroke-width:var(--rwl,14)}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:hidden}
+#intro[hidden]{display:none}
+#intro .intro-bg{position:absolute;inset:0;background:var(--night)}
+#introR{position:relative;height:min(76vh,118vw);aspect-ratio:100/140;width:auto}
+#introR .ph{opacity:0}
+#introWords{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  font:500 clamp(1.5rem,3.6vw,3.4rem)/1.12 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--mist)}
+#introWords .fl{white-space:nowrap;opacity:0;will-change:transform,opacity}
+#introWords span{margin-right:.55em}
+/* ---------- preloader: a real 0-100 count of fonts and photos, then the curtain lifts into the intro ---------- */
+#pre{position:fixed;inset:0;z-index:96;background:var(--night);pointer-events:none}
+#pre[hidden]{display:none}
+#pre .num{position:absolute;right:var(--pad);bottom:3vh;overflow:hidden;font:600 clamp(5rem,16vw,14rem)/1 var(--display);font-variant-numeric:tabular-nums}
+#pre .num span{display:inline-block}
+#pre .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--moon);transform-origin:0 50%;transform:scaleX(0)}
+#skipIntro{position:absolute;right:var(--pad);bottom:28px;font:500 .95rem var(--display);letter-spacing:.06em;color:var(--mist)}
+#skipIntro:hover{color:var(--moon)}
+
+/* ---------- header ---------- */
+#hdr{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;justify-content:space-between;
+  padding:18px var(--pad);pointer-events:none}
+#hdr>*{pointer-events:auto}
+#hdr::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,4,10,.92),rgba(3,4,10,.6) 60%,transparent);opacity:var(--hb,0);transition:opacity .4s}
+.brand{display:flex;align-items:flex-end;gap:8px;text-decoration:none;font:500 1.35rem/1 var(--display);letter-spacing:.04em}
+.brand .rmark{height:34px;width:auto;aspect-ratio:100/140}
+.brand span{padding-bottom:5px}
+.tools{display:flex;align-items:center;gap:clamp(10px,2vw,28px);font:500 .95rem/1 var(--display);letter-spacing:.05em}
+.langs{display:flex;gap:2px}
+.langs button{padding:8px 7px;color:var(--mist);transition:color .3s}
+.langs button[aria-pressed=true]{color:var(--accent)}
+.langs button:hover{color:var(--moon)}
+#menuBtn{display:flex;align-items:center;gap:10px;padding:10px 0 10px 6px;font-size:1.05rem}
+#menuBtn i{display:block;width:26px;height:10px;position:relative}
+#menuBtn i::before,#menuBtn i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+#menuBtn i::before{top:0} #menuBtn i::after{bottom:0}
+#menuBtn[aria-expanded=true] i::before{transform:translateY(4px) rotate(45deg)}
+#menuBtn[aria-expanded=true] i::after{transform:translateY(-4px) rotate(-45deg)}
+
+/* ---------- home hero ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Rodion, out of focus, behind the stars: the focus pulls in when the intro ends */
+.me{position:absolute;inset:-4%;background:72% 32%/cover no-repeat;opacity:0;pointer-events:none;filter:blur(12px) saturate(.7);
+  -webkit-mask-image:radial-gradient(55% 70% at 68% 38%,#000 25%,transparent 78%);mask-image:radial-gradient(55% 70% at 68% 38%,#000 25%,transparent 78%)}
+.hero-copy{position:absolute;left:var(--pad);right:var(--pad);top:14vh;text-align:center}
+.name{margin:0;font:600 clamp(5.6rem,22vw,23rem)/.82 var(--display);
+  letter-spacing:-.01em;display:flex;align-items:flex-end;justify-content:center;white-space:nowrap}
+.name .cl{display:inline-block;overflow:hidden;padding:.06em 0 .14em;margin:-.06em 0 -.14em}  /* room for the round bottoms of O and D */
+.name .l{display:inline-block}
+#heroR{visibility:hidden;height:1em;width:auto;aspect-ratio:100/140;margin:0 -.045em 0 -.07em;flex:none}
+.tag{margin:3.2vh 0 0;
+  font:italic 400 clamp(1.15rem,2.1vw,1.7rem)/1.3 var(--text);color:var(--moon);max-width:30ch;margin-left:auto;margin-right:auto}
+/* code lanes: four full-width rectangles, the label in the middle; on hover a rectangle shrinks to the left into a bar,
+   a caret blinks as if waiting for input, then the function types out. A click finishes the code quickly, then opens the page */
+.lanes{position:absolute;left:var(--pad);right:var(--pad);top:61%;bottom:6%;display:grid;grid-template-rows:repeat(4,1fr);gap:8px}
+.lane{position:relative;display:flex;align-items:center;min-height:0;text-decoration:none;color:var(--mist)}
+.lane .tab{position:absolute;inset:0;background:var(--sc);border-radius:2px;
+  transform-origin:0 50%;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.lane .tab b{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(1.1rem,1.7vw,1.6rem)/1 var(--display);
+  letter-spacing:.06em;color:var(--night);white-space:nowrap;transition:opacity .25s .2s}
+.lane.open .tab{transform:scaleX(var(--k,.005))}   /* --k = 5 px / lane width, set by lanes.fit() */
+.lane.open .tab b{opacity:0;transition-delay:0s;transition-duration:.12s}
+.cline{position:relative;margin-left:calc(5px + clamp(14px,1.6vw,22px));min-width:0;
+  font:400 clamp(.78rem,1.15vw,1.05rem)/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--mist);white-space:pre-wrap}
+.cline .o{color:var(--moon)} .cline .m{color:var(--sc)} .cline .s{color:#D9D4EA} .cline .n{color:var(--sc)}
+.cline .caret{background:var(--sc);width:.55em}
+
+.teaser{padding:22vh var(--pad) 16vh;max-width:1400px}
+.teaser a{display:block;text-decoration:none;font:500 clamp(2.4rem,6.6vw,6.4rem)/1 var(--display);letter-spacing:-.005em}
+.teaser a .u{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 3px no-repeat;transition:background-size .8s cubic-bezier(.16,1,.3,1)}
+.teaser a:hover .u{background-size:100% 3px}
+.foot{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;padding:34px var(--pad) 40px;border-top:1px solid var(--line);color:var(--mist);font-size:.95rem}
+.foot button,.foot a{color:var(--moon);text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- inner pages ---------- */
+.page[hidden]{display:none}
+.inner{padding:150px var(--pad) 120px;max-width:1440px}
+.ptitle{margin:0 0 6vh;font:600 clamp(4.4rem,15vw,15rem)/.86 var(--display);color:var(--accent);letter-spacing:-.01em}
+.ln{display:block;overflow:hidden;padding:.05em 0 .14em;margin:-.05em 0 -.14em}
+.ln>span{display:inline-block}
+.js .rv .ln>span{transform:translateY(108%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.js .rv.in .ln>span{transform:none}
+.js .fx{opacity:0;transition:opacity 1s .15s}
+.js .fx.in{opacity:1}
+.lede{font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.45;max-width:36ch;margin:0 0 9vh}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:6vh 5vw;align-items:start}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 28px;border-top:1px solid var(--line)}
+.facts dt,.facts dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts dt{font:600 2.4rem/1 var(--display);color:var(--accent)}
+.facts dd{align-self:center;color:var(--moon)}
+figure{margin:0} figcaption{margin-top:10px;font-size:.9rem;color:var(--mist)}
+.shot{width:100%;height:auto;display:block;border-radius:3px;background:#111}
+.todo{border:1px dashed color-mix(in srgb,var(--accent) 60%,transparent);padding:22px 24px;color:var(--mist);font-style:italic}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:7vh 4vw;margin-top:12vh}
+.q{margin:0;border-top:2px solid var(--accent);padding-top:18px}
+.q:nth-child(3n+2){margin-top:6vh}                               /* a loose rhythm instead of a row of equal cards */
+.q blockquote{margin:0;font:italic 400 clamp(1.2rem,1.7vw,1.5rem)/1.5 var(--text);color:var(--moon)}
+.q blockquote::before{content:"\201C"} .q blockquote::after{content:"\201D"}
+.q figcaption{margin-top:14px;font:500 1rem var(--display);letter-spacing:.04em;color:var(--accent)}
+.qsrc{margin-top:6vh;color:var(--mist);font-size:.95rem;max-width:60ch}
+
+/* education */
+.kbtu{position:relative;margin:12vh 0 8vh;font:700 clamp(6rem,30vw,30rem)/.8 var(--display);letter-spacing:-.02em;user-select:none}
+.kbtu span{display:block}
+.kbtu .o{color:transparent;-webkit-text-stroke:2px var(--accent)}
+.kbtu .f{position:absolute;inset:0;color:var(--accent);clip-path:inset(-10% 100% -30% 0)}   /* negative top/bottom: the glyphs reach outside the .8 line box */
+.path{display:grid;grid-template-columns:5fr 7fr;gap:5vw;align-items:end;margin-top:10vh}
+.path .now{margin-bottom:10vh}          /* school first and lower, KBTU later and higher */
+/* subjects: a wheel that turns with the scroll, or the plain grid */
+.subhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 6vh}
+.subhead .ptitle{margin:0}
+.view{display:flex;gap:4px;font:500 1rem var(--display);letter-spacing:.06em}
+.view[hidden]{display:none}
+.view button{padding:8px 14px;border:1px solid var(--line);border-radius:2px;color:var(--mist);transition:color .3s,background-color .3s}
+.view button[aria-pressed=true]{color:var(--night);background:var(--accent);border-color:var(--accent)}
+.wheel{position:relative;height:calc(var(--n,30) * 9vh + 100vh);margin:-40vh calc(var(--pad) * -1) 0;pointer-events:none}
+/* the first subject sits mid-screen of the sticky frame; pulling the frame 40vh up removes the gap under "Subjects"
+   (pointer-events off, so the Wheel / Grid buttons under it still work) */
+.wheel[hidden]{display:none}
+.wheel .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.wheel ul{list-style:none;margin:0;padding:0}
+.wheel li{position:absolute;left:var(--pad);top:50%;margin-top:-.6em;white-space:nowrap;transform-origin:calc(var(--r,800px) * -1) 50%;
+  font:500 clamp(1.5rem,3.6vw,3.4rem)/1.2 var(--display);color:var(--moon);opacity:0}
+.wheel .t{display:inline-block;transform-origin:0 60%;transition:transform .35s cubic-bezier(.16,1,.3,1),color .35s}
+.wheel li.on .t{transform:scale(1.18);color:var(--accent)}
+.wheel i{position:absolute;left:0;bottom:100%;margin-bottom:.35em;font:500 .85rem/1 var(--display);font-style:normal;letter-spacing:.06em;padding:5px 9px;border-radius:2px;
+  background:rgba(236,232,246,.1);color:var(--mist);opacity:0;transition:opacity .3s}   /* the semester, above the subject in focus */
+.wheel li.on i{opacity:1}
+.sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 22px}
+.sem section{border-top:2px solid var(--accent);padding-top:14px;margin-bottom:34px}
+.sem h3{margin:0 0 10px;font:500 1.35rem var(--display);letter-spacing:.03em;color:var(--accent)}
+.sem ul{list-style:none;margin:0;padding:0;font-size:1rem;line-height:1.5}
+.sem li{padding:4px 0}
+.sem .now h3::after{content:" (now)";color:var(--mist);font-size:1rem}
+
+/* code */
+.proj{font:600 clamp(3rem,9vw,9rem)/.95 var(--display);margin:0 0 4vh;cursor:default}
+.proj .ch{display:inline-block;min-width:.2em}
+.term{background:#050B0C;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:4px;padding:22px 24px;
+  font:400 .98rem/1.7 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#BFEFEA;min-height:16em;white-space:pre-wrap}
+.term .k{color:var(--accent)}
+.caret{display:inline-block;width:.6em;height:1.1em;vertical-align:-.15em;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.blurred{filter:blur(5px) saturate(.8)}
+.pj p{max-width:46ch;margin:0 0 2.4vh;line-height:1.6}
+.pj .lede{margin-bottom:4vh}
+.pj a{color:var(--accent);text-underline-offset:5px}
+.contrib{margin-top:14vh}
+
+/* music */
+.stage{position:relative;--mx:50%;--my:30%}
+.stage::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,177,59,.22),transparent 65%)}
+.marq{overflow:hidden;margin:4vh calc(var(--pad)*-1) 10vh;border-block:1px solid var(--line);padding:2vh 0}
+.marq .tr{display:flex;width:max-content;animation:marq 26s linear infinite}
+.marq span{font:600 clamp(3rem,9vw,8.5rem)/1 var(--display);padding-right:.6em;white-space:nowrap}
+.marq span:nth-child(odd){color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+.marq span:nth-child(even){color:var(--accent)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* videos: a vertical Short and a 16:9 video, columns sized so both are the same height */
+.vids{display:grid;grid-template-columns:81fr 256fr;gap:20px;align-items:end}
+.vbox{position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(80% 60% at 50% 0%,rgba(255,177,59,.35),transparent 70%),#0B0805}
+.vbox.v{aspect-ratio:9/16} .vbox.h{aspect-ratio:16/9}
+.vbox iframe,.vid{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid{display:grid;place-content:center;justify-items:center;gap:16px;font:500 1.3rem var(--display);letter-spacing:.04em;color:var(--moon)}
+.vid b{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;border:2px solid var(--accent);
+  transition:transform .4s cubic-bezier(.16,1,.3,1),background-color .3s}
+.vid b::before{content:"";border-left:20px solid var(--accent);border-block:12px solid transparent;margin-left:6px}
+.vid:hover b,.vid:focus-visible b{transform:scale(1.08);background-color:rgba(255,177,59,.14)}
+.note{color:var(--mist);font-size:.95rem;margin:3vh 0 6vh}
+.top{margin:0 0 12vh}
+.top h2{font:600 clamp(2.2rem,5vw,4.4rem)/1 var(--display);margin:0 0 5vh}
+.top ol{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:5vw;counter-reset:t}
+.top li{counter-increment:t;break-inside:avoid;display:grid;grid-template-columns:2.4em 1fr;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.top li::before{content:counter(t);font:600 1.5rem/1 var(--display);color:var(--accent)}
+.top b{font:500 clamp(1.2rem,1.8vw,1.55rem)/1.25 var(--display);letter-spacing:.02em}
+.top span{display:block;color:var(--mist);font-size:.95rem;margin-top:3px}
+.top p{color:var(--mist);margin:3vh 0 0;max-width:60ch}
+
+/* ---------- ink footer: RODION whose letters change their ink under the cursor, and a Telegram sticker ---------- */
+.ink{position:relative;padding:22vh var(--pad) 8vh;overflow:hidden}
+.ink-word{margin:0;display:flex;justify-content:space-between;align-items:baseline;font:600 clamp(5rem,23vw,24rem)/.9 var(--display);color:var(--moon);
+  user-select:none;text-decoration:none;pointer-events:none}   /* only the letters are the link, not the gaps around the sticker */
+.ink-word .g{display:inline-block;text-align:center;transform-origin:50% 100%;transition:color .4s;pointer-events:auto}
+.ink-word .g.wob{filter:url(#inkF)}
+.ink-word .g.ital{font:italic 400 1.08em/.9 "Instrument Serif",Georgia,serif;color:var(--c-teach)}
+.ink-word .g.out{color:transparent;-webkit-text-stroke:2px var(--c-code)}
+.ink-word .g.lit{font:italic 300 .9em/.9 var(--text);color:var(--c-study)}
+.sticker{position:absolute;right:calc(var(--pad) + 1%);top:2vh;width:clamp(110px,12vw,170px);aspect-ratio:1;display:block;z-index:2}
+.sticker svg{width:100%;height:100%;display:block;overflow:visible}
+.sticker .disc{fill:var(--c-play)}
+.sticker text{font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;fill:var(--night)}
+.sticker .ring{transform-box:view-box;transform-origin:50% 50%;animation:spin 16s linear infinite}
+.sticker:hover .ring{animation-duration:5s}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- draft only: switches for the new effects, so Rodion can approve them one by one ---------- */
+#fxBtn{position:fixed;left:14px;bottom:14px;z-index:80;font:500 .85rem var(--display);letter-spacing:.05em;padding:8px 12px;
+  border:1px solid var(--line);border-radius:3px;background:rgba(3,4,10,.85);color:var(--mist)}
+#fxPanel{position:fixed;left:14px;bottom:56px;z-index:80;width:min(380px,calc(100vw - 28px));background:rgba(3,4,10,.96);
+  border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:.92rem;line-height:1.35}
+#fxPanel[hidden]{display:none}
+#fxPanel p{margin:0 0 8px;color:var(--mist);font-size:.82rem}
+#fxPanel label{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+#fxPanel input{accent-color:var(--accent);margin-top:.2em}
+
+/* odometer: each digit is a column 0-9 twice, rolled to its digit */
+.odo{display:inline-flex;overflow:hidden;height:1em;line-height:1;vertical-align:top}
+.odo .col{display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
+.odo .col>span{height:1em}
+.odo .sep{display:inline-block}
+/* reading line: words of the Future page light up as they pass 60 % of the screen */
+.big .w{opacity:.16;transition:opacity .5s}
+.big .w.lit{opacity:1}
+/* tilt: the photo turns towards the cursor; a soft light follows it */
+.tl{display:block;position:relative;border-radius:3px;transform-style:preserve-3d;will-change:transform}
+.tl .glare{position:absolute;inset:0;border-radius:3px;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:soft-light;
+  background:radial-gradient(40% 50% at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.75),transparent 70%)}
+.tl:hover .glare{opacity:1}
+
+/* future / contact */
+.big{font:500 clamp(2.4rem,6.4vw,6.4rem)/1.02 var(--display);margin:0 0 4vh;max-width:18ch}
+.big:nth-of-type(2){padding-left:8vw} .big:nth-of-type(3){padding-left:16vw;color:var(--accent)}
+.contact a.tg{font:600 clamp(2.4rem,7vw,7rem)/1 var(--display);text-decoration:none;color:var(--accent)}
+.contact a.tg:hover,.contact a.gh:hover{text-decoration:underline;text-underline-offset:8px}
+.contact a.gh{display:inline-block;margin-top:3vh;font:600 clamp(1.8rem,4.4vw,4.2rem)/1 var(--display);text-decoration:none;color:var(--moon)}
+.mailrow{margin:5vh 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 22px}
+.reveal{font:500 1.3rem var(--display);letter-spacing:.04em;border-bottom:2px solid var(--accent);padding-bottom:4px;text-decoration:none;color:var(--moon)}
+a.reveal{font-size:clamp(1.3rem,3vw,2.2rem)}
+.copy{font:500 .95rem var(--display);letter-spacing:.06em;color:var(--mist);padding:6px 10px;border:1px solid var(--line);border-radius:2px}
+.copy:hover{color:var(--moon)}
+.priv{max-width:58ch;color:var(--mist);margin-top:10vh}
+
+/* ---------- curtain (art of documentary) ---------- */
+#curtain{position:fixed;inset:0;z-index:90;visibility:hidden;pointer-events:none;--cc:#fff}
+#curtain .col{position:absolute;top:0;bottom:0;width:20.2%;background:var(--cc);transform:scaleY(0)}
+#curtain .ct{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(3.4rem,13vw,14rem)/1 var(--display);white-space:nowrap}
+#curtain .ct .w{display:block;overflow:hidden;padding:.06em 0}
+#curtain .c{display:inline-block}
+
+/* ---------- full-screen menu (steviaplease) ---------- */
+#menu{position:fixed;inset:0;z-index:60;display:flex;align-items:center;padding:110px var(--pad) 50px;background:rgba(3,4,10,.94)}
+#menu[hidden]{display:none}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu li{overflow:hidden}
+#menu a{display:inline-block;text-decoration:none;font:600 clamp(2.6rem,8.4vh,6.4rem)/1.02 var(--display);color:var(--moon);transition:color .35s,opacity .35s}
+#menu a span{display:inline-block}
+#menu ul:hover a{opacity:.28}
+#menu ul a:hover,#menu ul a:focus-visible{opacity:1;color:var(--mc)}
+#mprev{position:fixed;left:52vw;top:0;width:min(620px,42vw);height:min(420px,28vw);margin:-210px 0 0;border-radius:3px;z-index:61;pointer-events:none;
+  overflow:hidden;background:#05061a;transform:scale(0)}
+#mprev i{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+#mprev i.on{opacity:1}
+
+/* ---------- cursor: a macOS-style arrow (drawn here, not Apple's artwork); links keep the system hand ---------- */
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 3.2v16.4l4-3.9 2.6 6 2.9-1.3-2.6-5.9h5.6z' fill='%23000' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto}
+a,button,[role=button],label,summary{cursor:pointer}
+
+/* ---------- mobile ---------- */
+@media (max-width:767px),(pointer:coarse){
+  #mprev{display:none}
+  .brand span{display:none}
+  .lanes{top:58%;bottom:5%}
+  .cline{font-size:.72rem;line-height:1.4}
+  .tools{gap:6px}
+  .langs button{padding:8px 5px}
+  .big:nth-of-type(2),.big:nth-of-type(3){padding-left:0}
+  .vids,.path{grid-template-columns:1fr}
+  .ink{padding-top:12vh}
+  .sticker{position:relative;right:auto;top:auto;margin:5vh 0 0 auto}   /* under the word, not over it */
+  .vbox.v{max-width:340px}
+  .path .now{margin-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .marq .tr,.sticker .ring{animation:none}
+  .js .rv .ln>span{transform:none;transition:none}
+  .js .fx{opacity:1;transition:none}
+}
+</style>
+</head>
+<body class="locked">
+<div id="pre" hidden aria-hidden="true"><div class="num"><span>0</span></div><div class="bar"></div></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared clip for the R leg: flat top hidden under the bowl, flat foot on the baseline -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="legClip" clipPathUnits="userSpaceOnUse"><rect x="-60" y="66" width="220" height="52"/></clipPath>
+  <!-- ink: noise pushes the pixels around; the scale is animated from strong to 0 -->
+  <filter id="inkR" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <!-- footer letters: the same ink wobble, finer noise -->
+  <filter id="inkF" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<!-- intro: a field of roles in four languages slides together behind a full-screen R; the R is drawn stroke by stroke,
+     opens as a window onto the photo, then shrinks into the name -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-bg"></div>
+  <div id="introWords"></div>
+  <svg id="introR" class="rmark" viewBox="0 0 100 140">
+    <defs>
+      <mask id="rmask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="220">
+        <g fill="none" stroke="#fff" stroke-width="14">
+          <path class="m3" d="M40.9 58.2L85.1 125.8" clip-path="url(#legClip)"/><path class="m2" d="M22 14H50A24 26 0 0 1 50 66H22"/><path class="m1" d="M22 7V118"/>
+        </g>
+      </mask>
+    </defs>
+    <path class="st s3 dr" d="M40.9 58.2L85.1 125.8" clip-path="url(#legClip)"/>
+    <path class="st s2 dr" d="M22 14H50A24 26 0 0 1 50 66H22"/>
+    <path class="st s1 dr" d="M22 7V118"/>
+    <image class="ph" x="-30" y="-10" width="160" height="150" preserveAspectRatio="xMidYMid slice" mask="url(#rmask)"/>
+  </svg>
+  <button id="skipIntro" type="button">Skip intro</button>
+</div>
+
+<header id="hdr">
+  <a class="brand" href="#/home" aria-label="Rodion, home">
+    <svg class="rmark" viewBox="0 0 100 140" aria-hidden="true">
+      <path class="st s3" d="M40.9 58.2L85.1 125.8" clip-path="url(#legClip)"/><path class="st s2" d="M22 14H50A24 26 0 0 1 50 66H22"/><path class="st s1" d="M22 7V118"/>
+    </svg>
+    <span>Rodion</span>
+  </a>
+  <div class="tools">
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="kk" aria-pressed="false">Қаз</button>
+      <button type="button" data-lang="ru" aria-pressed="false">Рус</button>
+      <button type="button" data-lang="en" aria-pressed="true">Eng</button>
+      <button type="button" data-lang="es" aria-pressed="false">Esp</button>
+    </div>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" data-mag><span data-i="menu">Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<nav id="menu" hidden aria-label="Main">
+  <ul>
+    <li><a href="#/home" style="--mc:#E6E0FF" data-prev="home"><span data-i="home">Home</span></a></li>
+    <li><a href="#/education" style="--mc:var(--c-study)" data-prev="education"><span data-i="education">Education</span></a></li>
+    <li><a href="#/teaching" style="--mc:var(--c-teach)" data-prev="teaching"><span data-i="teaching">Teaching</span></a></li>
+    <li><a href="#/code" style="--mc:var(--c-code)" data-prev="code"><span data-i="code">Code</span></a></li>
+    <li><a href="#/music" style="--mc:var(--c-play)" data-prev="music"><span data-i="music">Music</span></a></li>
+    <li><a href="#/future" style="--mc:#B9A7FF" data-prev="future"><span data-i="future">Future</span></a></li>
+    <li><a href="#/contact" style="--mc:#F1ECDF" data-prev="contact"><span data-i="contact">Contact</span></a></li>
+  </ul>
+</nav>
+<div id="mprev" aria-hidden="true"><i></i><i></i></div>
+
+<div id="curtain" aria-hidden="true">
+  <div class="col" style="left:0"></div><div class="col" style="left:20%"></div><div class="col" style="left:40%"></div><div class="col" style="left:60%"></div><div class="col" style="left:80%"></div>
+  <div class="ct"></div>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= HOME ================= -->
+<section class="page" data-page="home">
+  <div class="hero" id="hero">
+    <div class="me" id="me" aria-hidden="true"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+    <h1 class="name" aria-label="Rodion">
+      <svg id="heroR" class="rmark" viewBox="0 0 100 140" aria-hidden="true">
+        <path class="st s3" d="M40.9 58.2L85.1 125.8" clip-path="url(#legClip)"/><path class="st s2" d="M22 14H50A24 26 0 0 1 50 66H22"/><path class="st s1" d="M22 7V118"/>
+      </svg>
+      <span class="cl" aria-hidden="true"><span class="l">O</span></span><span class="cl" aria-hidden="true"><span class="l">D</span></span><span class="cl" aria-hidden="true"><span class="l">I</span></span><span class="cl" aria-hidden="true"><span class="l">O</span></span><span class="cl" aria-hidden="true"><span class="l">N</span></span>
+    </h1>
+    <p class="tag" data-i="tag">Programmer, teacher, guitarist.</p>
+    </div>
+    <nav class="lanes" id="lanes" aria-label="Branches">
+      <a class="lane" href="#/education" style="--sc:var(--c-study)"><span class="tab"><b data-i="s0">study</b></span><code class="cline"></code></a>
+      <a class="lane" href="#/teaching" style="--sc:var(--c-teach)"><span class="tab"><b data-i="s1">teach</b></span><code class="cline"></code></a>
+      <a class="lane" href="#/code" style="--sc:var(--c-code)"><span class="tab"><b data-i="s2">code</b></span><code class="cline"></code></a>
+      <a class="lane" href="#/music" style="--sc:var(--c-play)"><span class="tab"><b data-i="s3">play</b></span><code class="cline"></code></a>
+    </nav>
+  </div>
+
+  <div class="teaser rv">
+    <a href="#/future"><span class="ln"><span><span class="u">Grow as a programmer</span></span></span><span class="ln"><span><span class="u">and as a teacher.</span></span></span></a>
+  </div>
+
+  <div class="ink" id="ink">
+    <a class="ink-word" href="#/contact" aria-label="Rodion: contact"><span class="g" aria-hidden="true">R</span><span class="g" aria-hidden="true">O</span><span class="g" aria-hidden="true">D</span><span class="g" aria-hidden="true">I</span><span class="g" aria-hidden="true">O</span><span class="g" aria-hidden="true">N</span></a>
+    <a class="sticker" href="https://t.me/V7qq1" target="_blank" rel="noopener" aria-label="Write me on Telegram (opens in a new tab)">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="stkPath" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
+        <circle class="disc" cx="100" cy="100" r="99"/>
+        <g class="ring"><text><textPath href="#stkPath" textLength="474" lengthAdjust="spacing" data-i="sticker">write me on Telegram ✦ write me on Telegram ✦</textPath></text></g>
+        <svg class="rmark" x="76" y="66" width="48" height="67" viewBox="0 0 100 140">
+          <path class="st s3" d="M40.9 58.2L85.1 125.8" clip-path="url(#legClip)"/><path class="st s2" d="M22 14H50A24 26 0 0 1 50 66H22"/><path class="st s1" d="M22 7V118"/>
+        </svg>
+      </svg>
+    </a>
+  </div>
+
+  <footer class="foot">
+    <span>Motion draft 1, not the final site. Body text is English only in this draft; menu, labels and tagline switch language.</span>
+    <span><button type="button" id="replay">Replay intro</button> &nbsp; <a href="?view=mobile">Mobile mode</a> &nbsp; <a href="?motion=reduce">Reduced motion</a></span>
+  </footer>
+</section>
+
+<!-- ================= EDUCATION (KBTU blue) ================= -->
+<section class="page" data-page="education" hidden>
+  <div class="inner">
+    <h1 class="ptitle rv"><span class="ln"><span data-i="education">Education</span></span></h1>
+    <div class="two fx">
+      <p class="lede">Kazakh-British Technical University (KBTU), Information Systems, 3rd year.</p>
+      <dl class="facts"><dt>KBTU</dt><dd>Information Systems, 2024 to now</dd><dt>76</dt><dd>Before KBTU: secondary school No. 76, Almaty</dd></dl>
+    </div>
+    <div class="path fx">
+      <figure><img loading="lazy" decoding="async" class="shot" data-src="school-76.jpg" width="500" height="374" alt="Entrance of secondary school No. 76 in Almaty"><figcaption>Before KBTU: secondary school No. 76, Almaty.</figcaption></figure>
+      <figure class="now"><img loading="lazy" decoding="async" class="shot" data-src="kbtu-building.jpg" width="678" height="452" alt="Main building of KBTU in Almaty"><figcaption>Now: KBTU, Information Systems.</figcaption></figure>
+    </div>
+    <div class="kbtu" aria-hidden="true"><span class="o">KBTU</span><span class="f" id="kbtuFill">KBTU</span></div>
+    <div class="subhead">
+      <h2 class="ptitle rv" style="font-size:clamp(2.6rem,6vw,5.6rem)"><span class="ln"><span>Subjects</span></span></h2>
+      <div class="view" role="group" aria-label="Subjects view" hidden><button type="button" data-v="wheel" aria-pressed="true">Wheel</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div>
+    </div>
+    <div class="wheel" aria-hidden="true" hidden><div class="stick"><ul></ul></div></div>
+    <div class="sem fx">
+      <section><h3>Fall 2024</h3><ul><li>Programming Principles I</li><li>Calculus 1</li><li>Linear Algebra</li><li>ICT</li><li>History of Kazakhstan</li><li>English B2</li></ul></section>
+      <section><h3>Spring 2025</h3><ul><li>Programming Principles II</li><li>Discrete Structures</li><li>Calculus 2</li><li>Socio-political module</li><li>English B2</li></ul></section>
+      <section><h3>Fall 2025</h3><ul><li>Algorithms and Data Structures</li><li>Computer Systems Architecture</li><li>Databases</li><li>Statistics</li><li>Kazakh 1</li><li>Physical Education</li></ul></section>
+      <section><h3>Spring 2026</h3><ul><li>Web Development</li><li>OOP and Design</li><li>IT Infrastructure and Networks</li><li>Blender 3D I</li><li>Kazakh 2</li><li>Physical Education</li></ul></section>
+      <section class="now"><h3>Fall 2026</h3><ul><li>Software Development Tools</li><li>Intro to Open Source</li><li>Fundamentals of IS</li><li>Cybersecurity Fundamentals</li><li>Business Fundamentals for IS</li><li>Business Negotiations</li></ul></section>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEACHING (Preply pink) ================= -->
+<section class="page" data-page="teaching" hidden>
+  <div class="inner">
+    <h1 class="ptitle rv"><span class="ln"><span data-i="teaching">Teaching</span></span></h1>
+    <p class="lede fx">I teach Russian on Preply, from level A0 to B2.</p>
+    <div class="two fx">
+      <figure><img loading="lazy" decoding="async" class="shot" data-src="preply 2.jpg" alt="Rodion's Preply tutor banner"><figcaption>Preply banner, used as is.</figcaption></figure>
+      <dl class="facts"><dt>4.9</dt><dd>average rating</dd><dt>26</dt><dd>reviews from students</dd><dt>452</dt><dd>lessons taught</dd><dt>3</dt><dd>years on Preply (as of December 2026)</dd></dl>
+    </div>
+    <div class="quotes fx">
+      <figure class="q"><blockquote>Very responsible and adaptive to the student's needs. Keeps the lessons fun and informative.</blockquote><figcaption>Sue, October 2026</figcaption></figure>
+      <figure class="q"><blockquote>He often uses visuals and stories to help reinforce vocab, making new words much easier to remember.</blockquote><figcaption>Sydney, October 2026</figcaption></figure>
+      <figure class="q"><blockquote>Rodion is a very entertaining, funny and well structured teacher.</blockquote><figcaption>Hugo, June 2026</figcaption></figure>
+      <figure class="q"><blockquote>Rodion is excellent at breaking down various complex rules in Russian.</blockquote><figcaption>Alaya, August 2026</figcaption></figure>
+      <figure class="q"><blockquote>Rodion is a very talented and systematic tutor.</blockquote><figcaption>Sehwan, August 2026</figcaption></figure>
+      <figure class="q"><blockquote>Rodion is a wonderful teacher that makes learning the Russian language feel fun and engaging.</blockquote><figcaption>Nicki, November 2026</figcaption></figure>
+    </div>
+    <p class="qsrc fx">Short quotes from my students' reviews on Preply, first names only.</p>
+  </div>
+</section>
+
+<!-- ================= CODE (platform teal) ================= -->
+<section class="page" data-page="code" hidden>
+  <div class="inner">
+    <h1 class="ptitle rv"><span class="ln"><span data-i="code">Code</span></span></h1>
+    <p class="proj fx" id="proj" aria-label="Russian with Rodion">Russian with Rodion</p>
+    <div class="two pj fx">
+      <div><p class="lede">A website I built for my Russian students.</p>
+        <p>Lessons follow the A1 textbook “Privet, Rossiya!”: exercises are checked right on the page. Around them: flashcards, a trainer, a dictionary, grammar, reading rules, a student file and homework.</p>
+        <p>React and Vite, hosted on Vercel. Students sign in, so the code and the lessons are not public.</p></div>
+      <figure><img loading="lazy" decoding="async" class="shot" data-src="platform-lesson.jpg" width="1400" height="570" alt="A lesson on the Russian with Rodion platform: a dialogue in chat bubbles, a Remember box, a calendar box and an answer to check"><figcaption>A lesson page: a dialogue, two hint boxes and a question with a Check button.</figcaption></figure>
+    </div>
+    <div class="two pj contrib fx">
+      <div><h2 class="ptitle" style="font-size:clamp(2.4rem,5vw,4.6rem)">Beebo Board</h2>
+        <p>An open-source whiteboard for tutoring, study groups and thinking together: sketches, notes and images, up to eight people on one board, no accounts and no tracking.</p>
+        <p>I contribute to it together with its author: 15 of the commits in the main repository are mine. Apache-2.0 license.</p>
+        <p><a href="https://github.com/V7qqq/beebo-board" rel="noopener">github.com/V7qqq/beebo-board</a></p></div>
+      <figure><img loading="lazy" decoding="async" class="shot" data-src="beebo-board.jpg" width="1280" height="800" alt="Beebo Board: a dotted canvas with sticky notes, an arrow and a hand-drawn line"><figcaption>A board with sticky notes and a sketch.</figcaption></figure>
+    </div>
+    <h2 class="ptitle rv" style="font-size:clamp(2.6rem,6vw,5.6rem);margin-top:12vh"><span class="ln"><span>Learning now</span></span></h2>
+    <div class="term fx" id="term" aria-label="Subjects this semester"></div>
+  </div>
+</section>
+
+<!-- ================= MUSIC (stage amber) ================= -->
+<section class="page stage" data-page="music" hidden>
+  <div class="inner">
+    <h1 class="ptitle rv"><span class="ln"><span data-i="music">Music</span></span></h1>
+    <p class="lede fx">Guitar, and a little piano. My taste is simple: it loves rock.</p>
+    <div class="marq fx" aria-label="Rock, grunge, the nineties, Pink Floyd from the seventies"><div class="tr" aria-hidden="true">
+      <span>Rock</span><span>Grunge</span><span>The 90s</span><span>Pink Floyd, the 70s</span>
+      <span>Rock</span><span>Grunge</span><span>The 90s</span><span>Pink Floyd, the 70s</span>
+    </div></div>
+    <div class="top fx">
+      <h2>On repeat in 2026</h2>
+      <ol>
+        <li><div><b>I Miss You</b><span>blink-182</span></div></li>
+        <li><div><b>лимб</b><span>макулатура</span></div></li>
+        <li><div><b>Parking Lot</b><span>Mineral</span></div></li>
+        <li><div><b>Дверь</b><span>Dolphin</span></div></li>
+        <li><div><b>нейт диаз</b><span>макулатура</span></div></li>
+        <li><div><b>Adam's Song</b><span>blink-182</span></div></li>
+        <li><div><b>Need 2</b><span>Pinegrove</span></div></li>
+        <li><div><b>Through Glass</b><span>Stone Sour</span></div></li>
+        <li><div><b>запястья</b><span>макулатура</span></div></li>
+        <li><div><b>экзистенциальное поражение</b><span>ночные грузчики</span></div></li>
+      </ol>
+      <p>The ten songs I played most this year, from my Spotify Top Songs 2026. In the top 18, three artists come back again and again: макулатура, blink-182 and Dolphin.</p>
+    </div>
+    <div class="vids fx">
+      <figure>
+        <div class="vbox v"><button class="vid" type="button" data-yt="2HGgISub-ZE" aria-label="Play the short clip of me playing"><b aria-hidden="true"></b>Short clip</button></div>
+        <figcaption><a href="https://youtube.com/shorts/2HGgISub-ZE" rel="noopener">Open on YouTube</a></figcaption>
+      </figure>
+      <figure>
+        <div class="vbox h"><button class="vid" type="button" data-yt="MWhLyFWUPOE" aria-label="Play the full video of me playing"><b aria-hidden="true"></b>Full video</button></div>
+        <figcaption><a href="https://www.youtube.com/watch?v=MWhLyFWUPOE" rel="noopener">Open on YouTube</a></figcaption>
+      </figure>
+    </div>
+    <p class="note fx">The player loads from YouTube (youtube-nocookie.com) only after you press play.</p>
+    <p class="todo fx">TODO(rodion): both videos are private on YouTube right now. Set them to Unlisted or Public, or visitors see "Video unavailable".</p>
+  </div>
+</section>
+
+<!-- ================= FUTURE ================= -->
+<section class="page" data-page="future" hidden>
+  <div class="inner">
+    <h1 class="ptitle rv"><span class="ln"><span data-i="future">Future</span></span></h1>
+    <p class="big rv"><span class="ln"><span>Build up my experience</span></span><span class="ln"><span>in programming.</span></span></p>
+    <p class="big rv"><span class="ln"><span>Grow as a teacher.</span></span></p>
+    <p class="big rv"><span class="ln"><span>In the end, earn real</span></span><span class="ln"><span>authority in both.</span></span></p>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page contact" data-page="contact" hidden>
+  <div class="inner">
+    <h1 class="ptitle rv"><span class="ln"><span data-i="contact">Contact</span></span></h1>
+    <a class="tg fx" href="https://t.me/V7qq1" rel="noopener">Telegram @V7qq1</a><br>
+    <a class="gh fx" href="https://github.com/V7qqq" rel="noopener">GitHub @V7qqq</a><br>
+    <p class="mailrow fx"><button class="reveal" type="button" id="mailBtn">Show email</button><button class="copy" type="button" id="mailCopy" hidden>Copy</button></p>
+    <p class="priv fx">No tracking on this site. Your browser keeps only your language choice. There is no phone number, address or grades here on purpose.</p>
+  </div>
+</section>
+</main>
+
+
+<button id="fxBtn" type="button" aria-expanded="false" aria-controls="fxPanel">Эффекты (черновик)</button>
+<div id="fxPanel" hidden></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+(() => {
+'use strict';
+const root = document.documentElement; root.classList.add('js');
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const Q = new URLSearchParams(location.search);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.get('motion') === 'reduce';
+const small = matchMedia('(max-width: 767px), (pointer: coarse)').matches || Q.get('view') === 'mobile';
+const G = window.gsap || null;
+const IMG = n => '../../../../' + encodeURIComponent(n);   // originals live outside the repo in the draft
+
+/* ---------- draft only: each new effect can be switched off from the "Effects" panel (saved in localStorage) ---------- */
+const FXL = {
+  pre:    'Счётчик загрузки 0→100 перед интро',
+  photo:  'Моё фото, размытое, на фоне главного экрана (фокус наводится после интро)',
+  wheel:  'Предметы на Education крутятся колесом при прокрутке (переключатель Wheel / Grid)',
+  ink:    'Внизу главной: RODION (ведёт в Контакты), буквы меняют шрифт, и стикер Telegram',
+  reveal: 'Фото на страницах проявляются «чернильным пятном»',
+  velo:   'Бегущая строка на Music ускоряется и наклоняется от скорости прокрутки',
+  odo:    'Teaching: цифры 4.9, 26, 452, 3 прокручиваются, как счётчик',
+  read:   'Future: слова загораются, когда проходят линию чтения',
+  tilt:   'Фото наклоняются за курсором и ловят блик (Education, Teaching)',
+};
+const FX = (() => { let saved = {}; try { saved = JSON.parse(localStorage.getItem('draft-fx') || '{}'); } catch (e) { /* default: all on */ }
+  const o = {}; for (const k in FXL) o[k] = saved[k] !== false; return o; })();
+
+/* ---------- branch themes ---------- */
+const THEME = {
+  home:      { a:'#E6E0FF', deep:'#1A1E44', ink:'#ECE8F6', glow:'#141A44' },
+  education: { a:'#5B97FF', deep:'#0D6EFD', ink:'#FFFFFF', glow:'#0B2B6E' },
+  teaching:  { a:'#FF7AAC', deep:'#FF7AAC', ink:'#03040A', glow:'#5C1838' },
+  code:      { a:'#2BD9C8', deep:'#2BD9C8', ink:'#03040A', glow:'#06403C' },
+  music:     { a:'#FFB13B', deep:'#FFB13B', ink:'#03040A', glow:'#4D2806' },
+  future:    { a:'#B9A7FF', deep:'#6C55E8', ink:'#FFFFFF', glow:'#2B1E62' },
+  contact:   { a:'#F1ECDF', deep:'#F1ECDF', ink:'#03040A', glow:'#1E2033' },
+};
+
+/* ---------- UI strings in 4 languages (draft; Rodion reviews kk/es) ---------- */
+const I18N = {
+  en:{menu:'Menu',close:'Close',tag:'Programmer, teacher, guitarist.',home:'Home',education:'Education',teaching:'Teaching',code:'Code',music:'Music',future:'Future',contact:'Contact',s0:'study',s1:'teach',s2:'code',s3:'play',open:'Open',sticker:'write me on Telegram ✦ write me on Telegram ✦'},
+  ru:{menu:'Меню',close:'Закрыть',tag:'Программист, преподаватель, гитарист.',home:'Главная',education:'Образование',teaching:'Преподавание',code:'Код',music:'Музыка',future:'Будущее',contact:'Контакты',s0:'учусь',s1:'учу',s2:'код',s3:'играю',open:'Открыть',sticker:'напиши мне в Telegram ✦ напиши мне в Telegram ✦'},
+  kk:{menu:'Мәзір',close:'Жабу',tag:'Бағдарламашы, мұғалім, гитарист.',home:'Басты бет',education:'Білім',teaching:'Оқыту',code:'Код',music:'Музыка',future:'Болашақ',contact:'Байланыс',s0:'оқу',s1:'үйрету',s2:'код',s3:'ойнау',open:'Ашу',sticker:'маған Telegram-да жаз ✦ маған Telegram-да жаз ✦'},
+  es:{menu:'Menú',close:'Cerrar',tag:'Programador, profesor, guitarrista.',home:'Inicio',education:'Educación',teaching:'Enseñanza',code:'Código',music:'Música',future:'Futuro',contact:'Contacto',s0:'estudio',s1:'enseño',s2:'código',s3:'toco',open:'Abrir',sticker:'escríbeme en Telegram ✦ escríbeme en Telegram ✦'},
+};
+let lang = localStorage.getItem('draft-lang') || 'en';
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+
+/* ---------- letter scramble (language switch, tagline, project name) ----------
+   Each unresolved letter is replaced by a random letter of the same alphabet and case, so the line keeps its width;
+   spaces and punctuation stay put; letters change about 16 times a second, not every frame; letters settle left to right;
+   a block keeps the taller of its old and new height while it runs, so nothing below it jumps. */
+const GLY = { a: 'abcdefghijklmnopqrstuvwxyz', A: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', я: 'абвгдежзиклмнопрстуфхцчшщыэюяәғқңөұүі', Я: 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЫЭЮЯӘҒҚҢӨҰҮІ', '0': '0123456789' };
+const glyphSet = c => /[a-zà-ÿñ]/.test(c) ? GLY.a : /[A-ZÀ-ÝÑ]/.test(c) ? GLY.A : /[а-яёәғқңөұүһі]/.test(c) ? GLY.я
+  : /[А-ЯЁӘҒҚҢӨҰҮҺІ]/.test(c) ? GLY.Я : /[0-9]/.test(c) ? GLY['0'] : null;
+function scramble(el, to, dur = 700) {
+  if (!el) return;
+  cancelAnimationFrame(el._sr);
+  if (reduce) { el.textContent = to; return; }
+  const block = getComputedStyle(el).display !== 'inline';
+  if (block) { const h0 = el.offsetHeight; el.textContent = to; el.style.minHeight = Math.max(h0, el.offsetHeight) + 'px'; }
+  const chars = [...to], sets = chars.map(glyphSet), t0 = performance.now(); let swap = 0, noise = [];
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    if (now - swap > 60) { swap = now; noise = sets.map(g => g ? g[(Math.random() * g.length) | 0] : ''); }
+    el.textContent = chars.map((c, i) => !sets[i] || p >= .2 + .8 * (i / chars.length) ? c : noise[i]).join('');
+    if (p < 1) el._sr = requestAnimationFrame(step); else { el.textContent = to; if (block) el.style.minHeight = ''; }
+  };
+  el._sr = requestAnimationFrame(step);
+}
+const onScreen = el => { const r = el.getBoundingClientRect(); return el.offsetParent !== null && r.bottom > 0 && r.top < innerHeight; };
+function applyLang(l, animate) {
+  lang = l; root.lang = l; localStorage.setItem('draft-lang', l);
+  $$('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  $$('[data-i]').forEach(el => {
+    let k = el.dataset.i;
+    if (el.id === 'menuBtn' || el.parentElement.id === 'menuBtn') k = menuOpen ? 'close' : 'menu';
+    animate && onScreen(el) ? scramble(el, t(k), 550 + Math.random() * 350) : (el.textContent = t(k));
+  });
+}
+
+/* ---------- accent tint ---------- */
+function tint(page, d = .7) {
+  const th = THEME[page] || THEME.home;
+  if (G && !reduce) G.to(root, { '--accent': th.a, '--glow': th.glow, duration: d, ease: 'power2.out', overwrite: 'auto' });
+  else { root.style.setProperty('--accent', th.a); root.style.setProperty('--glow', th.glow); }
+}
+
+/* ---------- hero sky: stars with a little parallax (canvas 2D) ---------- */
+const sky = (() => {
+  const cv = $('#sky'), ctx = cv.getContext('2d'), hero = $('#hero');
+  let W = 0, H = 0, stars = [], reveal = 0, run = false, inView = true, last = 0, time = 0;
+  const par = { x: 0, y: 0 };
+  function layout() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!stars.length) stars = Array.from({ length: small ? 70 : 160 }, () => ({ x: Math.random(), y: Math.random() * .6, r: Math.random() < .1 ? 2 : 1, s: .5 + Math.random() * 1.5, p: Math.random() * 6, z: 4 + Math.random() * 14 }));
+    if (!run) draw(0);
+  }
+  function draw(dt) {
+    time += dt; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#ECE8F6';
+    for (const st of stars) {
+      ctx.globalAlpha = reveal * (reduce ? .45 : .25 + .3 * Math.sin(time * st.s + st.p));
+      ctx.fillRect(st.x * W + par.x * st.z, st.y * H + par.y * st.z, st.r, st.r);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(now) {
+    if (!run) return;
+    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; draw(dt);
+    requestAnimationFrame(loop);
+  }
+  function setRun(v) { v = v && inView && !reduce && !document.hidden && current === 'home'; if (v === run) return; run = v; last = 0; if (v) requestAnimationFrame(loop); }
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; setRun(true); }).observe(hero);
+  document.addEventListener('visibilitychange', () => setRun(true));
+  if (!small) hero.addEventListener('pointermove', e => { par.x = (e.clientX / innerWidth - .5) * -1; par.y = (e.clientY / innerHeight - .5) * -1; });
+  return {
+    layout, setRun,
+    show(instant) { if (instant || !G || reduce) { reveal = 1; draw(0); return; }
+      const o = { v: 0 }; G.to(o, { v: 1, duration: 1.6, ease: 'power2.out', onUpdate: () => { reveal = o.v; if (!run) draw(0); } }); },
+  };
+})();
+
+/* ---------- code lanes: hover shrinks the rectangle to the left, a caret waits, the function types out;
+   a click (or Enter, or a tap on a phone) finishes the code quickly and only then opens the page ---------- */
+const lanes = (() => {
+  const CODE = [
+    'rodion.study("KBTU", "Information Systems", { year: 3 });',
+    'rodion.teach("Russian", { lessons: 452, rating: 4.9 });',
+    'rodion.code("a website for my students");',
+    'rodion.play("guitar", ["rock", "grunge", "Pink Floyd"]);',
+  ];
+  const lane = $$('#lanes .lane'), els = $$('#lanes .cline'), run = [0, 0, 0, 0], T = [[], [], [], []];
+  let going = -1;                                // the lane whose click is finishing; hover-out must not erase it
+  const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const hl = x => esc(x).replace(/("[^"]*"?)|(\b\d+(?:\.\d+)?\b)|^(rodion)\.(\w*)/g, (m, str, num, obj, meth) =>
+    str ? `<span class="s">${str}</span>` : num ? `<span class="n">${num}</span>` : `<span class="o">${obj}</span>.<span class="m">${meth}</span>`);
+  const paint = (i, n, caret = true) => { els[i].innerHTML = hl(CODE[i].slice(0, n)) + (caret ? '<span class="caret"></span>' : ''); };
+  const later = (i, f, ms) => T[i].push(setTimeout(f, ms));
+  const stop = i => { run[i]++; T[i].forEach(clearTimeout); T[i] = []; };
+  const typed = i => els[i].textContent.length;
+  function open(i) {                             // shrink, wait for input, type
+    stop(i); const id = run[i];
+    lane[i].classList.add('open');
+    if (reduce || !G) { paint(i, CODE[i].length, false); return; }
+    els[i].innerHTML = '';
+    later(i, () => paint(i, 0), 450);            // the caret appears and blinks: waiting for input
+    let n = 0; const step = () => { if (id !== run[i]) return; n += 1 + (Math.random() < .25); paint(i, Math.min(n, CODE[i].length));
+      if (n < CODE[i].length) later(i, step, 18 + Math.random() * 30); };
+    later(i, step, 1350);
+  }
+  function close(i) {                            // erase quickly, then the rectangle grows back
+    if (i === going) return;
+    stop(i); const id = run[i];
+    let n = typed(i);
+    const step = () => { if (id !== run[i]) return; n = Math.max(0, n - 4); paint(i, n, n > 0);
+      if (n > 0) later(i, step, 14); else { els[i].innerHTML = ''; lane[i].classList.remove('open'); } };
+    step();
+  }
+  function finish(i, then) {                     // click: the rest of the line in about 10 frames, a short beat, then go
+    stop(i); const id = run[i], L = CODE[i].length, wasOpen = lane[i].classList.contains('open');
+    lane[i].classList.add('open');
+    if (reduce || !G) { paint(i, L, false); then(); return; }
+    let n = Math.min(typed(i), L); const per = Math.max(2, Math.ceil((L - n) / 10));
+    const step = () => { if (id !== run[i]) return; n = Math.min(L, n + per); paint(i, n);
+      if (n < L) later(i, step, 16); else later(i, then, 260); };
+    later(i, step, wasOpen ? 0 : 300);           // a fresh click lets the rectangle shrink first
+  }
+  function reset() { going = -1; lane.forEach((l, i) => { stop(i); els[i].innerHTML = ''; l.classList.remove('open'); }); }
+  function fit() { lane.forEach(l => l.style.setProperty('--k', (5 / Math.max(1, l.offsetWidth)).toFixed(5))); }
+  lane.forEach((a, i) => {
+    if (!small) {
+      a.addEventListener('pointerenter', () => open(i));
+      a.addEventListener('pointerleave', () => close(i));
+      a.addEventListener('focus', () => open(i));
+      a.addEventListener('blur', () => close(i));
+    }
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      if (going >= 0) return;
+      going = i;
+      const href = a.getAttribute('href');
+      finish(i, () => { going = -1; if (location.hash === href) go(pageFromHash()); else location.hash = href; });
+    });
+  });
+  return { reset, fit };
+})();
+
+/* ---------- shape the drawn R from Oswald SemiBold: same stem and bar thickness as O D I O N ---------- */
+const RG = { sx: 22, yt: 14 };
+function shapeR() {
+  let ws = 14, wh = 14;
+  try {
+    const S = 520, c = document.createElement('canvas'); c.width = c.height = S;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.font = '600 400px Oswald'; x.fillText('H', 40, 470);
+    const cap = x.measureText('H').actualBoundingBoxAscent, d = x.getImageData(0, 0, S, S).data;
+    const on = (px, py) => d[(py * S + px) * 4 + 3] > 127;
+    const y = Math.round(470 - cap * .2);                                   // a row below the crossbar
+    let a = 0; while (a < S && !on(a, y)) a++; let b = a; while (b < S && on(b, y)) b++;
+    let e = b; while (e < S && !on(e, y)) e++;                              // start of the right stem
+    const mx = Math.round((b + e) / 2); let top = Math.round(470 - cap); while (top < 470 && !on(mx, top)) top++;
+    let u = top; while (u < 470 && on(mx, u)) u++;                            // crossbar thickness
+    if (b > a && u > top && cap > 0) { ws = (b - a) / cap * 111; wh = (u - top) / cap * 111; }
+  } catch (err) { /* keep the defaults */ }
+  const wb = (ws + wh) / 2, wl = ws * .96;                                 // bowl between stem and bar, leg like the stem
+  const sx = 15 + ws / 2, yt = 7 + wb / 2, yb = 66, ry = (yb - yt) / 2, fx = 80 - (wl - 14) * .5, k = .15;
+  const D = {
+    s1: `M${sx.toFixed(2)} 7V118`,
+    s2: `M${sx.toFixed(2)} ${yt.toFixed(2)}H50A24 ${ry.toFixed(2)} 0 0 1 50 ${yb}H${sx.toFixed(2)}`,
+    s3: `M${(fx - 34 * (1 + k)).toFixed(2)} ${(66 - 52 * k).toFixed(2)}L${(fx + 34 * k).toFixed(2)} ${(118 + 52 * k).toFixed(2)}`,
+  };
+  root.style.setProperty('--rws', ws.toFixed(2)); root.style.setProperty('--rwb', wb.toFixed(2)); root.style.setProperty('--rwl', wl.toFixed(2));
+  $$('.rmark').forEach(svg => ['s1', 's2', 's3'].forEach(k2 => svg.querySelectorAll('path.' + k2).forEach(p => p.setAttribute('d', D[k2]))));
+  [['m1', 's1', ws], ['m2', 's2', wb], ['m3', 's3', wl]].forEach(([m, k2, w]) => {
+    const p = $('#rmask .' + m); p.setAttribute('d', D[k2]); p.dataset.w = w.toFixed(2); p.setAttribute('stroke-width', w.toFixed(2));
+  });
+  RG.sx = sx; RG.yt = yt;
+}
+
+/* ---------- fit the drawn R to Oswald's cap height ---------- */
+function fitHeroR() {
+  const c = document.createElement('canvas').getContext('2d'); c.font = '600 100px Oswald';
+  const cap = (c.measureText('H').actualBoundingBoxAscent || 78) / 100;          // cap height in em
+  const r = $('#heroR'), fs = parseFloat(getComputedStyle($('.name')).fontSize);
+  const h = cap * fs * 140 / 111;                                                 // R occupies y 7..118 of 140
+  r.style.height = h + 'px'; r.style.marginBottom = '0px';
+  // the text baseline from the font's own metrics: with line-height .82 the glyphs sit below the letter box,
+  // so a probe element inside the box reported a baseline about 4 % of the size too high
+  const m = c.measureText('H'), A = m.fontBoundingBoxAscent / 100 * fs, D = m.fontBoundingBoxDescent / 100 * fs;
+  const cl = $('.name .cl'), cs = getComputedStyle(cl), lh = parseFloat(getComputedStyle($('.name .l')).lineHeight);
+  const base = cl.getBoundingClientRect().top + parseFloat(cs.paddingTop) + (lh - A - D) / 2 + A;   // .cl is never transformed
+  const bottom = r.getBoundingClientRect().bottom;                                // put y=118 of the R on the text baseline
+  r.style.marginBottom = (bottom - (base + 22 * h / 140)) + 'px';
+}
+
+/* ---------- intro ---------- */
+const ROLES = ['programmer', 'teacher', 'guitarist', 'программист', 'преподаватель', 'гитарист',
+               'бағдарламашы', 'мұғалім', 'гитарист', 'programador', 'profesor', 'guitarrista'];
+function buildWords() {                       // enough lines of roles in 4 languages to fill the screen
+  const box = $('#introWords');
+  const lh = parseFloat(getComputedStyle(box).fontSize) * 1.12, N = Math.ceil(innerHeight / lh) + 1;
+  const egg = ['student', 'please', 'close', 'your', 'laptops'], eggLine = Math.max(0, N - 3);   // a teacher's line, hidden in the crowd
+  const line = k => Array.from({ length: 12 }, (_, i) =>
+    `<span>${k === eggLine && i >= 1 && i <= 5 ? egg[i - 1] : ROLES[(i * 5 + k * 7) % ROLES.length]}</span>`).join('');
+  box.innerHTML = Array.from({ length: N }, (_, k) => `<div class="fl">${line(k)}</div>`).join('');
+  return [...box.querySelectorAll('.fl')];
+}
+let introTl = null;
+function runIntro(replay) {
+  const ov = $('#intro'), svg = $('#introR');
+  if (!G || reduce || (Q.get('intro') === '0' && !replay)) { ov.hidden = true; finishIntro(true); return; }
+  document.body.classList.add('locked'); ov.hidden = false;
+  G.set(svg, { clearProps: 'transform' }); G.set('.intro-bg', { opacity: 1 });
+  const ph = $('.ph', svg); ph.setAttribute('href', IMG('main-photo-candidate (park selfie).webp'));
+  const mp = [$('#rmask .m3'), $('#rmask .m2'), $('#rmask .m1')], sp = small ? .6 : 1;
+  const stem = $('.s1.dr', svg), bowl = $('.s2.dr', svg), leg = $('.s3.dr', svg);
+  [stem, bowl, leg].forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+  const wide = small ? 34 : 58;               // stroke width of the photo window at its widest
+  // ex.k: 0 = the window is the R itself, 1 = widest; the stem also grows up so the top-left corner is filled
+  const ex = { k: 0 }, setEx = () => {
+    mp.forEach(p => p.setAttribute('stroke-width', (+p.dataset.w + (wide - +p.dataset.w) * ex.k).toFixed(2)));
+    mp[2].setAttribute('d', `M${RG.sx.toFixed(2)} ${(7 + (RG.yt - wide / 2 - 7) * ex.k).toFixed(2)}V118`);
+  };
+  setEx(); G.set(ph, { opacity: 0 });
+  // the site behind the intro waits hidden, so nothing blinks when the intro fades out
+  G.set('.name .l', { yPercent: 130 }); G.set('#hdr', { opacity: 0, y: -16 }); G.set('.lane', { opacity: 0, x: -24 }); me.hide();
+  $('.tag').textContent = ''; lanes.reset();
+  const lines = buildWords(), W = innerWidth;
+  // the R shrinks into the name: measured when the move starts, so it is right after a resize or a skip
+  let m = null;
+  const measure = () => m || (m = (() => { const a = svg.getBoundingClientRect(), b = $('#heroR').getBoundingClientRect();
+    return { x: b.left - a.left, y: b.top - a.top, s: b.height / a.height }; })());
+  introTl = G.timeline({ defaults: { ease: 'power3.inOut' }, delay: .25,
+                         onComplete: () => { ov.hidden = true; finishIntro(false); } })
+    // the words slide in from both sides and lock together into one field
+    .fromTo(lines, { opacity: 0, x: i => (i % 2 ? 1 : -1) * W * .6 - (i * 53) % 160 },
+                   { opacity: .16, x: i => (i % 2 ? -1 : 1) * 24 - (i * 53) % 160, duration: 1.5 * sp, ease: 'power3.out',
+                     stagger: { each: .03, from: 'center' } }, 0)
+    // once the field has stopped, the R is drawn stroke by stroke: stem (study), bowl (teach), leg (code)
+    .to(stem, { strokeDashoffset: 0, duration: .65 * sp }, '>')
+    .to(bowl, { strokeDashoffset: 0, duration: .75 * sp }, '-=.28')
+    .to(leg, { strokeDashoffset: 0, duration: .5 * sp, ease: 'power2.out' }, '-=.22')
+    // the R opens as a window onto the photo
+    .to(lines, { opacity: .07, duration: .6, ease: 'power2.out' }, '+=.15')
+    .to(ph, { opacity: 1, duration: .45 }, '<')
+    .fromTo(ph, { scale: 1.25, transformOrigin: '50% 50%' }, { scale: 1, duration: 1.5, ease: 'power2.out' }, '<')
+    .to(ex, { k: 1, duration: .9, ease: 'expo.inOut', onUpdate: setEx }, '<')
+    .to(ex, { k: 0, duration: .6, ease: 'expo.inOut', onUpdate: setEx }, '+=.35')
+    .to(ph, { opacity: 0, duration: .45 }, '<.15')
+    // the field falls away, the R shrinks into the name and the site comes on
+    .to(lines, { opacity: 0, y: () => 40 + Math.random() * 140, duration: .9, ease: 'power3.in', stagger: { each: .025, from: 'random' } }, '-=.1')
+    .to(svg, { x: () => measure().x, y: () => measure().y, scale: () => measure().s, transformOrigin: '0 0',
+               duration: small ? .85 : 1.15, ease: 'expo.inOut' }, '<.25')
+    .to('.intro-bg', { opacity: 0, duration: .9, ease: 'power2.inOut' }, '<.3');
+  introTl.timeScale(1.25);                    // Rodion: 1.25× faster
+  window.__introTl = introTl;                 // draft only: lets us step through the intro frame by frame
+}
+function finishIntro(instant) {
+  document.body.classList.remove('locked');
+  $('#heroR').style.visibility = 'visible';
+  if (instant || !G) {
+    if (G) G.set(['.name .l', '#hdr', '.lane'], { clearProps: 'transform,opacity' });
+    me.show(true);
+    $('.tag').textContent = t('tag'); sky.show(true); sky.setRun(true); goHashAfterIntro(); return;
+  }
+  G.to('.name .l', { yPercent: 0, duration: 1.1, stagger: .06, ease: 'expo.out' });
+  G.to('#hdr', { opacity: 1, y: 0, duration: .9, delay: .35, ease: 'power3.out' });
+  me.show(false);
+  G.to('.lane', { opacity: 1, x: 0, duration: .9, stagger: .08, delay: .55, ease: 'expo.out' });
+  const tg = $('.tag'); setTimeout(() => scramble(tg, t('tag'), 1000), 350);
+  sky.show(false); sky.setRun(true);
+  goHashAfterIntro();
+}
+$('#skipIntro').addEventListener('click', () => introTl && introTl.timeScale(8));
+$('#replay').addEventListener('click', () => { scrollTo(0, 0); G && G.set('.name .l', { yPercent: 130 }); $('#heroR').style.visibility = 'hidden'; runIntro(true); });
+
+/* ---------- router + curtain transition ---------- */
+let current = 'home', busy = false, covering = false;
+const pageFromHash = () => { const p = (location.hash.match(/^#\/(\w+)/) || [])[1]; return THEME[p] ? p : 'home'; };
+function goHashAfterIntro() { const p = pageFromHash(); if (p !== 'home') go(p); }
+function splitWord(s) { return '<span class="w">' + [...s].map(c => `<span class="c">${c === ' ' ? '&nbsp;' : c}</span>`).join('') + '</span>'; }
+function swap(page) {
+  $$('.page').forEach(s => { s.hidden = s.dataset.page !== page; });
+  current = page; scrollTo(0, 0); tint(page, 0);
+  document.title = (page === 'home' ? '' : t(page) + ' | ') + 'Rodion — motion draft 1';
+  $$(`.page[data-page="${page}"] .rv, .page[data-page="${page}"] .fx`).forEach(el => el.classList.remove('in'));
+  if (page === 'home') { fitHeroR(); sky.layout(); lanes.reset(); lanes.fit(); ink.fit(); }   // measured again: a resize while home was hidden measured 0
+  inkPrime($(`.page[data-page="${page}"]`)); velo.setRun(page === 'music');
+  if (page === 'teaching') odo.arm();
+  sky.setRun(page === 'home');
+  $('#main').focus({ preventScroll: true });
+}
+function pageIn(page) {
+  covering = false;
+  $$(`.page[data-page="${page}"] .rv, .page[data-page="${page}"] .fx`).forEach(el => { io.unobserve(el); io.observe(el); });
+  if (page === 'code') typeTerm();
+  if (page === 'education') { wheel.measure(); wheel.update(); }
+  if (page === 'future') reader.update();
+}
+function go(page) {
+  if (page === current || busy) return;
+  closeMenu(true);
+  if (!G || reduce) { swap(page); pageIn(page); return; }
+  busy = true; covering = true;
+  const th = THEME[page], cur = $('#curtain'), cols = $$('.col', cur), ct = $('.ct', cur);
+  cur.style.setProperty('--cc', th.deep); ct.style.color = th.ink; ct.innerHTML = splitWord(t(page));
+  const chars = $$('.c', ct);
+  G.timeline({ onComplete: () => { busy = false; const h = pageFromHash(); if (h !== current) go(h); } })
+    .set(cur, { visibility: 'visible' })
+    .fromTo(cols, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .75, ease: 'expo.inOut', stagger: .055 })
+    .fromTo(chars, { yPercent: 110 }, { yPercent: 0, duration: .7, ease: 'expo.out', stagger: .03 }, '-=.35')
+    .add(() => swap(page))
+    .to(chars, { yPercent: -110, duration: .5, ease: 'expo.in', stagger: .02 }, '+=.2')
+    .to(cols, { scaleY: 0, transformOrigin: '50% 0%', duration: .75, ease: 'expo.inOut', stagger: .055 }, '-=.2')
+    .add(() => pageIn(page), '-=.55')
+    .set(cur, { visibility: 'hidden' });
+}
+addEventListener('hashchange', () => go(pageFromHash()));
+
+/* ---------- reveal on scroll (lines rise, blocks fade) ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !covering) { e.target.classList.add('in'); io.unobserve(e.target); inkReveal(e.target); odo.roll(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+$$('.rv, .fx').forEach(el => io.observe(el));
+
+/* ---------- images: the originals sit outside the repo in the draft; <img> are lazy, so they load with their page ---------- */
+$$('img[data-src]').forEach(im => im.src = IMG(im.dataset.src));
+
+/* ---------- full-screen menu with colour preview ---------- */
+let menuOpen = false;
+const menu = $('#menu'), mbtn = $('#menuBtn'), mprev = $('#mprev');
+function circle(r) { const b = mbtn.getBoundingClientRect(); return `circle(${r}px at ${b.left + b.width / 2}px ${b.top + b.height / 2}px)`; }
+function setMenuLabel() { const s = $('[data-i]', mbtn); scramble(s, t(menuOpen ? 'close' : 'menu'), 420); }
+function openMenu() {
+  menuOpen = true; menu.hidden = false; mbtn.setAttribute('aria-expanded', 'true'); setMenuLabel();
+  if (G && !reduce) {
+    G.fromTo(menu, { clipPath: circle(0) }, { clipPath: circle(Math.hypot(innerWidth, innerHeight)), duration: 1, ease: 'expo.inOut' });
+    G.fromTo('#menu a span', { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: .055, delay: .28, ease: 'expo.out' });
+  }
+  $('#menu a').focus({ preventScroll: true });
+}
+function closeMenu(instant) {
+  if (!menuOpen) return; menuOpen = false; mbtn.setAttribute('aria-expanded', 'false'); setMenuLabel();
+  if (G) G.to(mprev, { scale: 0, duration: .2 });
+  if (instant === true || !G || reduce) { menu.hidden = true; return; }
+  G.to(menu, { clipPath: circle(0), duration: .75, ease: 'expo.inOut', onComplete: () => { menu.hidden = true; } });
+  mbtn.focus();
+}
+mbtn.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) closeMenu(); });
+$$('#menu a').forEach(a => a.addEventListener('click', () => { if (pageFromHash() === a.hash.slice(2)) closeMenu(); }));
+// every page has its photos (tinted in the page colour); while you hover, they change every 0.9 s
+const ph = (n, c) => (c ? `linear-gradient(${c}3a,${c}3a),` : '') + `url("${IMG(n)}") center/cover`;
+const PREV = {
+  home: [ph('me-classroom.jpg'), ph('main-photo-candidate (park selfie).webp')],
+  education: [ph('kbtu-building.jpg', '#0D6EFD'), ph('school-76.jpg', '#0D6EFD'), ph('education-photo (laptop).jpg', '#0D6EFD')],
+  teaching: [ph('preply 2.jpg'), ph('platform-lesson.jpg', '#ff7aac')],
+  code: [ph('platform-lesson.jpg', '#2bd9c8'), ph('beebo-board.jpg', '#2bd9c8')],
+  music: ['conic-gradient(from 200deg at 50% -10%,transparent 0 8deg,#ffb13b 12deg,transparent 18deg),radial-gradient(70% 60% at 50% 110%,#ff7a1e,#0A0603)'],
+  future: [ph('education-photo (laptop).jpg', '#6C55E8'), 'linear-gradient(160deg,#6C55E8,#05061a)'],
+  contact: [ph('main-photo-candidate (park selfie).webp'), 'linear-gradient(160deg,#F1ECDF,#8b8597)'],
+};
+if (G && !small) {
+  const mx = G.quickTo(mprev, 'x', { duration: .6, ease: 'power3' }), my = G.quickTo(mprev, 'y', { duration: .6, ease: 'power3' });
+  const lay = $$('i', mprev); let top = 0, cyc = 0;
+  const show = bg => { top ^= 1; lay[top].style.background = bg; lay[top].classList.add('on'); lay[top ^ 1].classList.remove('on'); };
+  let warmed = false;                                        // photos load once, on the first open, so the cycle does not flash
+  mbtn.addEventListener('click', () => { if (warmed) return; warmed = true;
+    Object.values(PREV).flat().forEach(b => { const m = /url\("([^"]+)"\)/.exec(b); if (m) new Image().src = m[1]; }); });
+  menu.addEventListener("pointermove", e => { mx((e.clientX - innerWidth * .52) * .12); my(e.clientY); });
+  $$('#menu a').forEach(a => {
+    a.addEventListener('pointerenter', () => {
+      const list = PREV[a.dataset.prev]; let k = 0; clearInterval(cyc); show(list[0]);
+      if (list.length > 1 && !reduce) cyc = setInterval(() => show(list[++k % list.length]), 900);
+      G.to(mprev, { scale: 1, rotate: (Math.random() - .5) * 8, duration: .5, ease: 'expo.out' });
+    });
+    a.addEventListener('pointerleave', () => { clearInterval(cyc); G.to(mprev, { scale: 0, duration: .35, ease: 'power2.in' }); });
+  });
+}
+
+/* ---------- magnetic buttons (desktop only) ---------- */
+if (G && !small && !reduce) {
+  $$('[data-mag]').forEach(el => {
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); G.to(el, { x: (e.clientX - r.left - r.width / 2) * .35, y: (e.clientY - r.top - r.height / 2) * .45, duration: .4 }); });
+    el.addEventListener('pointerleave', () => G.to(el, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.4)' }));
+  });
+}
+
+/* ---------- scroll: header backdrop and the KBTU outline fill, at most one update per frame ---------- */
+(() => {
+  const hdr = $('#hdr'), kb = $('.kbtu'), fill = $('#kbtuFill'); let hb = -1, queued = false;
+  const update = () => {
+    queued = false;
+    const v = scrollY > 40 ? 1 : 0; if (v !== hb) { hb = v; hdr.style.setProperty('--hb', v); }
+    reader.update();
+    if (current !== 'education') return;                // the outline fills with blue as you scroll
+    const p = Math.min(1, Math.max(0, (innerHeight - kb.getBoundingClientRect().top) / (innerHeight * .9)));
+    fill.style.clipPath = `inset(-10% ${(100 - p * 100).toFixed(1)}% -30% 0)`;
+    wheel.update();
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+})();
+
+/* ---------- page-specific motion ---------- */
+(() => {                                            // music: the spotlight follows the pointer, once per frame
+  const s = $('.stage'); let ev = null;
+  s.addEventListener('pointermove', e => {
+    if (!ev) requestAnimationFrame(() => { s.style.setProperty('--mx', ev.clientX + 'px'); s.style.setProperty('--my', ev.clientY + 'px'); ev = null; });
+    ev = e;
+  });
+})();
+/* music videos: nothing loads from YouTube until a click, then the privacy-enhanced player (youtube-nocookie.com) */
+$$('.vid').forEach(b => b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+  f.title = b.textContent.trim() + ': me playing (YouTube player)'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  b.replaceWith(f); f.focus();
+}));
+(() => {                                            // project name: letters scramble on hover
+  const p = $('#proj'), txt = p.textContent;
+  p.innerHTML = [...txt].map(c => `<span class="ch" aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  $$('.ch', p).forEach((s, i) => s.addEventListener('pointerenter', () => { if (txt[i] !== ' ') scramble(s, txt[i], 380); }));
+})();
+let typed = false;
+function typeTerm() {                               // terminal types this semester's subjects
+  if (typed) return; typed = true;
+  const el = $('#term');
+  const lines = ['$ semester --now', 'Software Development Tools', 'Intro to Open Source', 'Fundamentals of IS', 'Cybersecurity Fundamentals', 'Business Fundamentals for IS', 'Business Negotiations', '$ '];
+  const full = lines.join('\n');
+  if (reduce) { el.textContent = full; return; }
+  let i = 0; const tick = () => { i += 2; el.innerHTML = full.slice(0, i).replace(/\$/g, '<span class="k">$</span>') + '<span class="caret"></span>'; if (i < full.length) setTimeout(tick, 28); };
+  setTimeout(tick, 600);
+}
+/* contact email (DEC-21): never plain text in the HTML or the repo; it is put together in the browser on click.
+   MAIL = the address in base64, reversed. Encode: [...btoa('name@example.com')].reverse().join('') */
+const MAIL = 't92YuwWah12ZAF3N29GdpRnLu9Wak9mc';   // the address Rodion chose (prompt 18)
+$('#mailBtn').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!MAIL) { scramble(b, 'TODO(rodion): email', 600); return; }
+  const addr = atob([...MAIL].reverse().join(''));
+  const a = document.createElement('a'); a.className = 'reveal'; a.href = 'mailto:' + addr; a.textContent = b.textContent;
+  b.replaceWith(a); scramble(a, addr, 900); a.focus();
+  const c = $('#mailCopy'); c.hidden = false;
+  c.addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(addr).then(() => scramble(c, 'Copied', 400)));
+});
+
+/* =================== more effects (prompt 17) =================== */
+
+/* odometer for the Teaching numbers: rolls when the block appears, again on every visit */
+const odo = (() => {
+  const dts = $$('.page[data-page="teaching"] .facts dt');
+  if (!FX.odo || reduce) return { arm() {}, roll() {} };
+  dts.forEach(dt => {
+    const v = dt.textContent; dt.setAttribute('aria-label', v);
+    dt.innerHTML = '<span class="odo" aria-hidden="true">' + [...v].map(c => /\d/.test(c)
+      ? `<span class="col" data-d="${c}">${Array.from({ length: 20 }, (_, i) => `<span>${i % 10}</span>`).join('')}</span>`
+      : `<span class="sep">${c}</span>`).join('') + '</span>';
+  });
+  const cols = $$('.odo .col', $('.page[data-page="teaching"]'));
+  return {
+    arm() { cols.forEach(c => { c.style.transition = 'none'; c.style.transform = 'translateY(0)'; }); },
+    roll(el) { $$('.odo .col', el).forEach((c, i) => { c.style.transition = ''; c.style.transitionDelay = (i * .09) + 's';
+      c.style.transform = `translateY(-${10 + +c.dataset.d}em)`; }); },          // one full turn, then the digit
+  };
+})();
+
+/* Future: every word is dim until it crosses the reading line at 60 % of the screen */
+const reader = (() => {
+  if (!FX.read) return { update() {} };
+  $$('.page[data-page="future"] .big .ln>span').forEach(sp => { sp.innerHTML = sp.textContent.split(/(\s+)/).map(w => /\S/.test(w) ? `<span class="w">${w}</span>` : w).join(''); });
+  const words = $$('.page[data-page="future"] .big .w');
+  return { update() { if (current !== 'future') return; const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4, line = innerHeight * .6;   // at the bottom every word is lit
+    words.forEach(w => w.classList.toggle('lit', end || w.getBoundingClientRect().top < line)); } };
+})();
+
+/* tilt with a light on the photos of Education and Teaching (desktop, pointer only) */
+(() => {
+  if (!FX.tilt || !G || small || reduce) return;
+  $$('.path img.shot, .page[data-page="teaching"] img.shot').forEach(im => {
+    const tl = document.createElement('span'); tl.className = 'tl'; im.before(tl); tl.append(im);
+    const gl = document.createElement('span'); gl.className = 'glare'; tl.append(gl);
+    const fig = tl.parentElement; fig.style.perspective = '900px';
+    const rx = G.quickTo(tl, 'rotationX', { duration: .6, ease: 'power3' }), ry = G.quickTo(tl, 'rotationY', { duration: .6, ease: 'power3' });
+    let ev = null;
+    tl.addEventListener('pointermove', e => {
+      if (!ev) requestAnimationFrame(() => { const r = tl.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        ry((x - .5) * 12); rx((.5 - y) * 10); tl.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); tl.style.setProperty('--gy', (y * 100).toFixed(1) + '%'); ev = null; });
+      ev = e; });
+    tl.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  });
+})();
+
+/* =================== new effects (prompt 16), each behind its FX switch =================== */
+
+/* preloader: counts the real loading of fonts and the intro photos, never less than ~1.1 s, never more than 4 s */
+const pre = (() => {
+  const el = $('#pre'), on = FX.pre && G && !reduce && Q.get('intro') !== '0';
+  let target = 0, shown = 0, t0 = 0, cb = null, ended = !on;
+  const loadImg = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
+  function leave() {
+    const f = cb; cb = null;
+    G.timeline({ onComplete: () => { el.hidden = true; G.set(el, { clearProps: 'transform' }); } })
+      .to($('.num span', el), { yPercent: -110, duration: .45, ease: 'expo.in' })
+      .add(f)                                                   // the intro starts under the lifting curtain
+      .to(el, { yPercent: -100, duration: .9, ease: 'expo.inOut' }, '<.05');
+  }
+  function start() {
+    if (!on) return;
+    el.hidden = false; t0 = performance.now();
+    const jobs = [document.fonts ? document.fonts.ready : Promise.resolve(), loadImg(IMG('main-photo-candidate (park selfie).webp'))];
+    if (FX.photo) jobs.push(loadImg(IMG('me-classroom.jpg')));
+    let n = 0; jobs.forEach(j => j.then(() => { target = ++n / jobs.length * 100; }));
+    setTimeout(() => { target = 100; }, 4000);
+    const num = $('.num span', el), bar = $('.bar', el);
+    const tick = now => {
+      const cap = Math.min(100, (now - t0) / 1100 * 100);
+      shown += (Math.min(cap, target) - shown) * .2;
+      if (target >= 100 && cap >= 100 && shown > 99.4) shown = 100;
+      num.textContent = Math.round(shown); bar.style.transform = `scaleX(${(shown / 100).toFixed(3)})`;
+      if (shown < 100) requestAnimationFrame(tick); else { ended = true; if (cb) leave(); }
+    };
+    requestAnimationFrame(tick);
+  }
+  function done(f) { if (!on) { f(); return; } cb = f; if (ended) leave(); }
+  return { start, done };
+})();
+
+/* Rodion behind the hero: blurred, follows the pointer a little; the focus pulls in once the intro ends */
+const me = (() => {
+  const el = $('#me');
+  if (!FX.photo) { el.remove(); return { show() {}, hide() {} }; }
+  el.style.backgroundImage = `url("${IMG('me-classroom.jpg')}")`;
+  if (G && !small && !reduce) {
+    const qx = G.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), qy = G.quickTo(el, 'y', { duration: 1.4, ease: 'power3' });
+    $('#hero').addEventListener('pointermove', e => { qx((e.clientX / innerWidth - .5) * -30); qy((e.clientY / innerHeight - .5) * -18); });
+  }
+  return {
+    hide() { if (G) G.set(el, { opacity: 0 }); },
+    show(instant) {
+      if (instant || !G || reduce) { el.style.opacity = .42; return; }
+      G.fromTo(el, { opacity: 0, filter: 'blur(42px) saturate(.7)', scale: 1.1 },
+                   { opacity: .42, filter: 'blur(12px) saturate(.7)', scale: 1, duration: 2.6, ease: 'power2.out', delay: .3 });
+    },
+  };
+})();
+
+/* subjects wheel: every subject sits on a big circle whose centre is far to the left; the scroll turns it */
+const wheel = (() => {
+  const wrap = $('.wheel'), view = $('.view'), sem = $('.sem');
+  if (!FX.wheel) return { update() {}, measure() {} };
+  const items = [];
+  $$('section', sem).forEach(sec => { const h = $('h3', sec).textContent; $$('li', sec).forEach(li => items.push([li.textContent, h])); });
+  $('ul', wrap).innerHTML = items.map(([n, h]) => `<li><span class="t">${n}</span><i>${h}</i></li>`).join('');
+  wrap.style.setProperty('--n', items.length);
+  const lis = $$('li', wrap); let mode = 'wheel', R = 800, step = 5;
+  function measure() {
+    if (mode !== 'wheel') return;
+    R = Math.max(520, Math.min(1100, innerHeight * 1.05));
+    step = parseFloat(getComputedStyle(lis[0]).fontSize) * 1.7 / R * 180 / Math.PI;    // a line and a bit apart: room for the semester chip
+    wrap.style.setProperty('--r', R + 'px');
+  }
+  function update() {
+    if (mode !== 'wheel' || current !== 'education') return;
+    const r = wrap.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))), f = p * (lis.length - 1);
+    lis.forEach((li, i) => {
+      const d = i - f, a = d * step;
+      if (Math.abs(a) > 75) { li.style.opacity = 0; return; }
+      li.style.transform = `rotate(${a.toFixed(2)}deg)`;
+      li.style.opacity = Math.max(.06, 1 - Math.abs(d) * .1).toFixed(3);
+      li.classList.toggle('on', Math.abs(d) < .5);
+    });
+  }
+  function setMode(m) {
+    mode = m; localStorage.setItem('draft-subjects', m);
+    wrap.hidden = m !== 'wheel'; sem.classList.toggle('sr', m === 'wheel');      // the grid stays readable for screen readers
+    $$('button', view).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === m)));
+    if (m === 'wheel') { measure(); update(); }
+  }
+  view.hidden = false;
+  $$('button', view).forEach(b => b.addEventListener('click', () => setMode(b.dataset.v)));
+  setMode(localStorage.getItem('draft-subjects') || (reduce ? 'grid' : 'wheel'));
+  return { update, measure };
+})();
+
+/* ink footer: hover a letter and it changes ink (another typeface and colour) with a wobble; idle letters change by themselves */
+const ink = (() => {
+  const box = $('#ink');
+  if (!FX.ink) { box.remove(); return { fit() {} }; }
+  const letters = $$('.g', box), STY = ['ital', 'out', 'lit'], st = $('.sticker', box), word = $('.ink-word', box), disp = $('#inkF feDisplacementMap');
+  if (document.fonts) document.fonts.load('italic 400 100px "Instrument Serif"');   // ready before the first hover, no swap flash
+  // widths and the height are measured once in the plain font and then locked: another typeface under the cursor
+  // has a different line box, and without the lock the whole page grew and shrank by a few pixels
+  function fit() {
+    const cs = letters.map(g => g.className); word.style.height = '';
+    letters.forEach(g => { g.style.width = ''; g.className = 'g'; });
+    letters.forEach(g => { g.style.width = g.getBoundingClientRect().width + 'px'; });
+    word.style.height = word.getBoundingClientRect().height + 'px';
+    letters.forEach((g, i) => { g.className = cs[i]; });
+  }
+  function morph(g) {
+    clearTimeout(g._t);
+    const next = STY[(STY.indexOf(g.dataset.s) + 1) % STY.length];
+    g.dataset.s = next; g.className = 'g ' + next;
+    if (G && !reduce && disp) {                                 // the ink wobble: noise pushes the letter around, then calms down
+      letters.forEach(l => { if (l !== g) l.classList.remove('wob'); }); g.classList.add('wob');
+      G.fromTo(disp, { attr: { scale: 48 } }, { attr: { scale: 0 }, duration: .9, ease: 'power2.out', overwrite: true, onComplete: () => g.classList.remove('wob') });
+    }
+    g._t = setTimeout(() => { g.dataset.s = ''; g.className = 'g'; }, 2600);
+  }
+  letters.forEach(g => g.addEventListener('pointerenter', () => morph(g)));
+  let vis = false, scrolled = 0;
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(box);
+  addEventListener('scroll', () => { scrolled = performance.now(); }, { passive: true });
+  // idle letters change by themselves, but never while the page is scrolling
+  if (!reduce) setInterval(() => { if (vis && current === 'home' && !document.hidden && performance.now() - scrolled > 500) morph(letters[(Math.random() * letters.length) | 0]); }, 1500);
+  if (G && !small && !reduce) {                                // the sticker leans towards the cursor, like a magnet
+    const qx = G.quickTo(st, 'x', { duration: .8, ease: 'power3' }), qy = G.quickTo(st, 'y', { duration: .8, ease: 'power3' });
+    let ev = null;                                             // one measure per frame, not per pointer event
+    box.addEventListener('pointermove', e => {
+      if (!ev) requestAnimationFrame(() => { const r = st.getBoundingClientRect();
+        qx(Math.max(-90, Math.min(90, (ev.clientX - (r.left + r.width / 2 - G.getProperty(st, 'x'))) * .2)));
+        qy(Math.max(-60, Math.min(60, (ev.clientY - (r.top + r.height / 2 - G.getProperty(st, 'y'))) * .2))); ev = null; });
+      ev = e; });
+    box.addEventListener('pointerleave', () => { qx(0); qy(0); });
+  }
+  return { fit };
+})();
+
+/* ink reveal: a photo opens from a blot; the circle edge is pushed around by noise on its figure */
+function inkPrime(scope) {
+  if (!FX.reveal || !G || reduce || !scope) return;
+  $$('img.shot:not(.blurred)', scope).forEach(im => { im.style.clipPath = 'circle(0% at 35% 45%)'; im.dataset.ink = '1'; });
+}
+function inkReveal(el) {
+  if (!FX.reveal || !G || reduce) return;
+  const ims = $$('img[data-ink="1"]', el); if (!ims.length) return;
+  ims.forEach(im => {
+    im.dataset.ink = ''; const fig = im.parentElement; fig.style.filter = 'url(#inkR)';
+    G.fromTo(im, { clipPath: 'circle(0% at 35% 45%)' }, { clipPath: 'circle(85% at 35% 45%)', duration: 1.5, delay: .15, ease: 'power3.inOut',
+      onComplete: () => { im.style.clipPath = ''; fig.style.filter = ''; } });
+  });
+  G.fromTo('#inkR feDisplacementMap', { attr: { scale: 90 } }, { attr: { scale: 0 }, duration: 1.8, delay: .15, ease: 'power2.out', overwrite: true });
+}
+inkPrime(document);
+
+/* music marquee: driven by script instead of CSS, speeds up with the scroll and leans with it */
+const velo = (() => {
+  const tr = $('.marq .tr');
+  if (!FX.velo || reduce) return { setRun() {} };
+  tr.style.animation = 'none';
+  let run = false, x = 0, last = 0, ly = 0, vs = 0, dir = 1, half = 0;
+  function loop(now) {
+    if (!run) return;
+    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    const v = dt ? (scrollY - ly) / dt : 0; ly = scrollY; vs += (v - vs) * .12;
+    if (Math.abs(v) > 30) dir = v > 0 ? 1 : -1;
+    half = half || tr.scrollWidth / 2;
+    x -= dir * half / 26 * (1 + Math.min(Math.abs(vs) / 250, 7)) * dt;
+    if (x <= -half) x += half; if (x > 0) x -= half;
+    tr.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${Math.max(-12, Math.min(12, -vs / 80)).toFixed(2)}deg)`;
+    requestAnimationFrame(loop);
+  }
+  return { setRun(v) { v = !!v; if (v === run) return; run = v; last = 0; ly = scrollY; if (v) requestAnimationFrame(loop); } };
+})();
+
+/* draft panel: switch an effect off and the page reloads without it */
+(() => {
+  const b = $('#fxBtn'), p = $('#fxPanel');
+  p.innerHTML = '<p>Новые эффекты из промпта 16. Сними галочку: страница перезагрузится без эффекта.</p>' +
+    Object.keys(FXL).map(k => `<label><input type="checkbox" data-k="${k}"${FX[k] ? ' checked' : ''}> ${FXL[k]}</label>`).join('');
+  b.addEventListener('click', () => { p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); });
+  p.addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; FX[k] = e.target.checked; localStorage.setItem('draft-fx', JSON.stringify(FX)); location.reload(); });
+})();
+
+/* ---------- language buttons ---------- */
+$$('.langs button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
+
+/* ---------- start ---------- */
+applyLang(lang, false);
+pre.start();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { shapeR(); fitHeroR(); sky.layout(); lanes.fit(); ink.fit(); pre.done(() => runIntro(false)); });
+let rz = 0;
+addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => {
+  if (current === 'home') { fitHeroR(); sky.layout(); lanes.fit(); ink.fit(); }
+  if (current === 'education') { wheel.measure(); wheel.update(); }
+}); });
+})();
+</script>
+</body>
+</html>
