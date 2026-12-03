@@ -103,18 +103,37 @@ test('Home: the round sticker opens Contact', async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/contact(\?.*)?$/);
 });
 
-test('Contact: four ways to write, one per colour of the R, and a privacy text that matches DEC-31', async ({
+test('Contact (log 011): an envelope with the email first, GitHub and Preply as stamps, no Telegram', async ({
   page,
 }) => {
   await open(page, '/en/contact');
   const main = page.locator('main');
-  await expect(main.locator('.crow')).toHaveCount(4);
-  await expect(main.locator('a.crow[href^="https://t.me/"]')).toBeVisible();
-  await expect(main.locator('a.crow[href^="https://github.com/"]')).toBeVisible();
-  await expect(main.locator('a.crow[href*="preply.com"]')).toBeVisible();
+  const env = main.locator('.env');
+  // the email comes first: the show-email button is the first control on the envelope
+  await expect(env.locator('a, button').first()).toHaveText('Show email');
+  const stamps = env.getByRole('list', { name: 'Also find me on' }).getByRole('link');
+  await expect(stamps).toHaveCount(2);
+  await expect(env.locator('a[href^="https://github.com/"]')).toBeVisible();
+  await expect(env.locator('a[href*="preply.com"]')).toBeVisible();
+  await expect(main).not.toContainText('Telegram');
+  await expect(main.locator('a[href^="https://t.me/"]')).toHaveCount(0);
   await expect(main).toContainText(/In Kazakhstan it is \d\d:\d\d now/);
-  await expect(main).not.toContainText('address or grades');
+  await expect(main.getByRole('heading', { name: 'Privacy' })).toBeVisible();
   await expect(main).toContainText('only the school average and the UNT result');
+});
+
+test('Contact with motion: the stamps land and the envelope ends straight, nothing left hidden', async ({ page }) => {
+  await open(page, '/en/contact', { motion: true });
+  const env = page.locator('.env-fly');
+  await expect(env).toBeVisible();
+  await expect
+    .poll(
+      () => page.locator('.stamp, .pmark, .env-fly').evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity)),
+      {
+        timeout: 6000,
+      },
+    )
+    .toEqual(['1', '1', '1', '1', '1']);
 });
 
 test('Home (log 010): Rodion in eleven keywords, and four keys that lead into the site', async ({ page }) => {
@@ -143,6 +162,12 @@ test('Home with motion: the keys rise and the stickers rain down once the block 
   // every sticker ends on the stage, above the keys
   await page.waitForTimeout(2500);
   const top = await pile.locator('.keys').evaluate((el) => el.getBoundingClientRect().top);
-  const boxes = await pile.locator('.stk').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().bottom));
+  // the lowest point of each round sticker: its centre plus its radius (a tilted sticker's box sticks out further)
+  const boxes = await pile.locator('.stk').evaluateAll((els) =>
+    els.map((e) => {
+      const r = e.getBoundingClientRect();
+      return r.top + r.height / 2 + (e as HTMLElement).offsetWidth / 2;
+    }),
+  );
   for (const b of boxes) expect(b).toBeLessThan(top + (isMobile ? 260 : 8));
 });

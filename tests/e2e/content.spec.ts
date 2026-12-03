@@ -44,7 +44,8 @@ test('AC-16 / DEC-21: Contact has links, privacy text, no phone, and the email o
   const html = await page.content();
   expect(html).not.toMatch(/@gmail\.com/);
   expect(html).not.toMatch(/\+7[\s(]*\d{3}/);
-  await expect(page.locator('main a[href^="https://t.me/"]')).toBeVisible();
+  await expect(page.locator('main a[href^="https://github.com/"]')).toBeVisible();
+  await expect(page.locator('main a[href^="https://t.me/"]')).toHaveCount(0); // Telegram taken off the site (log 011)
   await page.getByRole('button', { name: /email/i }).click();
   await expect(page.locator('main a[href^="mailto:"]')).toBeVisible();
 });
