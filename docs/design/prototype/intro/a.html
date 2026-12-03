@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro A: Break rank — Rodion draft</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="common.css">
+<style>
+/* A. Break rank: a field of roles in four languages, one R steps out of line */
+.field{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.1em;
+  font:400 clamp(1.5rem,3.3vw,3rem)/1.12 var(--serif);color:var(--mist)}
+.fl{white-space:nowrap;will-change:transform,opacity}
+.fl .w,.fl .name{margin-right:.45em}
+.name{display:inline-flex;align-items:baseline;line-height:1;will-change:transform}
+.name .Rw{position:relative;display:inline-block;margin-right:-.03em}
+.name .Rr{display:inline-block}
+.name .Ri{position:absolute;left:0;top:0;font-style:italic;color:var(--amber);opacity:0}
+.ghost{visibility:hidden}
+</style>
+</head>
+<body class="locked">
+<header class="hdr"><a class="logo" href="#" aria-label="Rodion"><span class="R">R</span><span class="rest">odion</span></a>
+  <nav aria-label="Main"><a href="#">Education</a><a href="#">Teaching</a><a href="#">Code</a><a href="#">Music</a></nav></header>
+<main class="hero"><h1>Programmer, teacher, guitarist.</h1>
+  <p>Intro A, Break rank. A field of the same three roles in four languages, all upright. One R breaks rank, turns italic and amber, and carries the name to the header.</p></main>
+
+<div class="intro" aria-hidden="true">
+  <div class="field"></div>
+  <span class="logo big ghost" id="bigSpot"><span class="R">R</span><span class="rest">odion</span></span>
+  <button class="skip" type="button">Skip intro</button>
+</div>
+<div class="ctrl"><button id="replay" type="button">Replay</button><a href="a.html" aria-current="page">A</a><a href="b.html">B</a><a href="c.html">C</a><a href="index.html">All intros</a></div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+Intro.start(({ G, $, $$, small, dockTo, done }) => {
+  const ROLES = ['programmer', 'teacher', 'guitarist', 'программист', 'преподаватель', 'гитарист',
+                 'бағдарламашы', 'мұғалім', 'гитарист', 'programador', 'profesor', 'guitarrista'];
+  const field = $('.field');
+  // enough lines to fill the screen top to bottom (odd, so the name sits on the middle line)
+  const lh = parseFloat(getComputedStyle(field).fontSize) * 1.22, N = Math.ceil(innerHeight / lh) | 1, mid = Math.floor(N / 2);
+  const words = (k, n = 14) => Array.from({ length: n }, (_, i) => `<span class="w">${ROLES[(i * 5 + k * 7) % ROLES.length]}</span>`).join('');
+  field.innerHTML = Array.from({ length: N }, (_, k) => k === mid
+    ? `<div class="fl">${words(k, 5)}<span class="name"><span class="Rw"><span class="Rr">R</span><span class="Ri">R</span></span><span class="rest">odion</span></span>${words(k + 3, 9)}</div>`
+    : `<div class="fl">${words(k)}</div>`).join('');
+  const lines = $$('.fl'), name = $('.name'), midLine = lines[mid], others = lines.filter((_, i) => i !== mid);
+  // centre the name horizontally: shift the middle line so the name sits in the middle of the screen
+  const nr = name.getBoundingClientRect();
+  const centreShift = innerWidth / 2 - (nr.left + nr.width / 2);
+  const sp = small ? .7 : 1;
+  const tl = G.timeline({ defaults: { ease: 'expo.out' } });
+  tl.fromTo(others, { opacity: 0, x: (i) => (i % 2 ? 1 : -1) * innerWidth * .35 },
+                    { opacity: .42, x: (i) => (i % 2 ? -1 : 1) * 40, duration: 2 * sp, stagger: { each: .035, from: 'center' } })
+    .fromTo(midLine, { opacity: 0, x: centreShift + innerWidth * .3 }, { opacity: .42, x: centreShift, duration: 2 * sp }, 0)
+    .to(others, { opacity: .1, duration: .6, ease: 'power2.out' }, 1.3 * sp)
+    .to(midLine, { opacity: 1, duration: .6, ease: 'power2.out' }, '<')
+    .to($$('.w', midLine), { opacity: .12, duration: .6 }, '<')
+    .to(name, { color: '#ECE8F6', duration: .5 }, '<')
+    // the R breaks rank
+    .to('.Rr', { opacity: 0, skewX: -16, duration: .35, ease: 'power2.in' }, '+=.15')
+    .fromTo('.Ri', { opacity: 0, skewX: 18, scale: 1.5, yPercent: -12 }, { opacity: 1, skewX: 0, scale: 1, yPercent: 0, duration: .7, ease: 'back.out(2.4)' }, '<.1')
+    // everyone else leaves
+    .to(others, { opacity: 0, y: () => 40 + Math.random() * 120, duration: .9, ease: 'power3.in', stagger: { each: .03, from: 'random' } }, '+=.25')
+    .to($$('.w', midLine), { opacity: 0, duration: .5 }, '<')
+    .add(dockTo(name, $('#bigSpot'), { duration: 1.1 * sp }), '<.35')
+    .add(dockTo(name, $('.hdr .logo')), '+=1.3')
+    .to('.intro', { backgroundColor: 'rgba(3,4,10,0)', duration: .8 }, '<.2')
+    .add(done);
+  return tl;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro C: Shutter — Rodion draft</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="common.css">
+<style>
+/* C. Shutter: a tiny counter in brackets, a thin amber slit, the screen opens like a shutter */
+.intro.c{background:transparent}
+.half{position:absolute;left:0;right:0;height:50.5%;background:var(--night);z-index:2}
+.half.top{top:0} .half.bot{bottom:0}
+.count{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;white-space:pre;
+  font:500 clamp(.72rem,1vw,.9rem)/1 ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.16em;color:var(--moon)}
+.count b{font-weight:500;color:var(--amber)}
+.slit{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:22px;background:var(--amber);z-index:3;transform:scaleX(0);transform-origin:0 50%}
+.c .big{z-index:1}
+</style>
+</head>
+<body class="locked">
+<header class="hdr"><a class="logo" href="#" aria-label="Rodion"><span class="R">R</span><span class="rest">odion</span></a>
+  <nav aria-label="Main"><a href="#">Education</a><a href="#">Teaching</a><a href="#">Code</a><a href="#">Music</a></nav></header>
+<main class="hero"><h1>Programmer, teacher, guitarist.</h1>
+  <p>Intro C, Shutter. A small counter in brackets counts to 100, a thin amber slit runs across, the screen opens like a camera shutter and the huge name settles, then moves to the header.</p></main>
+
+<div class="intro c" aria-hidden="true">
+  <span class="logo big"><span class="R">R</span><span class="rest">odion</span></span>
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="count">( RODION )   ( <b>000</b> PERCENT )</div>
+  <div class="slit"></div>
+  <button class="skip" type="button" style="z-index:4">Skip intro</button>
+</div>
+<div class="ctrl"><button id="replay" type="button">Replay</button><a href="a.html">A</a><a href="b.html">B</a><a href="c.html" aria-current="page">C</a><a href="index.html">All intros</a></div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+Intro.start(({ G, $, small, dockTo, done }) => {
+  const num = $('.count b'), big = $('.c .big'), n = { v: 0 }, sp = small ? .7 : 1;
+  const tl = G.timeline();
+  tl.fromTo('.count', { opacity: 0 }, { opacity: 1, duration: .4 }, .15)
+    .to(n, { v: 100, duration: 2.1 * sp, ease: 'power2.inOut', onUpdate: () => num.textContent = String(Math.round(n.v)).padStart(3, '0') }, .3)
+    .to('.slit', { scaleX: 1, duration: 2.1 * sp, ease: 'power2.inOut' }, .3)
+    .to('.count', { opacity: 0, letterSpacing: '.6em', duration: .5, ease: 'power2.in' }, '+=.15')
+    .to('.slit', { top: '50%', marginTop: 0, duration: .45, ease: 'power3.inOut' }, '<')
+    // the shutter opens
+    .to('.half.top', { yPercent: -100, duration: 1.2 * sp, ease: 'expo.inOut' }, '+=.05')
+    .to('.half.bot', { yPercent: 100, duration: 1.2 * sp, ease: 'expo.inOut' }, '<')
+    .to('.slit', { scaleY: 40, opacity: 0, duration: .7, ease: 'power2.out' }, '<.1')
+    .fromTo(big, { scale: 1.35, opacity: .2 }, { scale: 1, opacity: 1, duration: 1.6 * sp, ease: 'expo.out' }, '<')
+    .add(dockTo(big, $('.hdr .logo')), '+=.25')
+    .add(done);
+  return tl;
+});
+</script>
+</body>
+</html>

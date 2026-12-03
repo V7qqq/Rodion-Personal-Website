@@ -1,0 +1,44 @@
+/* Shared base for the three intro drafts: logo "Slant break", night page, header, end state. */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:block;src:url(../fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:block;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(../fonts/literata-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(../fonts/literata-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(../fonts/literata-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F}
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(../fonts/literata-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF}
+
+:root{--night:#03040A;--dusk:#0B1030;--moon:#ECE8F6;--mist:#9198B4;--amber:#FFB13B;--line:rgba(236,232,246,.14);
+  --serif:"Instrument Serif",Georgia,serif;--text:Literata,Georgia,serif;--pad:clamp(20px,4vw,56px)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night);color:var(--moon)}
+body{margin:0;min-height:100vh;font:400 1.1rem/1.6 var(--text);
+  background:radial-gradient(120% 70% at 50% 115%,#141A44 0%,transparent 60%),linear-gradient(180deg,var(--night),#05071A 60%,var(--dusk)) fixed}
+body.locked{overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+
+/* the logo: italic amber R + roman "odion" */
+.logo{display:inline-flex;align-items:baseline;font:400 1em/1 var(--serif);white-space:nowrap;letter-spacing:-.005em}
+.logo .R{font-style:italic;color:var(--amber);margin-right:-.03em}
+.logo .rest{color:var(--moon)}
+
+/* header + end state */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad)}
+.hdr .logo{font-size:40px;text-decoration:none}
+.hdr nav{display:flex;gap:22px;font:400 1rem var(--text);color:var(--mist)}
+.hdr nav a{text-decoration:none} .hdr nav a:hover{color:var(--moon)}
+.js .hdr .logo,.js .hdr nav,.js .hero > *{visibility:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 12vh}
+.hero h1{margin:0;font:400 clamp(3rem,9vw,9.5rem)/.95 var(--serif);max-width:12ch}
+.hero h1 em{color:var(--amber)}
+.hero p{margin:3vh 0 0;color:var(--mist);max-width:44ch}
+.ctrl{position:fixed;right:var(--pad);bottom:22px;z-index:30;display:flex;gap:18px;font:400 .95rem var(--text);color:var(--mist)}
+.ctrl a,.ctrl button{text-decoration:underline;text-underline-offset:4px}
+.ctrl a[aria-current]{color:var(--amber);text-decoration:none}
+
+/* overlay every intro draws into */
+.intro{position:fixed;inset:0;z-index:40;overflow:hidden;background:var(--night)}
+.intro[hidden]{display:none}
+.skip{position:absolute;left:var(--pad);bottom:22px;z-index:5;color:var(--mist);font:400 .95rem var(--text);text-decoration:underline;text-underline-offset:4px}
+.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(5rem,19vw,20rem)}
+@media (max-width:767px){.hdr nav{display:none}.hdr .logo{font-size:34px}.ctrl{left:var(--pad);right:auto;bottom:auto;top:70px}}
