@@ -1,0 +1,86 @@
+{
+  "common": {
+    "skip": "Saltar al contenido",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "language": "Idioma",
+    "newTab": "se abre en una pestaña nueva",
+    "languages": {
+      "kk": "Қазақша",
+      "ru": "Русский",
+      "en": "English",
+      "es": "Español"
+    },
+    "nav": {
+      "home": "Inicio",
+      "education": "Educación",
+      "teaching": "Enseñanza",
+      "code": "Código",
+      "music": "Música",
+      "future": "Futuro",
+      "contact": "Contacto"
+    },
+    "homeLink": "Rodion, inicio",
+    "mainNav": "Principal",
+    "footerNote": "Hecho con ayuda de IA, revisado por el autor.",
+    "repo": "Código fuente en GitHub",
+    "privacy": "Privacidad"
+  },
+  "meta": {
+    "home": {
+      "title": "Rodion: programador, profesor, guitarrista",
+      "description": "Rodion: estudiante de Sistemas de Información en la KBTU, profesor de ruso en Preply y guitarrista."
+    },
+    "education": {
+      "title": "Educación | Rodion",
+      "description": "KBTU, Sistemas de Información, 3.er año; la escuela n.º 76 de Almatý; las asignaturas que he cursado."
+    },
+    "teaching": {
+      "title": "Enseñanza | Rodion",
+      "description": "Enseño ruso en Preply del A0 al B2: cifras, método y lo que dicen mis alumnos."
+    },
+    "code": {
+      "title": "Código | Rodion",
+      "description": "Russian with Rodion, una plataforma que hice para mis alumnos, y mi contribución al código abierto."
+    },
+    "music": {
+      "title": "Música | Rodion",
+      "description": "Guitarra, un poco de piano y rock: vídeos tocando y las canciones que más escucho."
+    },
+    "future": {
+      "title": "Futuro | Rodion",
+      "description": "Mis planes: crecer como programador y como profesor."
+    },
+    "contact": {
+      "title": "Contacto | Rodion",
+      "description": "Escríbeme por Telegram o por correo. Este sitio no rastrea a nadie."
+    },
+    "notFound": {
+      "title": "Página no encontrada | Rodion",
+      "description": "Esta página no existe."
+    }
+  },
+  "home": {
+    "tagline": "Programador, profesor, guitarrista.",
+    "name": "Rodion",
+    "branches": {
+      "study": "estudio",
+      "teach": "enseño",
+      "code": "código",
+      "play": "toco"
+    },
+    "branchesLabel": "Secciones",
+    "teaser1": "Crecer como programador",
+    "teaser2": "y como profesor.",
+    "inkLabel": "Rodion: contacto",
+    "sticker": "escríbeme en Telegram ✦ escríbeme en Telegram ✦",
+    "stickerLabel": "Escríbeme en Telegram (se abre en una pestaña nueva)",
+    "skipIntro": "Saltar la intro",
+    "replayIntro": "Repetir la intro"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "En esta dirección no hay nada. Quizá se perdió una letra por el camino.",
+    "back": "Volver al inicio"
+  }
+}

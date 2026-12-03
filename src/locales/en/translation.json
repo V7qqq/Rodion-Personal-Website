@@ -1,0 +1,86 @@
+{
+  "common": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "newTab": "opens in a new tab",
+    "languages": {
+      "kk": "Қазақша",
+      "ru": "Русский",
+      "en": "English",
+      "es": "Español"
+    },
+    "nav": {
+      "home": "Home",
+      "education": "Education",
+      "teaching": "Teaching",
+      "code": "Code",
+      "music": "Music",
+      "future": "Future",
+      "contact": "Contact"
+    },
+    "homeLink": "Rodion, home",
+    "mainNav": "Main",
+    "footerNote": "Made with AI assistance, checked by the author.",
+    "repo": "Source code on GitHub",
+    "privacy": "Privacy"
+  },
+  "meta": {
+    "home": {
+      "title": "Rodion: programmer, teacher, guitarist",
+      "description": "Rodion: Information Systems student at KBTU, Russian tutor on Preply and guitarist."
+    },
+    "education": {
+      "title": "Education | Rodion",
+      "description": "KBTU, Information Systems, 3rd year; school No. 76 in Almaty; the subjects I have studied."
+    },
+    "teaching": {
+      "title": "Teaching | Rodion",
+      "description": "I teach Russian on Preply from A0 to B2: numbers, method and what students say."
+    },
+    "code": {
+      "title": "Code | Rodion",
+      "description": "Russian with Rodion, a learning platform I built for my students, and my open-source contribution."
+    },
+    "music": {
+      "title": "Music | Rodion",
+      "description": "Guitar, a little piano and rock: videos of me playing and the songs I play most."
+    },
+    "future": {
+      "title": "Future | Rodion",
+      "description": "My plans: grow as a programmer and as a teacher."
+    },
+    "contact": {
+      "title": "Contact | Rodion",
+      "description": "Write to me on Telegram or by email. No tracking on this site."
+    },
+    "notFound": {
+      "title": "Page not found | Rodion",
+      "description": "This page does not exist."
+    }
+  },
+  "home": {
+    "tagline": "Programmer, teacher, guitarist.",
+    "name": "Rodion",
+    "branches": {
+      "study": "study",
+      "teach": "teach",
+      "code": "code",
+      "play": "play"
+    },
+    "branchesLabel": "Branches",
+    "teaser1": "Grow as a programmer",
+    "teaser2": "and as a teacher.",
+    "inkLabel": "Rodion: contact",
+    "sticker": "write me on Telegram ✦ write me on Telegram ✦",
+    "stickerLabel": "Write me on Telegram (opens in a new tab)",
+    "skipIntro": "Skip intro",
+    "replayIntro": "Replay intro"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "There is no page at this address. Maybe a letter got lost on the way.",
+    "back": "Back to home"
+  }
+}

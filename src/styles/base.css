@@ -1,0 +1,249 @@
+/* Global tokens and base styles, ported from the approved motion draft (docs/design/prototype/draft-1.html).
+   Page and shell styles live next to their components. */
+/* ---------- tokens: "night + four branch colours" ---------- */
+:root {
+  --night: #03040a; /* sky at zenith */
+  --dusk: #0b1030; /* sky at the horizon */
+  --moon: #ece8f6; /* text */
+  --mist: #9198b4; /* secondary text */
+  --line: rgba(236, 232, 246, 0.14);
+  --c-study: #5b97ff; /* KBTU blue, lifted for contrast on night (KBTU #0D6EFD / #002F6C) */
+  --c-teach: #ff7aac; /* Preply pink */
+  --c-code: #2bd9c8; /* teal of the "Russian with Rodion" platform */
+  --c-play: #ffb13b; /* stage light */
+  --accent: #e6e0ff; /* tweened per branch */
+  --glow: #141a44; /* tweened per branch */
+  --display: Oswald, 'Arial Narrow', sans-serif;
+  --text: Literata, Georgia, serif;
+  --pad: clamp(20px, 4vw, 56px);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--night);
+  color: var(--moon);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+} /* no jump when the intro unlocks scrolling */
+body {
+  margin: 0;
+  font: 400 1.125rem/1.65 var(--text);
+  min-height: 100vh;
+  background:
+    radial-gradient(130% 70% at 50% 115%, var(--glow) 0%, transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, #05071a 55%, var(--dusk) 100%) fixed;
+}
+body.locked {
+  overflow: hidden;
+}
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+  outline: none;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  background: var(--moon);
+  color: var(--night);
+  padding: 8px 14px;
+}
+.skip:focus {
+  top: 12px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ---------- R mark: stem = study, bowl = teach, leg = code; widths are measured from Oswald SemiBold (shapeR) ---------- */
+.rmark {
+  display: block;
+  overflow: visible;
+}
+.rmark .st {
+  fill: none;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+.rmark .s1 {
+  stroke: var(--c-study);
+  stroke-width: var(--rws, 14);
+}
+.rmark .s2 {
+  stroke: var(--c-teach);
+  stroke-width: var(--rwb, 14);
+}
+.rmark .s3 {
+  stroke: var(--c-code);
+  stroke-width: var(--rwl, 14);
+}
+
+/* ---------- footer ---------- */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  justify-content: space-between;
+  padding: 34px var(--pad) 40px;
+  border-top: 1px solid var(--line);
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+.foot button,
+.foot a {
+  color: var(--moon);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- inner pages: shared ---------- */
+.inner {
+  padding: 150px var(--pad) 120px;
+  max-width: 1440px;
+}
+.ptitle {
+  margin: 0 0 6vh;
+  font: 600 clamp(4.4rem, 15vw, 15rem)/0.86 var(--display);
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+.ln {
+  display: block;
+  overflow: hidden;
+  padding: 0.05em 0 0.14em;
+  margin: -0.05em 0 -0.14em;
+}
+.ln > span {
+  display: inline-block;
+}
+.js .rv .ln > span {
+  transform: translateY(108%);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js .rv.in .ln > span {
+  transform: none;
+}
+.js .fx {
+  opacity: 0;
+  transition: opacity 1s 0.15s;
+}
+.js .fx.in {
+  opacity: 1;
+}
+.lede {
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  line-height: 1.45;
+  max-width: 36ch;
+  margin: 0 0 9vh;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 6vh 5vw;
+  align-items: start;
+}
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 28px;
+  border-top: 1px solid var(--line);
+}
+.facts dt,
+.facts dd {
+  margin: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  font: 600 2.4rem/1 var(--display);
+  color: var(--accent);
+}
+.facts dd {
+  align-self: center;
+  color: var(--moon);
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--mist);
+}
+.shot {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 3px;
+  background: #111;
+}
+/* ---------- cursor: a macOS-style arrow (drawn here, not Apple's artwork); links keep the system hand ---------- */
+html {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 3.2v16.4l4-3.9 2.6 6 2.9-1.3-2.6-5.9h5.6z' fill='%23000' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E")
+      5 3,
+    auto;
+}
+a,
+button,
+[role='button'],
+label,
+summary {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .rv .ln > span {
+    transform: none;
+    transition: none;
+  }
+  .js .fx {
+    opacity: 1;
+    transition: none;
+  }
+}
+@media (max-width: 767px) {
+  .inner {
+    padding-top: 120px;
+  }
+}
