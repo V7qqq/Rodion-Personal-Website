@@ -30,7 +30,8 @@
 | 006 | 2026-12-03 | implementation + debugging | Отзыв Родиона: правки, Music по референсу, свои переходы, ЕНТ (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [006-feedback-redesign.md](006-feedback-redesign.md) |
 | 007 | 2026-12-04 | debugging + refactoring | Второй отзыв: полосы, масштаб, оптимизация Music, переход Education (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [007-feedback-2.md](007-feedback-2.md) |
 | 008 | 2026-12-04 | implementation + testing | Третий отзыв: Code «экспо-зал» по Warhol, вау-контакты, наклейка (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [008-feedback-3.md](008-feedback-3.md) |
-| 009 | | testing | Автотесты + трассируемость | | |
-| 010 | | debugging | Исправление дефектов | | |
-| 011 | | refactoring | Рефакторинг | | |
-| 012 | | review | Agentic review | | |
+| 009 | 2026-12-04 | implementation + debugging | Четвёртый отзыв: Code назад, зал для отзывов, наклейка → Контакты, переход «взрыв», фото КБТУ, масштаб, буквы (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [009-feedback-4.md](009-feedback-4.md) |
+| 010 | | testing | Автотесты + трассируемость | | |
+| 011 | | debugging | Исправление дефектов | | |
+| 012 | | refactoring | Рефакторинг | | |
+| 013 | | review | Agentic review | | |
