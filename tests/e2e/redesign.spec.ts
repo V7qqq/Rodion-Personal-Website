@@ -53,12 +53,13 @@ test('every page has its own transition and each one ends on the new page with t
   isMobile,
 }) => {
   test.skip(isMobile || browserName !== 'chromium', 'checked once, on a desktop browser');
-  await open(page, '/ru/education', { motion: true });
+  await open(page, '/ru/future', { motion: true });
   for (const [name, path, kind] of [
+    ['Образование', '/ru/education', 'tiles'],
     ['Преподавание', '/ru/teaching', 'sheets'],
     ['Код', '/ru/code', 'crt'],
     ['Музыка', '/ru/music', 'vinyl'],
-    ['Будущее', '/ru/future', 'columns'],
+    ['Контакты', '/ru/contact', 'columns'],
   ] as const) {
     await page.getByRole('button', { name: 'Меню' }).click();
     await page.getByRole('navigation', { name: 'Основное меню' }).getByRole('link', { name, exact: true }).click();

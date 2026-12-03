@@ -28,7 +28,8 @@
 | 004 | 2026-12-03 | planning (design) | Черновик анимаций + 5 логотипов по фидбеку Родиона | Claude Code (desktop) / Claude Opus 5.5 + скиллы анимации | [004-motion-draft-logo.md](004-motion-draft-logo.md) |
 | 005 | 2026-12-03 | implementation | T4: первая версия сайта, каркас + 2 агента (промпты дословно) | Claude Code (desktop) / Claude Opus 5.5 + 2 субагента | [005-t4-implementation.md](005-t4-implementation.md) |
 | 006 | 2026-12-03 | implementation + debugging | Отзыв Родиона: правки, Music по референсу, свои переходы, ЕНТ (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [006-feedback-redesign.md](006-feedback-redesign.md) |
-| 007 | | testing | Автотесты + трассируемость | | |
-| 008 | | debugging | Исправление дефектов | | |
-| 009 | | refactoring | Рефакторинг | | |
-| 010 | | review | Agentic review | | |
+| 007 | 2026-12-04 | debugging + refactoring | Второй отзыв: полосы, масштаб, оптимизация Music, переход Education (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [007-feedback-2.md](007-feedback-2.md) |
+| 008 | | testing | Автотесты + трассируемость | | |
+| 009 | | debugging | Исправление дефектов | | |
+| 010 | | refactoring | Рефакторинг | | |
+| 011 | | review | Agentic review | | |
