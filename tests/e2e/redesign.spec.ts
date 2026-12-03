@@ -59,7 +59,7 @@ test('every page has its own transition and each one ends on the new page with t
     ['Преподавание', '/ru/teaching', 'sheets'],
     ['Код', '/ru/code', 'crt'],
     ['Музыка', '/ru/music', 'vinyl'],
-    ['Контакты', '/ru/contact', 'columns'],
+    ['Контакты', '/ru/contact', 'burst'],
   ] as const) {
     await page.getByRole('button', { name: 'Меню' }).click();
     await page.getByRole('navigation', { name: 'Основное меню' }).getByRole('link', { name, exact: true }).click();
@@ -70,20 +70,37 @@ test('every page has its own transition and each one ends on the new page with t
   }
 });
 
-test('Code: the expo room carries the title, and its exhibits ride through it as the page scrolls', async ({
+test('Teaching: the reviews ride through the expo room as the page scrolls; Code is back to its articles', async ({
   page,
   isMobile,
 }) => {
-  await open(page, '/en/code', { motion: true });
-  await expect(page.locator('main h1')).toHaveText(/Code/);
-  await expect(page.locator('.ex-wall h1')).toBeVisible();
-  const belt = page.locator('.ex-wall .ex-belt');
+  await open(page, '/en/teaching', { motion: true });
+  const room = page.locator('.reviews-room');
+  await expect(room.getByRole('heading', { name: 'What students say' })).toBeVisible();
+  // six quotes for screen readers (the wall copy); the ceiling and floor copies are hidden from them
+  await expect(room.locator('.ex-wall blockquote')).toHaveCount(6);
+  await expect(room.locator('.ex-ceil')).toHaveAttribute('aria-hidden', 'true');
+  await room.scrollIntoViewIfNeeded();
+  const belt = room.locator('.ex-wall .ex-belt');
   const before = await belt.evaluate((el) => el.style.transform);
   await page.evaluate((y) => window.scrollBy(0, y), isMobile ? 600 : 1200);
   await expect.poll(() => belt.evaluate((el) => el.style.transform)).not.toBe(before);
-  // the articles are still there under the room
-  await expect(page.locator('main')).toContainText('Russian with Rodion');
-  await expect(page.getByRole('heading', { name: 'Beebo Board' })).toBeVisible();
+
+  await open(page, '/en/code');
+  await expect(page.locator('.expo')).toHaveCount(0);
+  await expect(page.locator('main h1')).toHaveText('Code');
+});
+
+test('Teaching with reduced motion: the reviews are a plain grid', async ({ page }) => {
+  await open(page, '/en/teaching');
+  await expect(page.locator('.expo')).toHaveCount(0);
+  await expect(page.locator('.quotes blockquote')).toHaveCount(6);
+});
+
+test('Home: the round sticker opens Contact', async ({ page }) => {
+  await open(page, '/en/');
+  await page.getByRole('link', { name: 'Write me: open Contacts' }).click();
+  await expect(page).toHaveURL(/\/en\/contact(\?.*)?$/);
 });
 
 test('Contact: four ways to write, one per colour of the R, and a privacy text that matches DEC-31', async ({
