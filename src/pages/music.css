@@ -5,8 +5,6 @@
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  --lx: 50vw;
-  --ly: 35vh;
 }
 .mu .inner {
   max-width: none;
@@ -45,12 +43,12 @@
   align-items: center;
   gap: 0.12em;
 }
-/* the light under the mouse (--lx/--ly from StageLight) is moved into each line's own box (--rx/--ry, set on scroll) */
+/* the light under the mouse: --gx/--gy are set only on the lines it touches (music.tsx), the rest never repaint */
 .mu-ink {
   padding: 0 0.02em;
   background:
     radial-gradient(
-      26rem circle at calc(var(--lx) - var(--rx, 0px)) calc(var(--ly) - var(--ry, 0px)),
+      26rem circle at var(--gx, -60rem) var(--gy, -60rem),
       #fff6e4 0%,
       rgba(255, 246, 228, 0.55) 30%,
       rgba(255, 246, 228, 0) 62%
@@ -62,11 +60,7 @@
 }
 h1.mu-row .mu-ink {
   background:
-    radial-gradient(
-      26rem circle at calc(var(--lx) - var(--rx, 0px)) calc(var(--ly) - var(--ry, 0px)),
-      #fff6e4 0%,
-      rgba(255, 246, 228, 0) 60%
-    ),
+    radial-gradient(26rem circle at var(--gx, -60rem) var(--gy, -60rem), #fff6e4 0%, rgba(255, 246, 228, 0) 60%),
     var(--c-play);
   -webkit-background-clip: text;
   background-clip: text;
@@ -79,10 +73,9 @@ h1.mu-row .mu-ink {
   height: 0.8em;
   margin-top: -0.1em; /* centred on the capitals, which sit high in the line box */
 }
-.mu-disc .spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mu-spin 7s linear infinite;
+.mu-disc.vinyl {
+  animation: mu-spin 7s linear infinite; /* the whole svg turns: a composited layer, no repaint per frame */
+  will-change: transform;
 }
 @keyframes mu-spin {
   to {
@@ -102,7 +95,7 @@ h1.mu-row .mu-ink {
 .mu-story {
   margin: 0;
   max-width: 30ch;
-  font-size: clamp(1.4rem, 2.6vw, 2.6rem);
+  font-size: clamp(1.4rem, calc(2.6 * var(--fvw)), 2.6rem);
   line-height: 1.4;
 }
 .mu-clip {
@@ -132,7 +125,7 @@ h1.mu-row .mu-ink {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mu-disc .spin {
+  .mu-disc.vinyl {
     animation: none;
   }
 }

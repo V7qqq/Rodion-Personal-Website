@@ -24,7 +24,7 @@ function Ornament({ kind }: { kind: Disc }) {
   return (
     <svg className={`mu-disc ${kind}`} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       {kind === 'vinyl' && (
-        <g className="spin">
+        <g>
           <circle cx="50" cy="50" r="49" fill="#0b0a12" />
           {[44, 39, 34, 29, 24].map((r) => (
             <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="rgba(255,255,255,.13)" strokeWidth=".8" />
@@ -86,44 +86,94 @@ export function MusicPage() {
   const title = t('common.nav.music');
   const lines = t('music.poster').split('\n');
 
-  // every scroll frame: each line learns where its box is on screen (--rx/--ry), so the light under the mouse lands on
-  // the right letters; and, unless motion is reduced, odd lines drift left and even lines right by a few vw
+  // Performance (Rodion: "оптимизируй чутка"): sizes are measured once (mount, fonts, resize) and every scroll frame
+  // only writes: odd lines drift left, even lines right (transform, composited), and the light under the mouse is
+  // passed only to the lines it actually touches, so just those one or two lines repaint.
+  const lightAt = useRef<((x: number, y: number) => void) | null>(null);
   useEffect(() => {
     const p = root.current;
     if (!p) return;
     const rows = [...p.querySelectorAll<HTMLElement>('.mu-row')];
-    const inks = [...p.querySelectorAll<HTMLElement>('.mu-ink')];
     const drift = !calm();
-    const stop = onScrollFrame(() => {
-      const vh = window.innerHeight;
-      if (drift)
+    type Box = { el: HTMLElement; row: number; x: number; y: number; w: number; h: number; lit: boolean };
+    let rowY: number[] = [];
+    let rowH: number[] = [];
+    let inks: Box[] = [];
+    const dx = rows.map(() => 0);
+    let mouse: { x: number; y: number } | null = null;
+    let rad = 400;
+
+    const light = () => {
+      const sy = window.scrollY;
+      for (const b of inks) {
+        const left = b.x + (dx[b.row] ?? 0);
+        const top = b.y - sy;
+        const on =
+          !!mouse &&
+          mouse.x > left - rad &&
+          mouse.x < left + b.w + rad &&
+          mouse.y > top - rad &&
+          mouse.y < top + b.h + rad;
+        if (on && mouse) {
+          b.el.style.setProperty('--gx', `${(mouse.x - left).toFixed(0)}px`);
+          b.el.style.setProperty('--gy', `${(mouse.y - top).toFixed(0)}px`);
+          b.lit = true;
+        } else if (b.lit) {
+          b.el.style.removeProperty('--gx');
+          b.el.style.removeProperty('--gy');
+          b.lit = false;
+        }
+      }
+    };
+    const frame = () => {
+      if (drift) {
+        const sy = window.scrollY;
+        const vh = window.innerHeight;
+        const vw = document.documentElement.clientWidth;
         rows.forEach((r, i) => {
           if (i === 0) return; // the title stays put
-          const b = r.getBoundingClientRect();
-          const k = (b.top + b.height / 2 - vh / 2) / vh; // -1 … 1 around the middle of the screen
-          r.style.transform = `translate3d(${(k * (i % 2 ? -5 : 5)).toFixed(2)}vw, 0, 0)`;
+          const k = ((rowY[i] ?? 0) - sy + (rowH[i] ?? 0) / 2 - vh / 2) / vh; // -1 … 1 around the screen's middle
+          dx[i] = (k * (i % 2 ? -5 : 5) * vw) / 100;
+          r.style.transform = `translate3d(${dx[i].toFixed(1)}px, 0, 0)`;
         });
-      inks.forEach((n) => {
-        const b = n.getBoundingClientRect();
-        n.style.setProperty('--rx', `${b.left.toFixed(0)}px`);
-        n.style.setProperty('--ry', `${b.top.toFixed(0)}px`);
-      });
-    });
-    // fit: a line wider than the screen (minus room for the drift) gets a smaller font, measured, in any language
-    const fit = () => {
+      }
+      if (mouse) light();
+    };
+    // fit (a line wider than the screen minus room for the drift gets a smaller font, in any language), then measure
+    const measure = () => {
       const room = document.documentElement.clientWidth * 0.86;
+      const sy = window.scrollY;
       rows.forEach((r) => {
+        r.style.transform = '';
         r.style.fontSize = '';
         const w = r.querySelector('.mu-line')?.getBoundingClientRect().width ?? 0;
         if (w > room) r.style.fontSize = `${(parseFloat(getComputedStyle(r).fontSize) * room) / w}px`;
       });
+      const boxes = rows.map((r) => r.getBoundingClientRect());
+      rowY = boxes.map((b) => b.top + sy);
+      rowH = boxes.map((b) => b.height);
+      // the line box (.ln) is never transformed, so it gives the right top even before the line has slid in
+      inks = [...p.querySelectorAll<HTMLElement>('.mu-ink')].map((el) => {
+        const b = el.getBoundingClientRect();
+        const ln = (el.closest('.ln') ?? el).getBoundingClientRect();
+        const row = rows.indexOf(el.closest<HTMLElement>('.mu-row') ?? rows[0]!);
+        return { el, row, x: b.left, y: ln.top + sy, w: b.width, h: ln.height, lit: false };
+      });
+      rad = parseFloat(getComputedStyle(document.documentElement).fontSize) * 26;
+      frame();
     };
-    fit();
-    void fontsReady().then(fit);
-    window.addEventListener('resize', fit);
+    lightAt.current = (x, y) => {
+      mouse = { x, y };
+      light();
+    };
+    measure();
+    void fontsReady().then(measure);
+    const stop = onScrollFrame(frame);
+    window.addEventListener('resize', measure);
     return () => {
       stop();
-      window.removeEventListener('resize', fit);
+      lightAt.current = null;
+      window.removeEventListener('resize', measure);
       rows.forEach((r) => {
         r.style.transform = '';
         r.style.fontSize = '';
@@ -133,7 +183,7 @@ export function MusicPage() {
 
   return (
     <section className="page mu" data-page="music" ref={root}>
-      <StageLight />
+      <StageLight onMove={(x, y) => lightAt.current?.(x, y)} />
       <div className="inner">
         <h1 className="mu-row rv" style={{ '--chars': [...title].length } as CSSProperties}>
           <span className="mu-echo" aria-hidden="true">
