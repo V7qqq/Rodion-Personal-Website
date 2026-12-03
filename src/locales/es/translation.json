@@ -45,7 +45,7 @@
     },
     "music": {
       "title": "Música | Rodion",
-      "description": "Guitarra, a veces piano y cantar: autodidacta desde los 12, con un vídeo tocando."
+      "description": "Guitarra, piano y cantar: autodidacta desde los 12, con un vídeo tocando."
     },
     "future": {
       "title": "Futuro | Rodion",
@@ -236,7 +236,7 @@
     "learningTitle": "Estudiando ahora"
   },
   "music": {
-    "poster": "Guitarra\na veces piano\ny cantar\nautodidacta\ndesde los 12",
+    "poster": "Guitarra\npiano\ny cantar\nautodidacta\ndesde los 12",
     "story": "Empecé con el piano a los 12 y luego me enganché a la guitarra. Todo lo aprendí solo. También me encanta cantar. La música me mantiene con energía: no puedo vivir sin ella.",
     "videos": {
       "title": "Vídeos tocando",
