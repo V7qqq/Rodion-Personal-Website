@@ -27,10 +27,18 @@ function Scrambled({ text, from, dur }: { text: string; from?: string; dur: numb
   return <span ref={ref} />;
 }
 
-type Props = { show: string; copy: string; copied: string };
+type Props = {
+  show: string;
+  copy: string;
+  copied: string;
+  /** Accessible name of the show button when its visible text is short (it starts with that text). */
+  label?: string;
+  /** 'span' to sit inside a sentence (Contact, log 012). */
+  as?: 'p' | 'span';
+};
 
 /** "Show email" button → mailto link that scrambles into the address, plus a Copy button. */
-export function EmailReveal({ show, copy, copied }: Props) {
+export function EmailReveal({ show, copy, copied, label, as: Tag = 'p' }: Props) {
   const [addr, setAddr] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const linkRef = useRef<HTMLAnchorElement>(null);
@@ -49,13 +57,13 @@ export function EmailReveal({ show, copy, copied }: Props) {
   };
 
   return (
-    <p className="mailrow">
+    <Tag className="mailrow">
       {addr ? (
         <a className="reveal" href={`mailto:${addr}`} ref={linkRef} aria-label={addr}>
           <Scrambled text={addr} from={show} dur={900} />
         </a>
       ) : (
-        <button className="reveal" type="button" onClick={() => setAddr(decode())}>
+        <button className="reveal" type="button" aria-label={label} onClick={() => setAddr(decode())}>
           {show}
         </button>
       )}
@@ -67,6 +75,6 @@ export function EmailReveal({ show, copy, copied }: Props) {
       <span className="sr" aria-live="polite">
         {done ? copied : ''}
       </span>
-    </p>
+    </Tag>
   );
 }
