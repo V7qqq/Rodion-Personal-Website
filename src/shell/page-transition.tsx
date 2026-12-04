@@ -6,7 +6,8 @@ import { LANGS, pageOf } from '../i18n/languages';
 import { NavContext } from './nav-context';
 import { THEME } from './theme';
 import { reducedMotion } from './env';
-import { BUILD, KIND_OF, PIECES, resetCurtain, TILE_MAX, warmDisc } from './transitions';
+import { BUILD, KIND_OF, resetCurtain, TILE_MAX, warmDisc } from './transitions';
+import { useRGeom } from './r-shape';
 
 /* Page transitions ("curtain"): the screen is covered in the colour of the next page with its title, the page is
    swapped while it is covered, then it is uncovered. Each destination has its own way of doing it (transitions.ts):
@@ -22,6 +23,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const { t, i18n } = useTranslation();
   // the ring of the Contact transition: "write me" in all four languages of the site
   const ring = `${LANGS.map((l) => i18n.getFixedT(l)('contact.writeMe')).join(' ✦ ')} ✦ `.repeat(2);
+  // the logo R for the Home transition; the stem is split where its colour changes (as in ShellDefs)
+  const r = useRGeom();
+  const stemCut = 66 + r.wb / 2;
   const curtain = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLDivElement>(null);
   const live = useRef({ path: pathname, search, t });
@@ -183,7 +187,21 @@ export function PageTransition({ children }: { children: ReactNode }) {
           <i className="pw pw0" />
           <i className="pw pw1" />
           <div className="pr">
-            {Array.from({ length: PIECES }, (_, i) => (
+            {/* the R of the logo (RMark) in four parts that fly in and snap together, stacked as in RMark (leg, bowl,
+                stem on top), then loose bits round it */}
+            <svg className="rmark pp pa pa3" viewBox="0 0 100 140" focusable="false">
+              <path className="st s3" d={r.d.s3} clipPath="url(#legClip)" />
+            </svg>
+            <svg className="rmark pp pa pa2" viewBox="0 0 100 140" focusable="false">
+              <path className="st s2" d={r.d.s2} />
+            </svg>
+            <svg className="rmark pp pa pa0" viewBox="0 0 100 140" focusable="false">
+              <path className="st s1t" d={`M${r.sx.toFixed(2)} 7V${stemCut.toFixed(2)}`} />
+            </svg>
+            <svg className="rmark pp pa pa1" viewBox="0 0 100 140" focusable="false">
+              <path className="st s1b" d={`M${r.sx.toFixed(2)} ${stemCut.toFixed(2)}V118`} />
+            </svg>
+            {[5, 6, 7, 8, 9].map((i) => (
               <i key={i} className={`pp pp${i}`} />
             ))}
           </div>

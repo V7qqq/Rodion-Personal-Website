@@ -15,7 +15,7 @@ import type { Page } from '../i18n/languages';
      of Contact; a ring of "write me" in the four languages spins in around the title, whose letters pop up; on the
      way out the circles close one by one into the middle, so the colours flash past in reverse
    - pieces (Home), after nodcoding.com (log 015): a pink wave with a domed top rises from below and the night
-     follows it; on the night the R of the logo snaps together from flat shapes in its four colours, then the night
+     follows it; on the night the R of the logo snaps together from its four parts, then the night
      and the R rise away on Home (the accordion bellows of log 014 was rejected) */
 export type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl' | 'burst' | 'pieces';
 
@@ -353,8 +353,8 @@ function burst(tl: gsap.core.Timeline, c: Ctx) {
     .add(c.uncover, '-=.7');
 }
 
-/** Shapes of the R of the pieces transition (PageTransition renders this many; their look is in shell.css). */
-export const PIECES = 10;
+/** Pieces of the pieces transition: the four parts of the logo R and five loose bits (PageTransition). */
+export const PIECES = 9;
 
 function pieces(tl: gsap.core.Timeline, c: Ctx) {
   const waves = q(c, '.pw');
@@ -371,7 +371,7 @@ function pieces(tl: gsap.core.Timeline, c: Ctx) {
   // where each shape flies in from: around the R, a little further for the loose bits (fixed, so it looks the same)
   const from = (i: number) => {
     const a = i * 2.39996; // golden angle
-    const d = (i < 5 ? 0.22 : 0.36) * Math.min(W, H * 1.6);
+    const d = (i < 4 ? 0.22 : 0.36) * Math.min(W, H * 1.6);
     return { x: Math.cos(a) * d, y: Math.sin(a) * d };
   };
   const page = settled(tl, c);
