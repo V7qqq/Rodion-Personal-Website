@@ -3,7 +3,8 @@
 A multilingual (Қазақша · Русский · English · Español) personal website built through a documented, AI-assisted
 ("vibe-coding") engineering process for the KBTU **Software Engineering — TSIS #01** assignment.
 
-> **Status:** 🟡 Phase 0 done (setup & planning). Next: requirements (T1) and content/privacy review (T2).
+> **Live:** https://rodion-t.rf.gd (launched 2026-12-05, see [`docs/launch.md`](docs/launch.md)).
+> **Status:** 🟡 T1–T6 and the launch done; next: agentic review (T7), manual test with another person, report.
 > Deadline: 2026-12-06.
 
 ## What this is
