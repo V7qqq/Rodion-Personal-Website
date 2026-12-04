@@ -41,6 +41,5 @@
 | 017 | 2026-12-04 | implementation + testing | Двенадцатый запрос: фото футболок; по референсам Awwwards — коллекция «комната ⇄ сетка», вход-пропуск и переход «полосы», меню из полос цветов R, переход на Future «пятна» | Claude Code (desktop) / Claude Opus 5.5 | [017-references-shirts-login-menu.md](017-references-shirts-login-menu.md) |
 | 018 | 2026-12-04 | debugging + testing | Тринадцатый–пятнадцатый запросы: меню после регистрации, ЕНТ бланком ответов, вход в цветах сайта, пропуск двигается только при печати, клик в комнате, масштаб | Claude Code (desktop) / Claude Opus 5.5 | [018-menu-unt-auth-fixes.md](018-menu-unt-auth-fixes.md) |
 | 019 | 2026-12-05 | refactoring + testing | Шестнадцатый запрос: рефакторинг (одна точка проверок окружения, удалены мёртвый код и лишний шрифт), сжатие на сервере; разбиение кода по страницам замерено и отклонено | Claude Code (desktop) / Claude Opus 5.5 | [019-refactoring-optimization.md](019-refactoring-optimization.md) |
-| 020 | | testing | Автотесты + трассируемость | | |
-| 021 | | debugging | Исправление дефектов | | |
-| 022 | | review | Agentic review | | |
+| 020 | 2026-12-05 | planning + deployment + testing | Семнадцатый–девятнадцатый запросы: стиль отчёта как в Practice 10, что дальше по заданию, деплой на InfinityFree через Chrome Родиона, проверка живого сайта | Claude Code (desktop) / Claude Opus 5.5 + Claude in Chrome | [020-deploy-infinityfree.md](020-deploy-infinityfree.md) |
+| 021 | | review | Agentic review | | |
