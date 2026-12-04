@@ -38,6 +38,17 @@
         "PHP_BIN": "C:/Users/Jla33/tools/php83/php.exe"
       },
       "port": 8787
+    },
+    {
+      "name": "prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "preview",
+        "--",
+        "--strictPort"
+      ],
+      "port": 4173
     }
   ]
 }
