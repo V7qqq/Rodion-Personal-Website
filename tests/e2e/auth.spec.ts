@@ -134,6 +134,27 @@ test('the room and the grid: the switch flies the shirts into a row and back (DE
   // in the room the shirts hang at different depths
   const depth = () => cards.evaluateAll((l) => l.map((c) => new DOMMatrix(getComputedStyle(c).transform).m43));
   await expect.poll(async () => new Set((await depth()).map(Math.round)).size).toBeGreaterThan(2);
+  // log 018: a click on a shirt deep in the room opens that shirt (the flat list plane caught it and opened another)
+  await expect.poll(async () => (await depth())[3]).toBeLessThan(-500);
+  await page.locator('.vault').evaluate((e) => scrollTo(0, e.getBoundingClientRect().top + scrollY - 40));
+  const deep = page.locator('.vcard .vimg').nth(3);
+  await expect(deep).toBeVisible();
+  const box = (await deep.boundingBox())!;
+  const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await expect
+    .poll(() =>
+      page.evaluate(
+        ({ x, y }) =>
+          [...document.querySelectorAll('.vcard')].indexOf(
+            document.elementFromPoint(x, y)?.closest('.vcard') as Element,
+          ),
+        at,
+      ),
+    )
+    .toBe(3);
+  await page.mouse.click(at.x, at.y);
+  await expect(page.getByRole('dialog')).toContainText('04 / 04');
+  await page.keyboard.press('Escape');
   await grid.click();
   await expect(grid).toHaveAttribute('aria-pressed', 'true');
   // in the grid they lie flat, side by side, at one height, with their names

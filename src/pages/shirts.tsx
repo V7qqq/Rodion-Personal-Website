@@ -49,13 +49,17 @@ function measure(w: number, n: number): Geo {
   const cols = Math.max(1, Math.min(n || 1, w >= 1100 ? 5 : w >= 640 ? 3 : 2));
   const gap = narrow ? 14 : 24;
   const cap = narrow ? 88 : 72; // room for the caption under a card
-  const cw = (w - pad * 2 - gap * (cols - 1)) / cols;
+  // the cards stay small enough to see the whole collection at once (log 018: "zoom out, especially the T-shirts");
+  // a short row is centred
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const cw = Math.min((w - pad * 2 - gap * (cols - 1)) / cols, rem * 17);
   const ch = cw * ASPECT;
+  const left = (w - cols * cw - gap * (cols - 1)) / 2;
   const rows = Math.ceil(n / cols);
   const top = narrow ? 24 : 40;
   const gridH = Math.max(top + rows * (ch + cap) + (rows - 1) * gap + 96, 360);
   const grid = Array.from({ length: n }, (_, i) => ({
-    x: pad + (i % cols) * (cw + gap),
+    x: left + (i % cols) * (cw + gap),
     y: top + Math.floor(i / cols) * (ch + cap + gap),
     z: 0,
     rotationY: 0,
@@ -64,7 +68,7 @@ function measure(w: number, n: number): Geo {
   }));
 
   const roomH = Math.max(420, Math.min(vh * 0.86, 920));
-  const want = narrow ? Math.min(roomH * 0.3, w * 0.4 * ASPECT) : Math.min(roomH * 0.42, w * 0.22 * ASPECT);
+  const want = narrow ? Math.min(roomH * 0.27, w * 0.36 * ASPECT) : Math.min(roomH * 0.34, w * 0.17 * ASPECT);
   const scale = want / ch;
   const spread = narrow ? 1.05 : 1; // phones: a tall narrow room, so the shirts spread more up and down
   const tall = narrow ? 1.7 : 1;
