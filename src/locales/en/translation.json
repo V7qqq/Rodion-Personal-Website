@@ -217,8 +217,9 @@
     "ent": {
       "title": "School and the UNT",
       "school": "I finished school No. 76 with an average grade of 4 (on the 5-point school scale).",
-      "total": "points out of 140 in the UNT, the Unified National Testing taken to enter university in Kazakhstan",
+      "total": "I got {{score}} of {{max}} points in the UNT, the Unified National Testing taken to enter university in Kazakhstan.",
       "listLabel": "UNT points by subject",
+      "sum": "Total",
       "subjects": {
         "reading": "Reading literacy",
         "mathLit": "Mathematical literacy",

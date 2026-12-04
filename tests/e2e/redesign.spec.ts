@@ -10,8 +10,9 @@ test('DEC-31: Education shows the school average and the UNT result with every s
   await expect(main).toContainText('average grade of 4');
   await expect(main).toContainText('125');
   const rows = main.getByRole('list', { name: 'UNT points by subject' }).getByRole('listitem');
-  await expect(rows).toHaveCount(5);
-  for (const s of ['10 / 10', '9 / 10', '48 / 50', '11 / 20', '47 / 50']) await expect(main).toContainText(s);
+  await expect(rows).toHaveCount(6); // five parts and the total (log 018)
+  for (const s of ['10 / 10', '9 / 10', '48 / 50', '11 / 20', '47 / 50', '125 / 140'])
+    await expect(main).toContainText(s);
 });
 
 test('Music: own story, one clip, no song list', async ({ page }) => {
@@ -83,9 +84,18 @@ test('the menu (DEC-44): the bands of the R sweep in, a loop is drawn round the 
   await page.getByRole('button', { name: 'Menu' }).click();
   const menu = page.getByRole('navigation', { name: 'Main' });
   await expect(menu).toBeVisible();
-  // the night band ends up covering the screen
-  const night = page.locator('#menu .mb4');
-  await expect.poll(() => night.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m42)).toBe(0);
+  // the night band ends up covering the screen, then the bands are put away and the night stays as a plain background
+  await expect(page.locator('#menu')).toHaveClass(/settled/);
+  await expect(page.locator('#menu .mbands')).toBeHidden();
+  // opened with the mouse: no loop is drawn round the first link by the focus moved into the menu
+  await expect
+    .poll(() =>
+      menu
+        .getByRole('link', { name: 'Home', exact: true })
+        .locator('.mloop path')
+        .evaluate((e) => getComputedStyle(e).opacity),
+    )
+    .toBe('0');
   const link = menu.getByRole('link', { name: 'Teaching', exact: true });
   await link.hover();
   await expect
@@ -94,6 +104,30 @@ test('the menu (DEC-44): the bands of the R sweep in, a loop is drawn round the 
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden({ timeout: 3000 });
   await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
+});
+
+test('log 018: after typing on the sign-up pass the menu still opens, leads to a page and opens again', async ({
+  page,
+  browserName,
+  isMobile,
+}) => {
+  test.skip(isMobile || browserName !== 'chromium', 'checked once, on a desktop browser');
+  await open(page, '/en/register', { motion: true });
+  const hang = page.locator('.pass-hang');
+  // the pass hangs still until a key is typed on it
+  await expect.poll(() => hang.evaluate((e) => getComputedStyle(e).rotate)).toBe('none');
+  await page.getByLabel('User name').click();
+  await page.keyboard.type('rodion', { delay: 40 });
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const menu = page.getByRole('navigation', { name: 'Main' });
+  await expect(page.locator('#menu')).toHaveClass(/settled/);
+  await menu.getByRole('link', { name: 'Code', exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/code/);
+  await expect(page.locator('html')).not.toHaveClass(/covering/, { timeout: 5000 });
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(page.locator('#menu')).toHaveClass(/settled/);
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden({ timeout: 3000 });
 });
 
 test('Music transition (log 013): the record is painted once into a canvas, in the colour of Music', async ({

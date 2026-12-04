@@ -217,8 +217,9 @@
     "ent": {
       "title": "La escuela y la UNT",
       "school": "Terminé la escuela n.º 76 con una nota media de 4 (en la escala escolar de 5 puntos).",
-      "total": "puntos de 140 en la UNT, la Prueba Nacional Unificada para entrar en la universidad en Kazajistán",
+      "total": "En la UNT, la Prueba Nacional Unificada para entrar en la universidad en Kazajistán, saqué {{score}} de {{max}} puntos.",
       "listLabel": "Puntos de la UNT por asignatura",
+      "sum": "Total",
       "subjects": {
         "reading": "Comprensión lectora",
         "mathLit": "Alfabetización matemática",
