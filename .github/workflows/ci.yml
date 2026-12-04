@@ -1,4 +1,4 @@
-# NFR-07: lint → type-check → unit tests → build → media check → e2e (Chromium) on every push and pull request.
+# NFR-07: lint → type-check → unit + API tests (PHP) → build → media check → e2e (Chromium) on every push and pull request.
 name: CI
 on:
   push:
@@ -16,6 +16,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # PHP for the accounts API tests (DEC-41): unit/API tests and the PHP server next to the e2e preview
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite
+          coverage: none
       - run: npm run lint
       - run: npm test
       - run: npm run build
