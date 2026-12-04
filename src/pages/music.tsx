@@ -86,7 +86,7 @@ export function MusicPage() {
   const title = t('common.nav.music');
   const lines = t('music.poster').split('\n');
 
-  // Performance (Rodion: "оптимизируй чутка"): sizes are measured once (mount, fonts, resize) and every scroll frame
+  // Performance (Rodion: "optimise it a little"): sizes are measured once (mount, fonts, resize) and every scroll frame
   // only writes: odd lines drift left, even lines right (transform, composited), and the light under the mouse is
   // passed only to the lines it actually touches, so just those one or two lines repaint.
   const lightAt = useRef<((x: number, y: number) => void) | null>(null);

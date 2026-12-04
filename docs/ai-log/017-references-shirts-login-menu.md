@@ -7,16 +7,16 @@
 | Этап | implementation, testing, debugging |
 | Решения | DEC-42 (коллекция: комната ⇄ сетка), DEC-43 (вход: пропуск на ленте и переход «полосы»), DEC-44 (меню: полосы цветов R и петля), DEC-45 (переход на Future: «жидкие» пятна) |
 
-## Точный промпт Родиона
+## Промпт Родиона
 
 К сообщению приложены 5 фотографий футболок.
 
 ```text
-вот вдохновление на меню анимацию https://www.awwwards.com/inspiration/open-menu-animation-les-arbres-fruitiers
-анимация вдохновления на future page https://www.awwwards.com/inspiration/page-transition-women-rise
-вот вдохновление на анимацию и сайт с футболками https://www.awwwards.com/inspiration/room-to-grid-switch-gucci-vault-art-space
-Это тебе вдохновение для transition login page https://www.awwwards.com/inspiration/overlay-menu-transition-oslo-innovation-week
-и переделай сам login page в более вау эффект
+Вдохновение для анимации меню: https://www.awwwards.com/inspiration/open-menu-animation-les-arbres-fruitiers
+Вдохновение для анимации страницы Future: https://www.awwwards.com/inspiration/page-transition-women-rise
+Вдохновение для анимации и страницы с футболками: https://www.awwwards.com/inspiration/room-to-grid-switch-gucci-vault-art-space
+Вдохновение для перехода на страницу входа: https://www.awwwards.com/inspiration/overlay-menu-transition-oslo-innovation-week
+И переделай саму страницу входа, чтобы она производила больший вау-эффект.
 ```
 
 ## Как ИИ изучил референсы

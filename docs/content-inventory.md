@@ -27,7 +27,7 @@ Every item on the site: where it comes from, who owns it, whether it is publishe
 | C-14 | 2–3 student reviews (first name, date) — candidates: Hugo (2026-06-02, 51 lessons), Sue (2026-10-18), Sydney (2026-10-15) | Teaching | Preply reviews; authors = students | public, **first names only**; Rodion picks and copies the text himself | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-15 | Languages: Russian native, English C1, Kazakh A1 | — | Preply profile | omitted — removed from Teaching by Rodion on 2026-12-03 | — | — | — | — |
 | C-16 | Music: guitar (main), some piano; taste: rock, grunge, the 90s, 70s Pink Floyd | — | Rodion | replaced by C-25 on 2026-12-03 (genres no longer shown) | ⬜ | ⬜ | ⬜ | ⬜ |
-| C-17 | Favourite artists / top songs (from his Spotify) | — | Rodion's Spotify (screenshot) | omitted — removed by Rodion on 2026-12-03 ("убери инфу с песнями") | — | — | — | — |
+| C-17 | Favourite artists / top songs (from his Spotify) | — | Rodion's Spotify (screenshot) | omitted — removed by Rodion on 2026-12-03 ("Убери информацию о песнях") | — | — | — | — |
 | C-18 | Future plans: grow as a programmer and as a teacher; become an authority in both | Future | Rodion | public | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-19 | Achievements | Home/Teaching | 452 lessons, 4.9 rating, Professional Tutor badge; **TODO(rodion)**: others (olympiads, hackathons, certificates)? | pending | ⬜ | ⬜ | ⬜ | ⬜ |
 | C-20 | Extracurricular | Education | tutoring at Ok-Bolashak, music; **TODO(rodion)**: clubs / events at KBTU? | pending | ⬜ | ⬜ | ⬜ | ⬜ |

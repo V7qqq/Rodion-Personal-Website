@@ -70,7 +70,7 @@ docs/
   TSIS-CHECKLIST.md  ← every TSIS requirement → owner → artifact → status
   DECISIONS.md       ← decision log (who decided, trade-offs)
   TECH-NOTES.md      ← running notes on every technology used (Russian)
-  ai-log/            ← AI exchanges evidence (exact prompts + outcomes)
+  ai-log/            ← AI exchanges evidence (Rodion's prompts, edited for language, DEC-47 + outcomes)
   requirements.md, content-inventory.md, privacy-ethics.md, CREDITS.md
   design/            ← design-system.md (tokens), architecture.md, uml/*.mmd, wireframes/
   (planned) traceability.md, test-report.md, agentic-review.md, launch.md, reflection.md
@@ -130,7 +130,8 @@ skills-lock.json     ← agent skills; restore with `npx skills install`
 ## 7. AI workflow rules (TSIS T7 — mandatory)
 
 1. **Log meaningful exchanges** in `docs/ai-log/` (planning, implementation, testing, debugging, refactoring, review):
-   exact prompt, tool + model, date, what output was used, problems found, what Rodion changed, how it was verified.
+   Rodion's prompt in edited wording (typos, slang and rude words fixed; meaning, order, links and commands kept,
+   DEC-47; prompts to subagents verbatim), tool + model, date, what output was used, problems found, what Rodion changed, how it was verified.
 2. **Keep `docs/TECH-NOTES.md` current:** whenever a new technology, library, tool, or technique is introduced,
    add or update its entry in the same commit.
 3. **Record decisions** in `docs/DECISIONS.md` with who decided. Rodion decides; the agent proposes with trade-offs.
