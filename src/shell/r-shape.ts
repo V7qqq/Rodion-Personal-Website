@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 /* The drawn R (stem = study, bowl = teach, leg = code) is reshaped from Oswald SemiBold, so its stem and bar have the
    same thickness as O D I O N next to it (shapeR in the draft). The geometry is measured once, after the font has
    loaded, and shared by every R on the page; the stroke widths also go to CSS (--rws, --rwb, --rwl). */
-export type RGeom = {
+type RGeom = {
   ws: number; // stem width
   wb: number; // bowl width (between stem and bar)
   wl: number; // leg width

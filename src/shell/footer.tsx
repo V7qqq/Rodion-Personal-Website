@@ -5,7 +5,7 @@ import { AppLink } from './app-link';
 import { ExternalLink } from './external-link';
 import { requestIntroReplay } from './intro-bus';
 
-export const REPO_URL = 'https://github.com/V7qqq/Rodion-Personal-Website';
+const REPO_URL = 'https://github.com/V7qqq/Rodion-Personal-Website';
 
 /** Footer on every page: a note on how the site was made, the privacy statement (on Contact) and the source code.
  *  On Home it also offers to replay the intro. */

@@ -419,7 +419,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .inner .marq .tr,
   .inner .caret {
     animation: none;
   }

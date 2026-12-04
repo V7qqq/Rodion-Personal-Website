@@ -1,6 +1,6 @@
 /** Supported languages, in the order of the switcher. kk, ru, en are required by TSIS; es was added by Rodion (DEC-19). */
 export const LANGS = ['kk', 'ru', 'en', 'es'] as const;
-export type Lang = (typeof LANGS)[number];
+type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'en';
 export const STORAGE_KEY = 'lang';
 
@@ -29,8 +29,8 @@ export function swapLang(pathname: string, to: Lang): string {
 export const PAGES = ['home', 'education', 'teaching', 'code', 'music', 'future', 'contact'] as const;
 export type Page = (typeof PAGES)[number];
 /** Pages outside the main navigation (DEC-41): the T-shirt collection, for signed-in visitors, and the account forms. */
-export const EXTRAS = ['shirts', 'login', 'register'] as const;
-export type Extra = (typeof EXTRAS)[number];
+const EXTRAS = ['shirts', 'login', 'register'] as const;
+type Extra = (typeof EXTRAS)[number];
 export type Route = Page | Extra;
 export const slugOf = (p: Route) => (p === 'home' ? '' : p);
 export const pageOf = (pathname: string): Route | 'notFound' => {

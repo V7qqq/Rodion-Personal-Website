@@ -5,7 +5,7 @@
 export type User = { name: string };
 export type Shirt = { src: string; w: number | null; h: number | null; title: Record<string, string> | null };
 
-export const ERROR_CODES = [
+const ERROR_CODES = [
   'bad_request',
   'invalid_username',
   'weak_password',

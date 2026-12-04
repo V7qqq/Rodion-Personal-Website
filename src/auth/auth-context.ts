@@ -3,7 +3,7 @@ import type { User } from './api';
 
 /* The sign-in state shared by the menu and the account pages (AuthProvider in auth.tsx fills it). */
 export type Status = 'unknown' | 'checking' | 'known';
-export type Auth = {
+type Auth = {
   user: User | null;
   status: Status;
   /** after sign-in or sign-up */

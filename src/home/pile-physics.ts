@@ -3,7 +3,7 @@
    need one (AGENTS.md: prefer no dependency). Pure functions on plain data, so it is unit-tested without a browser.
    Units: pixels and seconds; y grows downwards, like the page. */
 
-export type Body = {
+type Body = {
   x: number;
   y: number;
   vx: number;
