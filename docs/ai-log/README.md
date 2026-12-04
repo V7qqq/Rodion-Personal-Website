@@ -38,7 +38,8 @@
 | 014 | 2026-12-04 | implementation + testing | Девятый запрос: переход на Home «меха аккордеона» по референсу accordion.net.au; отклонён (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [014-home-bellows.md](014-home-bellows.md) |
 | 015 | 2026-12-04 | implementation + testing | Десятый запрос: меха отклонены; переход на Home по референсу nodcoding.com — волны с куполом и R из фигур (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [015-home-pieces.md](015-home-pieces.md) |
 | 016 | 2026-12-04 | planning + implementation + testing | Одиннадцатый запрос: авторизация с JWT (PHP + MySQL InfinityFree вместо Neon) и закрытая «Моя коллекция футболок» (промпт и ответы дословно) | Claude Code (desktop) / Claude Opus 5.5 | [016-auth-jwt-shirts.md](016-auth-jwt-shirts.md) |
-| 017 | | testing | Автотесты + трассируемость | | |
-| 018 | | debugging | Исправление дефектов | | |
-| 019 | | refactoring | Рефакторинг | | |
-| 020 | | review | Agentic review | | |
+| 017 | 2026-12-04 | implementation + testing | Двенадцатый запрос: фото футболок; по референсам Awwwards — коллекция «комната ⇄ сетка», вход-пропуск и переход «полосы», меню из полос цветов R, переход на Future «пятна» (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [017-references-shirts-login-menu.md](017-references-shirts-login-menu.md) |
+| 018 | | testing | Автотесты + трассируемость | | |
+| 019 | | debugging | Исправление дефектов | | |
+| 020 | | refactoring | Рефакторинг | | |
+| 021 | | review | Agentic review | | |

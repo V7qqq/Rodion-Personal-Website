@@ -25,7 +25,7 @@ Version 0.2 · 2026-12-03 · Owner: Rodion
 | Prices of lessons | omitted | Changes often and is shown on Preply anyway |
 | Visitors' accounts: user name (chosen by them) and bcrypt hash of the password (DEC-41) | private (server only) | Needed to open the collection; no email, phone or real name is asked; the user can delete the account |
 | Visitors' IP addresses | omitted / hashed | Only as HMAC hashes in the rate-limit table, deleted after a day |
-| Photos of Rodion's T-shirt collection | restricted (signed-in users) | Rodion's choice (DEC-41); kept on the server outside git and the build; must not show other people or documents |
+| Photos of Rodion's T-shirt collection | restricted (signed-in users) | Rodion's choice (DEC-41); kept on the server outside git and the build; must not show other people or documents. Checked 2026-12-04 (M-12): only shirts on a blanket, no EXIF; saved without metadata |
 
 ## 2. Risk assessment
 
