@@ -27,6 +27,17 @@
         "--strictPort"
       ],
       "port": 5173
+    },
+    {
+      "name": "api",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/api-dev.mjs"
+      ],
+      "env": {
+        "PHP_BIN": "C:/Users/Jla33/tools/php83/php.exe"
+      },
+      "port": 8787
     }
   ]
 }
