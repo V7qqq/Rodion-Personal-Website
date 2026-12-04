@@ -39,7 +39,8 @@
 | 015 | 2026-12-04 | implementation + testing | Десятый запрос: меха отклонены; переход на Home по референсу nodcoding.com — волны с куполом и R из фигур (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [015-home-pieces.md](015-home-pieces.md) |
 | 016 | 2026-12-04 | planning + implementation + testing | Одиннадцатый запрос: авторизация с JWT (PHP + MySQL InfinityFree вместо Neon) и закрытая «Моя коллекция футболок» (промпт и ответы дословно) | Claude Code (desktop) / Claude Opus 5.5 | [016-auth-jwt-shirts.md](016-auth-jwt-shirts.md) |
 | 017 | 2026-12-04 | implementation + testing | Двенадцатый запрос: фото футболок; по референсам Awwwards — коллекция «комната ⇄ сетка», вход-пропуск и переход «полосы», меню из полос цветов R, переход на Future «пятна» (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [017-references-shirts-login-menu.md](017-references-shirts-login-menu.md) |
-| 018 | | testing | Автотесты + трассируемость | | |
-| 019 | | debugging | Исправление дефектов | | |
-| 020 | | refactoring | Рефакторинг | | |
-| 021 | | review | Agentic review | | |
+| 018 | 2026-12-04 | debugging + testing | Тринадцатый и четырнадцатый запросы: меню после регистрации, ЕНТ бланком ответов, вход в цветах сайта, пропуск двигается только при печати, клик в комнате, масштаб (промпты дословно) | Claude Code (desktop) / Claude Opus 5.5 | [018-menu-unt-auth-fixes.md](018-menu-unt-auth-fixes.md) |
+| 019 | | testing | Автотесты + трассируемость | | |
+| 020 | | debugging | Исправление дефектов | | |
+| 021 | | refactoring | Рефакторинг | | |
+| 022 | | review | Agentic review | | |
