@@ -60,6 +60,7 @@ test('every page has its own transition and each one ends on the new page with t
     ['Код', '/ru/code', 'crt'],
     ['Музыка', '/ru/music', 'vinyl'],
     ['Контакты', '/ru/contact', 'burst'],
+    ['Главная', '/ru/', 'bellows'],
   ] as const) {
     await page.getByRole('button', { name: 'Меню' }).click();
     await page.getByRole('navigation', { name: 'Основное меню' }).getByRole('link', { name, exact: true }).click();

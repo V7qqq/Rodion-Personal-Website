@@ -13,10 +13,14 @@ import type { Page } from '../i18n/languages';
    - vinyl (Music): a record grows from the point you clicked, turning, and spins away into the centre
    - burst (Contact): the four colours of the R burst out of the point you clicked one after another, then the cream
      of Contact; a ring of "write me" in the four languages spins in around the title, whose letters pop up; on the
-     way out the circles close one by one into the middle, so the colours flash past in reverse */
-export type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl' | 'burst';
+     way out the circles close one by one into the middle, so the colours flash past in reverse
+   - bellows (Home), after accordion.net.au (log 014): the night closes in from both sides and the edges of the page
+     fold into cream pleats, like the bellows of an accordion pushed shut, with tape in the four colours of the R; the
+     bellows plays once (in and out) and opens on Home from the middle */
+export type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl' | 'burst' | 'bellows';
 
 export const KIND_OF: Partial<Record<Page | 'notFound', Kind>> = {
+  home: 'bellows',
   education: 'tiles',
   teaching: 'sheets',
   code: 'crt',
@@ -349,6 +353,100 @@ function burst(tl: gsap.core.Timeline, c: Ctx) {
     .add(c.uncover, '-=.7');
 }
 
+/** Pleats on each side of the bellows; PageTransition renders twice as many. */
+export const BELLOWS_MAX = 10;
+const TAPE = ['var(--c-study)', 'var(--c-teach)', 'var(--c-code)', 'var(--c-play)'];
+
+function bellows(tl: gsap.core.Timeline, c: Ctx) {
+  const box = c.cur.querySelector<HTMLElement>('.bellows');
+  const get = (s: string) => box?.querySelector<HTMLElement>(s) ?? null;
+  const [panel, left, right, top, bot, topB, botB] = [
+    '.bw-panel',
+    '.bw-l',
+    '.bw-r',
+    '.bw-t',
+    '.bw-b',
+    '.bw-tb',
+    '.bw-bb',
+  ].map(get);
+  const pleats = box ? [...box.querySelectorAll<HTMLElement>('.bw-p')] : [];
+  if (!panel || !left || !right || !top || !bot || !topB || !botB || pleats.length < 2) return columns(tl, c);
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+  const phone = W < 768;
+  const N = Math.min(BELLOWS_MAX, phone ? 7 : 10);
+  const cx = W / 2;
+  const cy = H / 2;
+  // the shut bellows: a narrow strip of the page in the middle, N pleats each side, bowed top and bottom
+  const rx = W * (phone ? 0.46 : 0.3); // half-width of the bow
+  const b = H * 0.07; // depth of the bow
+  const pw1 = W * (phone ? 0.12 : 0.07);
+  const ph1 = H * (phone ? 0.3 : 0.34);
+  const s1 = W * (phone ? 0.034 : 0.021); // pleat step, shut
+  const s0 = W * 0.14; // pleat step while the page is still wide
+  const pw0 = W + 2;
+  const ph0 = H + 2 * b + 2;
+  const lerp = (a: number, z: number, t: number) => a + (z - a) * t;
+  const bow = (x: number) => b * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2));
+  const live = pleats.slice(0, 2 * N);
+  pleats.forEach((p, i) => {
+    p.style.visibility = i < 2 * N ? 'visible' : 'hidden';
+    p.style.height = `${ph1}px`;
+    p.style.setProperty('--tape', TAPE[Math.floor(i / 2) % TAPE.length] ?? '');
+  });
+  topB.style.width = botB.style.width = `${2 * rx}px`;
+  topB.style.height = botB.style.height = `${2 * b}px`;
+  // e: 0 open … 1 shut; q: the squeeze of the bellows when it plays; w: the cream wash over the page
+  const st = { e: 0, q: 1, w: 0 };
+  const draw = () => {
+    const e = st.e;
+    const k = e * e * (3 - 2 * e); // the page narrows first, the pleats pack in at the end
+    const pw = lerp(pw0, pw1 * st.q, Math.min(1, e * 1.08));
+    const ph = lerp(ph0, ph1, k);
+    const s = lerp(s0, s1 * st.q, k);
+    const L = cx - pw / 2;
+    const R = cx + pw / 2;
+    const T = cy - ph / 2;
+    const B = cy + ph / 2;
+    panel.style.transform = `translate3d(${L}px,${T - b}px,0) scale(${pw / W},${(ph + 2 * b) / H})`;
+    panel.style.opacity = st.w.toFixed(3);
+    left.style.transform = `translate3d(${L - W}px,0,0)`;
+    right.style.transform = `translate3d(${R}px,0,0)`;
+    top.style.transform = `translate3d(0,${T - b - H}px,0)`;
+    bot.style.transform = `translate3d(0,${B + b}px,0)`;
+    topB.style.transform = `translate3d(${cx - rx}px,${T - 2 * b}px,0)`;
+    botB.style.transform = `translate3d(${cx - rx}px,${B}px,0)`;
+    const f = s * 0.62; // a pleat face; the rest of the step is the dark fold between pleats
+    for (let i = 0; i < live.length; i++) {
+      const p = live[i];
+      if (!p) continue;
+      const j = Math.floor(i / 2) + 0.5;
+      const x = i % 2 ? R + j * s : L - j * s; // centre of the pleat
+      const y0 = T - b + bow(x);
+      const y1 = B + b - bow(x);
+      p.style.transform = `translate3d(${x - f / 2}px,${y0}px,0) scale(${f / 10},${(y1 - y0) / ph1})`;
+    }
+  };
+  draw();
+  const page = settled(tl, c);
+  tl.to(st, { e: 1, duration: 0.95, ease: 'power3.inOut', onUpdate: draw })
+    .addLabel('shut')
+    .to(st, { w: 1, duration: 0.55, ease: 'power2.in' }, 'shut-=.8')
+    .fromTo(c.chars, { yPercent: HIDE }, { yPercent: 0, duration: 0.7, ease: 'expo.out', stagger: 0.03 }, 'shut-=.4')
+    // shut and still: the new page comes in behind the bellows
+    .add(page.swap, 'shut+=.02')
+    .add(page.gate, 'shut+=.15')
+    // the bellows plays: pushed in, pulled out, back
+    .to(st, { q: 0.74, duration: 0.24, ease: 'power2.inOut', onUpdate: draw }, '<')
+    .to(st, { q: 1.12, duration: 0.28, ease: 'power2.inOut', onUpdate: draw })
+    .to(st, { q: 1, duration: 0.22, ease: 'power2.out', onUpdate: draw })
+    .to(c.chars, { yPercent: -HIDE, duration: 0.4, ease: 'expo.in', stagger: 0.02 }, '-=.3')
+    // it opens on Home: the cream clears from the strip, the pleats spread out past the edges
+    .to(st, { w: 0, duration: 0.4, ease: 'power2.out' }, '-=.12')
+    .to(st, { e: 0, duration: 1, ease: 'power4.inOut', onUpdate: draw }, '<')
+    .add(c.uncover, '-=.65');
+}
+
 export const BUILD: Record<Kind, (tl: gsap.core.Timeline, c: Ctx) => void> = {
   columns,
   tiles,
@@ -356,6 +454,7 @@ export const BUILD: Record<Kind, (tl: gsap.core.Timeline, c: Ctx) => void> = {
   crt,
   vinyl,
   burst,
+  bellows,
 };
 
 /** Puts every curtain layer back to "off screen", so a transition interrupted halfway leaves nothing behind. */

@@ -331,6 +331,47 @@
   text-transform: uppercase;
   fill: var(--night);
 }
+/* bellows (Home), after accordion.net.au (log 014): the night closes in from the edges, the sides of the page fold
+   into cream pleats with bellows tape in the four colours of the R, the bellows plays once and opens on Home.
+   Every piece is a plain box moved by transform (transitions.ts bellows). */
+#curtain:not([data-kind='bellows']) .bellows {
+  display: none;
+}
+#curtain .bellows i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  transform-origin: 0 0;
+}
+#curtain .bw-panel,
+#curtain .bw-l,
+#curtain .bw-r,
+#curtain .bw-t,
+#curtain .bw-b {
+  width: 100vw;
+  height: 100vh;
+  background: var(--night);
+}
+#curtain .bw-panel {
+  background: var(--moon);
+  opacity: 0;
+}
+#curtain .bw-tb,
+#curtain .bw-bb {
+  border-radius: 50%;
+  background: var(--night);
+}
+#curtain .bw-p {
+  width: 10px;
+  background: var(--moon);
+  border-block: 0.5rem solid var(--tape, var(--c-play));
+}
+#curtain[data-kind='bellows'] .ct {
+  place-items: end center;
+  padding-bottom: 9vh;
+  font-size: clamp(2.4rem, calc(6.4 * var(--fvw)), 6.4rem);
+}
 #curtain .ct {
   position: absolute;
   inset: 0;
