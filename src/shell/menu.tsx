@@ -61,16 +61,29 @@ export function Menu({ open, instant, button, onClose }: Props) {
     if (!el || was.current === open) return;
     was.current = open;
     const reduce = reducedMotion();
+    // the night covers the screen: the five big band layers are put away and the page under the menu is not drawn
+    // (`menu-cover` on <html>), so the browser has only the menu to paint while it is open (log 018)
+    const settle = (on: boolean) => {
+      el.classList.toggle('settled', on);
+      document.documentElement.classList.toggle('menu-cover', on);
+    };
     const bands = [...el.querySelectorAll<HTMLElement>('.mband')];
     const words = el.querySelectorAll<HTMLElement>('.mt > span, .macc a > span, .mwho');
     if (open) {
       gsap.killTweensOf([...bands, ...words]);
+      settle(false);
       el.hidden = false;
       if (!reduce) {
         gsap.fromTo(
           bands,
           { y: 0, yPercent: -BAND_OFF },
-          { yPercent: 0, duration: 0.95, ease: 'expo.inOut', stagger: 0.075 },
+          {
+            yPercent: 0,
+            duration: 0.95,
+            ease: 'expo.inOut',
+            stagger: 0.075,
+            onComplete: () => settle(true),
+          },
         );
         gsap.fromTo(
           words,
@@ -80,8 +93,12 @@ export function Menu({ open, instant, button, onClose }: Props) {
       } else {
         gsap.set(bands, { y: 0, yPercent: 0 });
         gsap.set(words, { yPercent: 0, opacity: 1 });
+        settle(true);
       }
-      el.querySelector('a')?.focus({ preventScroll: true });
+      // opened from the keyboard: focus on the first link; with a mouse: on the menu itself, so no ring or loop
+      // shows on a link the pointer is not on (Tab still goes to the first link)
+      if (button.current?.matches(':focus-visible')) el.querySelector('a')?.focus({ preventScroll: true });
+      else el.focus({ preventScroll: true });
       if (!warmed && !smallOrTouch()) {
         warmed = true;
         Object.values(PREV)
@@ -94,6 +111,7 @@ export function Menu({ open, instant, button, onClose }: Props) {
     } else {
       fx.current?.leave(true); // the preview goes with the menu, or it lingers over the next page
       gsap.killTweensOf([...bands, ...words]);
+      settle(false);
       if (instant.current || reduce) {
         el.hidden = true;
         gsap.set(bands, { y: 0, yPercent: -BAND_OFF });
@@ -117,6 +135,9 @@ export function Menu({ open, instant, button, onClose }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
+  // never leave the page hidden behind a menu that is gone
+  useEffect(() => () => document.documentElement.classList.remove('menu-cover'), []);
+
   // Esc, focus trap (Menu button + links), back/forward closes at once
   useEffect(() => {
     if (!open) return;
@@ -135,8 +156,9 @@ export function Menu({ open, instant, button, onClose }: Props) {
       const at = document.activeElement as HTMLElement | null;
       if (!first || !last) return;
       if (!at || !items.includes(at)) {
+        // from the menu itself (opened with a mouse): Tab goes to the first link, Shift+Tab to the last
         e.preventDefault();
-        first.focus();
+        (e.shiftKey ? last : (items[1] ?? first)).focus();
       } else if (e.shiftKey && at === first) {
         e.preventDefault();
         last.focus();
@@ -191,7 +213,9 @@ export function Menu({ open, instant, button, onClose }: Props) {
       leave(now) {
         clearInterval(cyc);
         if (now) {
-          gsap.killTweensOf(box);
+          // only the scale and the turn: killing every tween of the box would also kill the quickTo tweens that make
+          // it follow the pointer, and the preview stayed frozen in one place on every later opening (log 018)
+          gsap.killTweensOf(box, 'scale,rotate');
           gsap.set(box, { scale: 0 });
         } else gsap.to(box, { scale: 0, duration: 0.35, ease: 'power2.in' });
       },
@@ -206,7 +230,7 @@ export function Menu({ open, instant, button, onClose }: Props) {
 
   return (
     <>
-      <nav id="menu" ref={nav} aria-label={t('common.mainNav')} hidden>
+      <nav id="menu" ref={nav} aria-label={t('common.mainNav')} tabIndex={-1} hidden>
         <div className="mbands" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((i) => (
             <div key={i} className={`mband mb${i}`}>

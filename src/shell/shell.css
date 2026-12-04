@@ -128,6 +128,21 @@
   overflow: hidden;
   pointer-events: none;
 }
+#menu:focus {
+  outline: none;
+}
+/* open: the bands are put away, the night stays as a plain background */
+#menu.settled {
+  background: #05061a;
+}
+/* the page under the open menu is not drawn (menu.tsx sets it once the night covers the screen) */
+html.menu-cover #main,
+html.menu-cover .foot {
+  visibility: hidden;
+}
+#menu.settled .mbands {
+  visibility: hidden;
+}
 #menu .mband {
   position: absolute;
   left: 50%;
@@ -211,15 +226,22 @@
   rotate: -3deg;
   scale: -1 1;
 }
+/* undrawn, the round cap of the line would still show as a dot: hidden until it is drawn and after it is undrawn */
 #menu .mloop path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.35s cubic-bezier(0.55, 0, 1, 0.45);
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.35s cubic-bezier(0.55, 0, 1, 0.45),
+    opacity 0s 0.35s;
 }
 #menu ul a:hover .mloop path,
-#menu ul a:focus-visible .mloop path {
+#menu ul:not(:hover) a:focus-visible .mloop path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.65s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0s;
 }
 #menu ul a:focus-visible {
   outline: none;
@@ -542,8 +564,8 @@
 /* bands (Sign in, Sign up), after Oslo Innovation Week (DEC-43): three bands with wavy ends, 125 × 160 vmax, turned
    -16° round the middle of the screen; transitions.ts slides them along their own length (yPercent 88 → 0 → -88).
    Big enough to cover any screen at that angle with the waves outside it. (No CSS transform here: GSAP would
-   read it as pixels.) The title becomes a tilted yellow tag;
-   three more tags carry the same word in the other languages. */
+   read it as pixels.) The title becomes a lilac tag (the site's
+   night and lilac since log 018); three outline tags carry the same word in the other languages. */
 #curtain:not([data-kind='bands']) .bands {
   display: none;
 }
@@ -566,10 +588,10 @@
   height: 100%;
 }
 #curtain .bd0 {
-  fill: #ffd23f;
+  fill: #c9c2f0;
 }
 #curtain .bd1 {
-  fill: #ff6b5a;
+  fill: #3a3f86;
 }
 #curtain .bd2 {
   fill: var(--cc);
@@ -585,30 +607,28 @@
 }
 #curtain .btag {
   position: absolute;
-  padding: 0.3em 0.65em 0.4em;
-  border-radius: 0.3em;
-  font: 600 clamp(1.3rem, 2.6vw, 2.4rem)/1 var(--display);
-  color: #2b0f3f;
+  padding: 0.35em 0.8em 0.4em;
+  border: 1px solid rgba(236, 232, 246, 0.35);
+  border-radius: 999px;
+  font: 500 clamp(1.1rem, 2vw, 1.9rem)/1 var(--display);
+  color: #ece8f6;
   white-space: nowrap;
   transform: scale(0);
 }
 #curtain .btag.g0 {
   left: 16%;
   top: 24%;
-  rotate: -9deg;
-  background: #ffb59e;
+  rotate: -4deg;
 }
 #curtain .btag.g1 {
   right: 14%;
   top: 30%;
-  rotate: 7deg;
-  background: #e6e0ff;
+  rotate: 3deg;
 }
 #curtain .btag.g2 {
   left: 30%;
   bottom: 22%;
-  rotate: 4deg;
-  background: #ff6b5a;
+  rotate: 2deg;
 }
 #curtain[data-kind='bands'] .ct {
   font-size: clamp(2.8rem, calc(9 * var(--fvw)), 9rem);
@@ -617,9 +637,9 @@
   padding: 0.1em 0.35em 0.2em;
   margin: 0;
   border-radius: 0.12em;
-  color: #2b0f3f;
-  background: #ffd23f;
-  rotate: -5deg;
+  color: #03040a;
+  background: #e6e0ff;
+  rotate: -4deg;
   box-shadow: 0 1.5rem 3rem -1rem rgba(0, 0, 0, 0.5);
 }
 #curtain .ct {
@@ -641,7 +661,7 @@
 }
 /* while the curtain covers the new page its reveals wait, so they play when it lifts (as in the draft) */
 html.covering.js .rv .ln > span {
-  transform: translateY(calc(100% + 0.45em)) !important;
+  transform: translateY(calc(100% + 0.55em)) !important;
 }
 html.covering.js .fx {
   opacity: 0 !important;

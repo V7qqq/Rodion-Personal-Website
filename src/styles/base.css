@@ -30,16 +30,17 @@ html {
   scrollbar-gutter: stable;
 } /* no jump when the intro unlocks scrolling */
 /* One composition at every desktop size and browser zoom (DEC-32): from 1024 px up, 1rem is 1/110 of the window width
-   (13.1 px at 1440), and every size in the CSS is in rem, vw or vh, so zooming or a bigger screen scales the page as a
-   whole instead of rearranging it. Phones and tablets keep the normal 16 px and their own layout. */
+   (12 px at 1440), and every size in the CSS is in rem, vw or vh, so zooming or a bigger screen scales the page as a
+   whole instead of rearranging it. Phones and tablets keep the normal 16 px and their own layout.
+   Log 018: 1/120 instead of 1/110 (12 px at 1440), Rodion: "zoom the site out a little". */
 @media (min-width: 1024px) {
   html {
     font-size: calc(
-      100vw / 110
-    ); /* 13.1 px at 1440: Rodion asked twice for everything a little smaller (logs 007, 009) */
+      100vw / 120
+    ); /* 12 px at 1440: Rodion asked three times for everything a little smaller (logs 007, 009, 018) */
   }
   :root {
-    --fvw: 0.82vw; /* type set in vw shrinks by the same amount */
+    --fvw: 0.75vw; /* type set in vw shrinks by the same amount */
   }
 }
 body {
@@ -163,16 +164,17 @@ button {
 .ln {
   display: block;
   overflow: hidden;
-  /* room for descenders (g, у, р, ұ): Oswald's reach below the baseline is about .24em */
-  padding: 0.05em 0 0.26em;
-  margin: -0.05em 0 -0.26em;
+  /* room for descenders (g, у, р, ұ): with the tight line-height the tail of a g ends about 1.1em below the top of
+     the line, so .26em under a 0.86em line left only .02em, and Chrome on Windows cut the g of "Sign up" (log 018) */
+  padding: 0.05em 0 0.36em;
+  margin: -0.05em 0 -0.36em;
 }
 .ln > span {
   display: inline-block;
 }
-/* hidden below the line by more than the .26em of room under it, or the top of a capital peeks out (log 009) */
+/* hidden below the line by more than the .36em of room under it, or the top of a capital peeks out (log 009) */
 .js .rv .ln > span {
-  transform: translateY(calc(100% + 0.45em));
+  transform: translateY(calc(100% + 0.55em));
   transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .js .rv.in .ln > span {

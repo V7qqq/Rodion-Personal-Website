@@ -58,8 +58,14 @@ export function PageTransition({ children }: { children: ReactNode }) {
       if (path === live.current.path) return;
       const cur = curtain.current;
       const ct = title.current;
-      // ?motion=reduce and other review switches survive the move
-      const to = path + live.current.search;
+      // the review switches (?motion=, ?intro=) survive the move, nothing else: ?next= or ?deleted= of the sign-in
+      // page must not follow you round the site (log 018)
+      const keep = new URLSearchParams();
+      new URLSearchParams(live.current.search).forEach((v, k) => {
+        if (k === 'motion' || k === 'intro') keep.set(k, v);
+      });
+      const q2 = keep.toString();
+      const to = path.includes('?') || !q2 ? path : `${path}?${q2}`;
       if (!cur || !ct || reducedMotion()) {
         void navigate(to);
         return;
