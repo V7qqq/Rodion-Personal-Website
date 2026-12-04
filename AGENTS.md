@@ -14,14 +14,19 @@ traceable: requirement → design → code → test → review → deployment.
 
 **In scope:** static multi-route site, four languages (kk / ru / en / es), responsive desktop + mobile, a dark cinematic
 look with a lazy-loaded 3D hero and scroll/page animations, contact form with validation, automated tests.
+Since DEC-41 (Rodion, 2026-12-04): accounts with JWT (open sign-up) and the page "My T-shirt collection", served only
+to signed-in users by a small PHP API (`public/api/`) with the host's MySQL.
 
-**Out of scope (deliberate exclusions):** authentication / login pages (TSIS gives no credit for cosmetic login and it
-adds attack surface), databases, CMS, server-side Node.js, paid services, analytics that track visitors.
+**Out of scope (deliberate exclusions):** CMS, server-side Node.js, external databases (Neon is not reachable from
+InfinityFree), paid services, analytics that track visitors, any personal data in accounts beyond a user name and a
+password hash.
 
 ## 2. Hard constraints
 
-1. **Hosting = InfinityFree** (Apache + PHP, *no Node runtime*). The build output (`dist/`) must be plain static files
-   uploaded to `htdocs/`. Deep links work through `public/.htaccess` (SPA fallback + HTTPS redirect + security headers).
+1. **Hosting = InfinityFree** (Apache + PHP + MySQL, *no Node runtime*, outgoing connections only on ports 80/443/587).
+   The build output (`dist/`) is static files plus the PHP API in `dist/api/`, uploaded to `htdocs/`. Deep links work
+   through `public/.htaccess` (SPA fallback + HTTPS redirect + security headers). The API's secrets live only in
+   `htdocs/api/_inc/config.php` on the server (git-ignored); the collection photos only in `htdocs/api/_private/`.
 2. **Four complete languages: Kazakh (`kk`), Russian (`ru`), English (`en`), Spanish (`es`).** kk/ru/en are required by
    TSIS, es was added by Rodion (DEC-19). Every visible string — content, navigation, buttons, form validation messages,
    page `<title>` and meta description — exists in all four.
@@ -48,7 +53,8 @@ adds attack surface), databases, CMS, server-side Node.js, paid services, analyt
 | Motion | Motion (`motion/react`) for UI & route transitions; GSAP + ScrollTrigger only where scroll-scrubbed timelines need it |
 | Styling | Tailwind CSS v4 + CSS custom properties for design tokens (dark theme) |
 | i18n | **i18next + react-i18next** (DEC-25): JSON resources `src/locales/{kk,ru,en,es}/translation.json`, typed keys, language taken from the URL |
-| Tests | Vitest + React Testing Library (unit), Playwright + `@axe-core/playwright` (e2e, a11y), Lighthouse |
+| Accounts (DEC-41) | PHP 7.4+ API in `public/api/`: PDO (MySQL on the host, SQLite locally), JWT HS256 via `hash_hmac`, bcrypt, httpOnly cookie |
+| Tests | Vitest + React Testing Library (unit), Vitest + `php -S` (API integration), Playwright + `@axe-core/playwright` (e2e, a11y), Lighthouse |
 | Quality | ESLint + Prettier, GitHub Actions CI (lint → test → build) |
 
 Adding any dependency requires: a reason, its license, and an entry in `docs/TECH-NOTES.md`.
@@ -75,7 +81,8 @@ src/ (planned after design approval)
   three/             ← R3F scene(s), lazy-loaded
   i18n/              ← i18next init, supported languages, URL ↔ language sync, typed resources
 public/              ← static assets, .htaccess, robots.txt
-tests/               ← Playwright e2e
+  api/               ← PHP accounts API (DEC-41); _inc/ (code, config, schema) and _private/ (photos) closed to the web
+tests/               ← Playwright e2e; api/ = PHP API integration tests; unit/
 .claude/settings.json← project plugins (claude-design-skillstack)
 skills-lock.json     ← agent skills; restore with `npx skills install`
 ```
@@ -92,6 +99,7 @@ skills-lock.json     ← agent skills; restore with `npx skills install`
 | `npm run dev` | Local dev server |
 | `npm run build` | Type-check + production build into `dist/` |
 | `npm run preview` | Serve `dist/` locally (closest to InfinityFree) |
+| `npm run api` | Local PHP API on :8787 with SQLite (needs PHP with pdo_sqlite, or `PHP_BIN`); `dev`/`preview` proxy `/api` to it |
 | `npm run lint` | ESLint + Prettier check |
 | `npm test` | Vitest unit tests (incl. translation completeness) |
 | `npm run test:e2e` | Playwright e2e + axe accessibility checks |

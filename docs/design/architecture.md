@@ -6,7 +6,8 @@ Related: [requirements](../requirements.md) · [design system](design-system.md)
 ## 1. Architecture overview
 
 A **static single-page application**. Vite builds React + TypeScript into plain files; InfinityFree (Apache) only serves
-them. There is no server code, no database and no cookies.
+them. Since DEC-41 one part is dynamic: a small PHP API (`/api/*.php`) with the host's MySQL serves accounts and the
+T-shirt collection (§9). Everything else is still static, and visitors who do not sign in get no cookies.
 
 ```
 Developer machine                         InfinityFree (Apache)                 Visitor browser
@@ -29,7 +30,10 @@ External links only: YouTube (full videos) · Preply (profile) · Telegram
 /:lang/teaching        Teaching     Preply experience, numbers (as of 3 Dec 2026), reviews, promo banner
 /:lang/music           Music        guitar covers (3 clips + YouTube), taste: rock, grunge, 90s, 70s Pink Floyd
 /:lang/future          Future       plans: programming + teaching, authority in both
-/:lang/contact         Contact      Telegram, email (reveal), Preply; privacy statement
+/:lang/contact         Contact      email (reveal), GitHub, Preply; privacy statement
+/:lang/login           Sign in      user name + password (DEC-41)
+/:lang/register        Sign up      open sign-up (DEC-41)
+/:lang/shirts          Collection   "My T-shirt collection", signed-in users only (DEC-41)
 /:lang/*               NotFound     translated 404 with a link home
 :lang ∈ { kk, ru, en, es }
 ```
@@ -75,6 +79,9 @@ External links only: YouTube (full videos) · Preply (profile) · Telegram
 | Video clips | `public/media/*.mp4`, 15–20 s, ≤ 4 MB each | 10 MB file limit on InfinityFree |
 | Full videos | YouTube (link out) | hosting rules, bandwidth |
 | Language preference | `localStorage` key `lang` | no cookies → no consent banner |
+| Accounts (DEC-41) | MySQL on InfinityFree: `users` (name, bcrypt hash, token version), `attempts` (HMAC-hashed keys, 1 day) | server-side access control; minimum data |
+| Session | cookie `rt_jwt` (JWT HS256, httpOnly, 7 days) + `localStorage` flag `rt_auth` (no personal data) | the token is out of reach of page scripts; the flag spares visitors an API call |
+| Collection photos | `htdocs/api/_private/shirts/` on the server only | not in git or the build; served by PHP after the JWT check |
 | Email address | encoded in the bundle, assembled on click | not scrapable from HTML or the repo |
 | Source code backup | GitHub repository + release tag | TSIS T6 "backup of source files" |
 
@@ -241,4 +248,29 @@ flowchart TB
   teach -.link.-> ext2
   contact -.link.-> ext3
 ```
+
+## 9. Accounts API (DEC-41)
+
+```
+Browser (React)                        InfinityFree: /api/*.php (PHP + PDO)                 MySQL (host)
+───────────────                        ────────────────────────────────────                 ────────────
+/register  POST {username,password} ─► validate → rate limit → password_hash ────────────► users
+                                   ◄── 201 {user} + Set-Cookie rt_jwt (HttpOnly, Secure, SameSite=Strict, Path=/api)
+/login     POST {username,password} ─► rate limit → password_verify (dummy verify if no user) ► users / attempts
+/shirts    GET (cookie sent by the browser) ─► verify HS256, iss, exp → user.token_version == tv ─► users
+                                   ◄── {items:[{src:/api/shirt-photo.php?f=…}]}       files: api/_private/shirts/
+<img src=/api/shirt-photo.php?f=…> ─► same check → whitelist file name → readfile (Cache-Control: private)
+/logout    POST {} ─► token_version + 1 (every older token dies) → clear cookie
+```
+
+- **Token:** header `{"alg":"HS256","typ":"JWT"}`; claims `iss`, `sub`, `name`, `tv`, `iat`, `exp` (7 days), `jti`.
+  Signature `hash_hmac('sha256')` with a 32+ character secret from `config.php`; compared with `hash_equals`.
+- **Threat model (main points):** password guessing → bcrypt + 5 failures per name / 10 per IP in 15 min; token theft
+  by XSS → httpOnly cookie, CSP `script-src 'self'`; forged tokens → only HS256, signature, issuer and expiry checked;
+  CSRF → SameSite=Strict, JSON only, `Origin` must be this host; user enumeration → same answer and same bcrypt work
+  for unknown names (sign-up does say "taken", the usual trade-off); path traversal → file names matched against a
+  whitelist regex and the manifest; secrets → `config.php` git-ignored and closed by `.htaccess`; errors → short codes.
+- **Local and CI:** the same PHP files run under `php -S` with SQLite (`RT_API_DEV=1`, only possible with the built-in
+  server); `scripts/php-dev-router.php` closes `_inc/` and `_private/` like `.htaccess` does on Apache.
+- **Setup on the host:** [`docs/accounts-setup.md`](../accounts-setup.md).
 

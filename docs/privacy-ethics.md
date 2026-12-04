@@ -23,6 +23,9 @@ Version 0.2 · 2026-12-03 · Owner: Rodion
 | Personal email in git commits | omitted | Replaced with GitHub noreply (DEC-10) |
 | Student names (screenshot sidebar, reviews) | omitted / first name only | They are other people (see §2.5) |
 | Prices of lessons | omitted | Changes often and is shown on Preply anyway |
+| Visitors' accounts: user name (chosen by them) and bcrypt hash of the password (DEC-41) | private (server only) | Needed to open the collection; no email, phone or real name is asked; the user can delete the account |
+| Visitors' IP addresses | omitted / hashed | Only as HMAC hashes in the rate-limit table, deleted after a day |
+| Photos of Rodion's T-shirt collection | restricted (signed-in users) | Rodion's choice (DEC-41); kept on the server outside git and the build; must not show other people or documents |
 
 ## 2. Risk assessment
 
@@ -71,11 +74,25 @@ Version 0.2 · 2026-12-03 · Owner: Rodion
 - **Controls:** 2FA on GitHub and Google/YouTube; unique passwords in a password manager; no credentials in the repo,
   report or `04_Demo.txt` (TSIS forbids submitting them); FTP password only in the FTP client, never in files.
 
+### 2.8 Visitors' accounts (DEC-41)
+- **Risk:** the site now stores data of other people (user names, password hashes) and can be attacked: password
+  guessing, stolen or forged tokens, CSRF, a leaked database or secret. People reuse passwords, so a leaked hash list
+  would hurt them elsewhere.
+- **Controls:** data minimisation (name + bcrypt hash, nothing else); hashed IPs deleted after a day; account deletion
+  by the user; rate limits; JWT HS256 with the secret only on the server; httpOnly + SameSite=Strict cookie; JSON-only
+  POST with an `Origin` check; the privacy statement on Contact explains all of it in 4 languages (privacy1, privacy5).
+- **Residual risk:** InfinityFree is shared hosting; a breach of the host would expose hashes (bcrypt slows cracking).
+  Open sign-up means anyone can see the collection after registering: the photos must be ones Rodion is fine to show
+  to strangers.
+
 ## 3. Contact method
 Telegram (`t.me/V7qq1`), email (revealed on click, not in plain HTML — DEC-21) and the Preply profile. No phone, no home
 address. Recommendation to Rodion: a separate address for the site would keep the main inbox free of spam.
 
 ## 4. Privacy statement (draft for the Contact page)
+Updated 2026-12-04 (DEC-41): the live text is `contact.privacy1…privacy5` in `src/locales/`; it now says that signed-in
+users get one sign-in cookie and what an account stores. The draft below is the original version.
+
 > This site has no cookies, analytics or trackers and does not collect any data. Your language choice is saved only in
 > your own browser. Videos open on YouTube under YouTube's own privacy policy. Photos are published with metadata
 > removed. If you appear on this site and want something removed, contact me through the links above.

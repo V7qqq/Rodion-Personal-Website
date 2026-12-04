@@ -1,6 +1,6 @@
 # T1 — Requirements baseline and Agile plan
 
-Version 0.2 · 2026-12-03 · Owner: Rodion · Status: **draft for Checkpoint #01**
+Version 0.3 · 2026-12-04 · Owner: Rodion · Status: **draft for Checkpoint #01**
 Sources: Rodion's brief (`docs/ai-log/002-requirements-content.md`), TSIS #01 slides, public Preply profile, Rodion's GitHub.
 
 ## 1. Product vision
@@ -27,9 +27,12 @@ Working concept: **Code · Teach · Play** (три стороны одного �
 lazy-loaded 3D hero; scroll and page-transition animations with reduced-motion fallback; short guitar clips with
 links to full videos on YouTube; Preply statistics with a link to the live profile; project cards linking to public
 repositories; contact links and a privacy statement.
+Added on 2026-12-04 by Rodion's decision (DEC-41): accounts (open sign-up, JWT) and the page "My T-shirt collection",
+served only to signed-in visitors by a PHP API with a MySQL database on InfinityFree.
 
 **Exclusions (Won't, with reason):**
-- Authentication / private area: cosmetic login gets no credit; real auth on free hosting adds attack surface (DEC-09).
+- ~~Authentication / private area (DEC-09)~~: reversed by Rodion on 2026-12-04 (DEC-41); now in scope with real, server-side access control.
+- Neon PostgreSQL: not reachable from InfinityFree (only ports 80/443/587 go out); MySQL of the host is used instead (DEC-41).
 - Self-hosted full-length videos: InfinityFree 10 MB/file limit and ban on media hosting (DEC-11).
 - Booking or payments: handled by Preply; the site links out.
 - Visitor analytics / cookies: not needed, avoids a consent banner and tracking.
@@ -40,7 +43,7 @@ repositories; contact links and a privacy statement.
 | ID | Constraint |
 |---|---|
 | CON-1 | Deadline 2026-12-06 23:59:59 (4 days) |
-| CON-2 | InfinityFree free hosting + free subdomain; static files only (no Node runtime); 10 MB per file; nothing paid |
+| CON-2 | InfinityFree free hosting + free subdomain; static files + PHP for the accounts API, MySQL of the host (no Node runtime, no outgoing database connections); 10 MB per file; nothing paid |
 | CON-3 | Kazakh, Russian, English (required) and Spanish (added) must be complete; translations are drafted with AI and **reviewed by Rodion himself** as TSIS T5 requires (a native speaker's check is a bonus, not a dependency) |
 | CON-4 | Truthful content only; no phone, home address, grades, documents, IDs (exception by Rodion: school average and UNT result, DEC-31) |
 | CON-5 | Individual work; every reused asset licensed and credited |
@@ -58,6 +61,7 @@ repositories; contact links and a privacy statement.
 | RSK-7 | Other people's data: student names in screenshots, review authors, people in photos | Medium | High | Blur names, first names only for reviews, no photos of others without consent |
 | RSK-9 | Spanish adds ~25% translation work | High | Medium | All languages live in i18next JSON files generated together; key-parity test catches gaps |
 | RSK-8 | Overclaiming: forks shown as own work | Medium | High | Only non-fork repos; forks labelled as contributions (DEC-16) |
+| RSK-10 | Accounts are attacked: password guessing, stolen or forged tokens, CSRF, leaked secrets | Medium | High | bcrypt, rate limits, HS256 pinned, httpOnly SameSite=Strict cookie, revocation, secrets only in `config.php` outside git (NFR-10) |
 
 ## 6. Functional requirements
 
@@ -78,6 +82,10 @@ repositories; contact links and a privacy statement.
 | FR-13 | Every page has its own translated `<title>` and meta description. | Must |
 | FR-14 | The Home page has an animated 3D hero; if WebGL is unavailable or reduced motion is on, a static image is shown. | Should |
 | FR-15 | Navigation between pages uses animated transitions that do not block content. | Could |
+| FR-16 | A visitor can create an account with a user name and a password (open sign-up); the server checks the rules again. | Must (DEC-41) |
+| FR-17 | A user can sign in and out; the session is a JWT (HS256) in an httpOnly cookie, and signing out revokes it on the server. | Must (DEC-41) |
+| FR-18 | "My T-shirt collection" and its photos are served only to signed-in users; a visitor is sent to sign in and then back. | Must (DEC-41) |
+| FR-19 | A signed-in user can delete their account with their password. | Should (DEC-41) |
 
 ## 7. Non-functional requirements
 
@@ -92,6 +100,9 @@ repositories; contact links and a privacy statement.
 | NFR-07 | Maintainability | All text in i18next resources `src/locales/{kk,ru,en,es}/translation.json`; TypeScript strict; lint passes; adding a page needs no change to the language system. | CI: lint + type-check + tests |
 | NFR-08 | Localization quality | 100% of keys translated in all 4 languages; every language reviewed by Rodion (TSIS T5); UTF-8 and correct `lang`. | Unit test for key parity + review record |
 | NFR-09 | Compatibility | Works in latest Chrome, Firefox, Safari (WebKit) and on a real phone. | Playwright 3 engines + manual phone check |
+| NFR-10 | Security (accounts) | Passwords stored only as bcrypt hashes; JWT signed with HS256 and any other `alg` refused; cookie `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/api`; POST only as JSON from this site; failed sign-ins rate-limited; DB password and JWT secret never in git; errors reveal no details. | API integration tests (`tests/api`), secret scan |
+| NFR-11 | Privacy (accounts) | An account holds only a user name and a password hash; IPs in the rate-limit table only as HMAC hashes, deleted after a day; the user can delete the account; the privacy statement says all this in 4 languages. | Review of schema + API test + Contact page |
+| NFR-12 | Hosting fit | The accounts API runs on InfinityFree as it is: PHP 7.4+, PDO MySQL, no Composer, no Node, no outgoing connections. | Same code tested with SQLite locally and in CI; setup guide `docs/accounts-setup.md` |
 
 ## 8. User stories and acceptance criteria
 
@@ -136,6 +147,24 @@ my location and other people's data stay private.
 
 **US-09 — Visitor follows a broken link.** As a visitor who mistyped an address, I want a helpful page, so that I can get back.
 - **AC-17** Given I open `/en/does-not-exist`, when the page loads, then a translated 404 page with a link to Home is shown. *(FR-12)*
+
+**US-10 — Visitor gets into the collection.** As a visitor, I want to create an account and sign in, so that I can see
+Rodion's T-shirt collection.
+- **AC-18** Given I am not signed in, when I open `/en/shirts`, then I am sent to sign in and the list and photos answer 401. *(FR-18, NFR-10)*
+- **AC-19** Given the sign-up form, when I enter a valid name and password twice, then I land on the collection and see the shirts. *(FR-16, FR-18)*
+- **AC-20** Given a wrong or missing value, when I submit, then the field shows what is wrong in the page language and gets focus. *(FR-16, NFR-03, NFR-08)*
+
+**US-11 — Signed-in user looks at a shirt.** As a signed-in user, I want to open any shirt large and move between them
+with the keyboard, so that I can see the details.
+- **AC-21** Given the collection, when I press Enter on a shirt, then it opens in a dialog; arrows move, Esc closes and focus returns. *(FR-18, NFR-03)*
+
+**US-12 — User controls the account.** As a user, I want to sign out and delete my account, so that my session and data
+are under my control.
+- **AC-22** Given I am signed in, when I sign out, then my old token no longer opens the collection. *(FR-17, NFR-10)*
+- **AC-23** Given I am signed in, when I delete the account with my password, then it is gone and cannot sign in. *(FR-19, NFR-11)*
+- **AC-24** Given any page, when I open the menu, then I see links to the collection and to sign in. *(FR-18, NFR-02)*
+- **AC-25** Given a forged, tampered, expired, `alg: none`, `HS512` or wrong-issuer token, when it is sent, then the API treats me as signed out. *(FR-17, NFR-10)*
+- **AC-26** Given five wrong passwords for one name, when I try again, then the API answers 429 with `Retry-After`, the same way for unknown names. *(NFR-10)*
 
 ## 9. Prioritised backlog (MoSCoW) and iterations
 

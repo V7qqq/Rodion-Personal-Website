@@ -37,7 +37,8 @@
 | 013 | 2026-12-04 | debugging + refactoring | Восьмой запрос: переход на Music без лагов при том же виде; Claude убран из контрибьюторов (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [013-music-transition-perf.md](013-music-transition-perf.md) |
 | 014 | 2026-12-04 | implementation + testing | Девятый запрос: переход на Home «меха аккордеона» по референсу accordion.net.au; отклонён (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [014-home-bellows.md](014-home-bellows.md) |
 | 015 | 2026-12-04 | implementation + testing | Десятый запрос: меха отклонены; переход на Home по референсу nodcoding.com — волны с куполом и R из фигур (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [015-home-pieces.md](015-home-pieces.md) |
-| 016 | | testing | Автотесты + трассируемость | | |
-| 017 | | debugging | Исправление дефектов | | |
-| 018 | | refactoring | Рефакторинг | | |
-| 019 | | review | Agentic review | | |
+| 016 | 2026-12-04 | planning + implementation + testing | Одиннадцатый запрос: авторизация с JWT (PHP + MySQL InfinityFree вместо Neon) и закрытая «Моя коллекция футболок» (промпт и ответы дословно) | Claude Code (desktop) / Claude Opus 5.5 | [016-auth-jwt-shirts.md](016-auth-jwt-shirts.md) |
+| 017 | | testing | Автотесты + трассируемость | | |
+| 018 | | debugging | Исправление дефектов | | |
+| 019 | | refactoring | Рефакторинг | | |
+| 020 | | review | Agentic review | | |
