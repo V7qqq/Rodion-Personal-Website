@@ -10,9 +10,10 @@ export const THEME: Record<Route | 'notFound', { accent: string; glow: string; d
   music: { accent: '#FFB13B', glow: '#4D2806', deep: '#FFB13B', ink: '#03040A' },
   future: { accent: '#B9A7FF', glow: '#2B1E62', deep: '#6C55E8', ink: '#FFFFFF' },
   contact: { accent: '#F1ECDF', glow: '#1E2033', deep: '#F1ECDF', ink: '#03040A' },
-  // the T-shirt collection: a dyed-cotton red; the account forms stay in the night of Home (DEC-41)
+  // the T-shirt collection: a dyed-cotton red (DEC-41); the account forms: a plum night with the yellow of the
+  // access pass (DEC-43, after Oslo Innovation Week)
   shirts: { accent: '#FF6A55', glow: '#4A1712', deep: '#E8473A', ink: '#FFFFFF' },
-  login: { accent: '#E6E0FF', glow: '#141A44', deep: '#1A1E44', ink: '#ECE8F6' },
-  register: { accent: '#E6E0FF', glow: '#141A44', deep: '#1A1E44', ink: '#ECE8F6' },
+  login: { accent: '#FFD23F', glow: '#3B1352', deep: '#2B0F3F', ink: '#FFFFFF' },
+  register: { accent: '#FFD23F', glow: '#3B1352', deep: '#2B0F3F', ink: '#FFFFFF' },
   notFound: { accent: '#E6E0FF', glow: '#141A44', deep: '#1A1E44', ink: '#ECE8F6' },
 };

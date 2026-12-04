@@ -16,8 +16,14 @@ import type { Route } from '../i18n/languages';
      way out the circles close one by one into the middle, so the colours flash past in reverse
    - pieces (Home), after nodcoding.com (log 015): a pink wave with a domed top rises from below and the night
      follows it; on the night the R of the logo snaps together from its four parts, then the night
-     and the R rise away on Home (the accordion bellows of log 014 was rejected) */
-export type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl' | 'burst' | 'pieces';
+     and the R rise away on Home (the accordion bellows of log 014 was rejected)
+   - bands (Sign in, Sign up), after Oslo Innovation Week (log 017, DEC-43): wavy bands of yellow, coral and plum sweep
+     up the screen at a slant; on the plum the title pops up as a tilted yellow tag, with the same word in the other
+     three languages on tags round it; then the bands sweep on and away, the plum first
+   - blobs (Future), after Women Rise (log 017, DEC-45): three liquid shapes with wobbly edges flood in from the
+     bottom and the right, pale lilac, lilac, then the violet of Future, turning as they grow; the title rises on the
+     violet; then they drain back into the edges, the violet first */
+export type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl' | 'burst' | 'pieces' | 'bands' | 'blobs';
 
 export const KIND_OF: Partial<Record<Route | 'notFound', Kind>> = {
   home: 'pieces',
@@ -26,6 +32,9 @@ export const KIND_OF: Partial<Record<Route | 'notFound', Kind>> = {
   code: 'crt',
   music: 'vinyl',
   contact: 'burst',
+  future: 'blobs',
+  login: 'bands',
+  register: 'bands',
 };
 
 export type Ctx = {
@@ -414,6 +423,90 @@ function pieces(tl: gsap.core.Timeline, c: Ctx) {
     .add(c.uncover, '<.35');
 }
 
+/** Where a band of the bands transition waits: below the screen (88), covering it (0), gone above it (-88). The band is
+ *  125 × 160 vmax with waves 12 % deep at both ends, turned -16°: see .bands in shell.css. */
+const BAND_OFF = 88;
+
+function bands(tl: gsap.core.Timeline, c: Ctx) {
+  const bs = q(c, '.bd'); // yellow, coral, plum
+  const tags = q(c, '.btag');
+  const word = c.title.querySelector<HTMLElement>('.w');
+  if (bs.length < 3 || !word) return columns(tl, c);
+  tl.set(bs, { y: 0, yPercent: BAND_OFF })
+    .set([word, ...tags], { scale: 0 })
+    .to(bs, { yPercent: 0, duration: 0.95, ease: 'expo.inOut', stagger: 0.11 })
+    .fromTo(word, { scale: 0, rotate: -28 }, { scale: 1, rotate: 0, duration: 0.7, ease: 'back.out(2)' }, '-=.35')
+    .fromTo(c.chars, { yPercent: HIDE }, { yPercent: 0, duration: 0.6, ease: 'expo.out', stagger: 0.03 }, '<.05')
+    .fromTo(
+      tags,
+      { scale: 0, rotate: (i: number) => (i % 2 ? 30 : -30) },
+      { scale: 1, rotate: 0, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.07 },
+      '<.1',
+    )
+    .add(c.swap)
+    .to([word, ...tags], { scale: 0, rotate: 18, duration: 0.35, ease: 'power3.in', stagger: 0.03 }, '+=.25')
+    .to([...bs].reverse(), { yPercent: -BAND_OFF, duration: 0.95, ease: 'expo.inOut', stagger: 0.09 }, '-=.15')
+    .add(c.uncover, '-=.75');
+}
+
+/** A shape with a wobbly edge for the blobs transition, in a -100…100 box: a smooth closed curve through 14 points
+ *  whose distance from the middle swings between about 73 and 99 (so 73 % of the box always covers). */
+export function blobPath(seed: number) {
+  const n = 14;
+  const pts = Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    const r = 86 + 8 * Math.sin(3 * a + seed) + 5 * Math.sin(5 * a + seed * 2.3);
+    return [Math.cos(a) * r, Math.sin(a) * r] as const;
+  });
+  const at = (i: number) => pts[(i + n) % n] ?? [0, 0];
+  const f = (v: number) => v.toFixed(1);
+  let d = `M${f(at(0)[0])} ${f(at(0)[1])}`;
+  for (let i = 0; i < n; i++) {
+    // Catmull-Rom through the points, as cubic Béziers
+    const [x0, y0] = at(i - 1);
+    const [x1, y1] = at(i);
+    const [x2, y2] = at(i + 1);
+    const [x3, y3] = at(i + 2);
+    d += `C${f(x1 + (x2 - x0) / 6)} ${f(y1 + (y2 - y0) / 6)} ${f(x2 - (x3 - x1) / 6)} ${f(y2 - (y3 - y1) / 6)} ${f(x2)} ${f(y2)}`;
+  }
+  return `${d}Z`;
+}
+
+function blobs(tl: gsap.core.Timeline, c: Ctx) {
+  const bl = q(c, '.blob');
+  if (bl.length < 3) return columns(tl, c);
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+  // where each one wells up: the bottom a third of the way across, the right edge, the bottom-right corner
+  const centres = [
+    { x: W * 0.28, y: H },
+    { x: W, y: H * 0.38 },
+    { x: W, y: H },
+  ];
+  const page = settled(tl, c);
+  bl.forEach((b, i) => {
+    const o = centres[i] ?? { x: W, y: H };
+    // far enough for the narrowest part of the shape (73 % of its half-size) to reach the farthest corner
+    const far = Math.hypot(Math.max(o.x, W - o.x), Math.max(o.y, H - o.y));
+    const s = (far / 0.73) * 1.02;
+    gsap.set(b, { width: s * 2, height: s * 2, left: o.x - s, top: o.y - s, x: 0, y: 0, scale: 0, rotate: -40 });
+  });
+  tl.to(bl, { scale: 1, rotate: 0, duration: 1.15, ease: 'power3.inOut', stagger: 0.16 })
+    .addLabel('full', '-=.1')
+    .fromTo(
+      c.chars,
+      { yPercent: HIDE, rotate: 6 },
+      { yPercent: 0, rotate: 0, duration: 0.75, ease: 'expo.out', stagger: 0.03 },
+      'full-=.35',
+    )
+    .add(page.swap, 'full+=.1')
+    .add(page.gate, '+=.15')
+    .to(c.chars, { yPercent: -HIDE, duration: 0.45, ease: 'expo.in', stagger: 0.02 }, '<')
+    // they drain back into the edges they came from, the violet first, still turning
+    .to([...bl].reverse(), { scale: 0, rotate: 45, duration: 0.95, ease: 'power3.inOut', stagger: 0.12 }, '-=.15')
+    .add(c.uncover, '-=.85');
+}
+
 export const BUILD: Record<Kind, (tl: gsap.core.Timeline, c: Ctx) => void> = {
   columns,
   tiles,
@@ -422,17 +515,23 @@ export const BUILD: Record<Kind, (tl: gsap.core.Timeline, c: Ctx) => void> = {
   vinyl,
   burst,
   pieces,
+  bands,
+  blobs,
 };
 
 /** Puts every curtain layer back to "off screen", so a transition interrupted halfway leaves nothing behind. */
 export function resetCurtain(cur: HTMLElement) {
-  const all = cur.querySelectorAll<HTMLElement>('.col, .tile, .sheet, .slice, .disc, .crt, .ct, .burst i, .bring');
+  const all = cur.querySelectorAll<HTMLElement>(
+    '.col, .tile, .sheet, .slice, .disc, .crt, .ct, .burst i, .bring, .bd, .btag',
+  );
   gsap.killTweensOf(all);
   gsap.set(cur.querySelectorAll('.col'), { scaleY: 0 });
   gsap.set(cur.querySelectorAll('.tile'), { scale: 0 });
   gsap.set(cur.querySelectorAll('.sheet'), { x: 0, y: 0, xPercent: 70, yPercent: 120, rotate: 16 });
   gsap.set(cur.querySelectorAll('.slice'), { x: 0, xPercent: 101 });
-  gsap.set(cur.querySelectorAll('.disc, .burst i'), { scale: 0, x: 0, y: 0 });
+  gsap.set(cur.querySelectorAll('.disc, .burst i, .blob'), { scale: 0, x: 0, y: 0 });
   gsap.set(cur.querySelectorAll('.bring'), { opacity: 0 });
+  gsap.set(cur.querySelectorAll('.bd'), { y: 0, yPercent: BAND_OFF });
+  gsap.set(cur.querySelectorAll('.btag'), { scale: 0 });
   gsap.set(cur.querySelectorAll('.crt, .ct'), { clearProps: 'transform,opacity' });
 }

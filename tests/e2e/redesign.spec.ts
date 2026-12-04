@@ -61,6 +61,8 @@ test('every page has its own transition and each one ends on the new page with t
     ['Музыка', '/ru/music', 'vinyl'],
     ['Контакты', '/ru/contact', 'burst'],
     ['Главная', '/ru/', 'pieces'],
+    ['Будущее', '/ru/future', 'blobs'],
+    ['Вход', '/ru/login', 'bands'],
   ] as const) {
     await page.getByRole('button', { name: 'Меню' }).click();
     await page.getByRole('navigation', { name: 'Основное меню' }).getByRole('link', { name, exact: true }).click();
@@ -69,6 +71,29 @@ test('every page has its own transition and each one ends on the new page with t
     await expect(page.locator('#curtain')).toBeHidden({ timeout: 6000 });
     await expect(page.locator('html')).not.toHaveClass(/covering/);
   }
+});
+
+test('the menu (DEC-44): the bands of the R sweep in, a loop is drawn round the link under the pointer, Esc sweeps them back', async ({
+  page,
+  browserName,
+  isMobile,
+}) => {
+  test.skip(isMobile || browserName !== 'chromium', 'checked once, on a desktop browser');
+  await open(page, '/en/education', { motion: true });
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const menu = page.getByRole('navigation', { name: 'Main' });
+  await expect(menu).toBeVisible();
+  // the night band ends up covering the screen
+  const night = page.locator('#menu .mb4');
+  await expect.poll(() => night.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m42)).toBe(0);
+  const link = menu.getByRole('link', { name: 'Teaching', exact: true });
+  await link.hover();
+  await expect
+    .poll(() => link.locator('.mloop path').evaluate((e) => getComputedStyle(e).strokeDashoffset))
+    .toMatch(/^0(px)?$/);
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden({ timeout: 3000 });
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
 });
 
 test('Music transition (log 013): the record is painted once into a canvas, in the colour of Music', async ({

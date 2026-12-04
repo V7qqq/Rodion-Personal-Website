@@ -1,21 +1,259 @@
-/* Sign-in and sign-up (DEC-41): the page title as on every page, then the reason to sign in on the left and a quiet
-   form on the right: labels above hairline fields, rules shown before typing, errors in the T-shirt red under the
-   field they are about. One accent button. */
+/* Sign-in and sign-up (DEC-41, DEC-43), after Oslo Innovation Week: a deep plum night, tilted tags with the page's
+   name in the four languages, wavy bands of coral and yellow, and the form on an access pass that hangs from a lanyard
+   (auth-page.tsx swings it). Inside the pass: labels above fields, rules shown before typing, errors under the field
+   they are about. The colours of the shell's night stay for the account block of the collection (.afield etc.). */
+.auth {
+  --plum: #2b0f3f;
+  --pass: #ffd23f;
+  --coral: #ff6b5a;
+  position: relative;
+  overflow: clip;
+}
+.auth > .inner {
+  position: relative;
+  z-index: 1;
+}
 .auth .auth-grid {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 30rem);
-  column-gap: 8vw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  column-gap: 6vw;
   align-items: start;
 }
 .auth .auth-head {
   display: contents;
 }
 .auth .auth-head .ptitle {
-  grid-column: 1 / -1;
+  grid-column: 1;
+  grid-row: 1;
+}
+.auth .atags {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 0.9rem;
+  margin: 0 0 2.25rem;
+}
+.atag {
+  display: inline-block;
+  padding: 0.35em 0.75em 0.45em;
+  border-radius: 0.35em;
+  font: 600 clamp(1.1rem, 1.7vw, 1.55rem)/1 var(--display);
+  letter-spacing: 0.02em;
+  color: var(--plum);
+  box-shadow: 0 0.6rem 1.4rem -0.6rem rgba(0, 0, 0, 0.6);
+}
+.atag.t0 {
+  background: var(--pass);
+  rotate: -6deg;
+}
+.atag.t1 {
+  background: #ffb59e;
+  rotate: 4deg;
+}
+.atag.t2 {
+  background: #e6e0ff;
+  rotate: -3deg;
+}
+.atag.t3 {
+  background: var(--coral);
+  rotate: 7deg;
 }
 .auth .lede {
+  grid-column: 1;
+  grid-row: 3;
+  max-width: 34rem;
   margin: 0;
   color: var(--mist);
+}
+.auth .auth-head .anote {
+  grid-column: 1;
+  grid-row: 4;
+  margin-top: 1.25rem;
+}
+
+/* the bands: two wide waves along the bottom of the page, drifting slowly */
+.auth-bands {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 72%;
+  pointer-events: none;
+}
+.auth-bands path {
+  animation: aband 14s ease-in-out infinite alternate;
+}
+.auth-bands .ab0 {
+  fill: var(--coral);
+}
+.auth-bands .ab1 {
+  fill: var(--pass);
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
+}
+@keyframes aband {
+  from {
+    transform: translate3d(-2%, 0, 0);
+  }
+  to {
+    transform: translate3d(2%, -1.5%, 0);
+  }
+}
+
+/* the pass on its lanyard; it turns round the top of the lanyard (auth-page.tsx sets `rotate`) */
+.pass-hang {
+  --ly: 46vh; /* length of the lanyard above the pass */
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: start;
+  margin-top: 12vh;
+  transform-origin: 50% calc(-1 * var(--ly));
+}
+.lanyard {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.6rem);
+  width: 1.3rem;
+  height: var(--ly);
+  translate: -50% 0;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, #c4473a, var(--coral) 25%, var(--coral) 75%, #c4473a);
+}
+/* the metal clip that holds the pass */
+.lanyard::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.2rem;
+  width: 2.2rem;
+  height: 1.3rem;
+  translate: -50% 0;
+  border: 0.22rem solid #d9dbe6;
+  border-radius: 0.35rem;
+  background: linear-gradient(#f3f4f9, #9fa3b8);
+}
+.pass {
+  position: relative;
+  width: 100%;
+  border-radius: 1.1rem;
+  color: var(--plum);
+  background: var(--pass);
+  box-shadow:
+    0 2.5rem 5rem -1.5rem rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.pass-top {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  padding: 2.6rem 1.75rem 1.4rem;
+  border-radius: 1.1rem 1.1rem 0 0;
+  color: var(--pass);
+  background: var(--plum);
+}
+/* the perforation between the stub and the form, with a notch on each side */
+.pass-top::after {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: -1px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--plum) 0 0.6rem, transparent 0.6rem 1.05rem);
+}
+.pass-hole {
+  position: absolute;
+  top: 0.85rem;
+  left: 50%;
+  width: 3rem;
+  height: 0.7rem;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: var(--night);
+}
+.pass-kind {
+  font: 500 1rem/1.2 var(--display);
+  letter-spacing: 0.08em;
+}
+.pass-to {
+  font-size: 0.95rem;
+  color: #ffb59e;
+}
+.pass-name {
+  margin-top: 0.7rem;
+  overflow: hidden;
+  font: 600 clamp(2.1rem, 3.6vw, 3rem)/1.1 var(--display);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #fff;
+}
+.pass-stamp {
+  position: absolute;
+  right: 1.1rem;
+  top: 7.2rem;
+  z-index: 3;
+  padding: 0.3em 0.6em 0.35em;
+  border: 0.2rem solid #c8281c;
+  border-radius: 0.35rem;
+  font: 600 1.55rem/1 var(--display);
+  letter-spacing: 0.03em;
+  color: #c8281c;
+  background: rgba(255, 210, 63, 0.75);
+  visibility: hidden;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+/* the form on the pass: plum on yellow (labels 11:1, hints 6:1, errors 5.6:1) */
+.pass .auth-form {
+  padding: 1.75rem 1.75rem 2rem;
+  gap: 1.4rem;
+}
+.pass .afield label {
+  color: var(--plum);
+}
+.pass .afield input {
+  color: var(--plum);
+  border-bottom: 2px solid rgba(43, 15, 63, 0.35);
+}
+.pass .afield input:hover {
+  border-bottom-color: rgba(43, 15, 63, 0.6);
+}
+.pass .afield input:focus {
+  border-bottom-color: var(--plum);
+}
+.pass .afield input:focus-visible,
+.pass .abtn:focus-visible,
+.pass .alink:focus-visible,
+.pass .ashow:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 0.25rem;
+}
+.pass .afield input[aria-invalid='true'] {
+  border-bottom-color: #b3261e;
+}
+.pass .fhint,
+.pass .anote,
+.pass .aswitch,
+.pass .ashow {
+  color: #5a3a63;
+}
+.pass .ferr,
+.pass .aerr {
+  color: #a51d14;
+}
+.pass .abtn {
+  color: var(--pass);
+  background: var(--plum);
+}
+.pass .alink {
+  color: var(--plum);
+}
+.pass .alink:hover {
+  color: #a51d14;
 }
 .auth-form {
   display: grid;
@@ -143,6 +381,20 @@
 @media (max-width: 767px), (pointer: coarse) {
   .auth .auth-grid {
     grid-template-columns: 1fr;
-    row-gap: 6vh;
+  }
+  .pass-hang {
+    --ly: 2.5rem;
+    grid-column: 1;
+    grid-row: 5;
+    width: min(100%, 27rem);
+    margin: 4.5rem auto 0;
+  }
+  .auth-bands {
+    height: 40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-bands path {
+    animation: none;
   }
 }

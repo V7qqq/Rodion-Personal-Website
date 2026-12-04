@@ -117,7 +117,45 @@
   align-items: center;
   padding: 6.875rem var(--pad) 6.5rem;
   overflow-y: auto;
-  background: rgba(3, 4, 10, 0.94);
+  isolation: isolate;
+}
+/* the bands of the opening (DEC-44): the four colours of the R, then the night that stays as the menu's ground; turned
+   so they come down from the corner of the Menu button. menu.tsx slides them (yPercent -88 → 0). */
+#menu .mbands {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+#menu .mband {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 125vmax;
+  height: 160vmax;
+  margin: -80vmax 0 0 -62.5vmax;
+  rotate: 22deg;
+}
+#menu .mband svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#menu .mb0 {
+  fill: var(--c-study);
+}
+#menu .mb1 {
+  fill: var(--c-teach);
+}
+#menu .mb2 {
+  fill: var(--c-code);
+}
+#menu .mb3 {
+  fill: var(--c-play);
+}
+#menu .mb4 {
+  fill: #05061a;
 }
 #menu[hidden] {
   display: none;
@@ -127,10 +165,12 @@
   margin: auto 0;
   padding: 0;
 }
-#menu li {
+#menu .mt {
+  display: block;
   overflow: hidden;
 }
 #menu a {
+  position: relative;
   display: inline-block;
   text-decoration: none;
   font: 600 clamp(2.6rem, 8.4vh, 6.4rem)/1.02 var(--display);
@@ -152,6 +192,37 @@
 #menu ul a:focus-visible {
   opacity: 1;
   color: var(--mc);
+}
+/* the loop drawn round the link under the pointer or keyboard focus */
+#menu .mloop {
+  position: absolute;
+  left: -9%;
+  top: -12%;
+  width: 118%;
+  height: 124%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--mc);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+#menu li:nth-child(even) .mloop {
+  rotate: -3deg;
+  scale: -1 1;
+}
+#menu .mloop path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.55, 0, 1, 0.45);
+}
+#menu ul a:hover .mloop path,
+#menu ul a:focus-visible .mloop path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+}
+#menu ul a:focus-visible {
+  outline: none;
 }
 #mprev {
   position: fixed;
@@ -444,6 +515,113 @@
   padding-bottom: 10vh;
   font-size: clamp(2.4rem, calc(6.4 * var(--fvw)), 6.4rem);
 }
+/* blobs (Future), after Women Rise (DEC-45): three liquid shapes; transitions.ts sizes and places each one round the
+   point it wells up from, then grows and turns it. Pale lilac, lilac, the violet of Future. */
+#curtain:not([data-kind='blobs']) .blobs {
+  display: none;
+}
+#curtain .blob {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#curtain .blob svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#curtain .bl0 {
+  fill: #e6e0ff;
+}
+#curtain .bl1 {
+  fill: #b9a7ff;
+}
+#curtain .bl2 {
+  fill: var(--cc);
+}
+/* bands (Sign in, Sign up), after Oslo Innovation Week (DEC-43): three bands with wavy ends, 125 × 160 vmax, turned
+   -16° round the middle of the screen; transitions.ts slides them along their own length (yPercent 88 → 0 → -88).
+   Big enough to cover any screen at that angle with the waves outside it. (No CSS transform here: GSAP would
+   read it as pixels.) The title becomes a tilted yellow tag;
+   three more tags carry the same word in the other languages. */
+#curtain:not([data-kind='bands']) .bands {
+  display: none;
+}
+#curtain .bands {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 125vmax;
+  height: 160vmax;
+  margin: -80vmax 0 0 -62.5vmax;
+  rotate: -16deg;
+}
+#curtain .bd {
+  position: absolute;
+  inset: 0;
+}
+#curtain .bd svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#curtain .bd0 {
+  fill: #ffd23f;
+}
+#curtain .bd1 {
+  fill: #ff6b5a;
+}
+#curtain .bd2 {
+  fill: var(--cc);
+}
+#curtain .btags {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100vw;
+  height: 100vh;
+  margin: -50vh 0 0 -50vw;
+  rotate: 16deg; /* straight again on the screen */
+}
+#curtain .btag {
+  position: absolute;
+  padding: 0.3em 0.65em 0.4em;
+  border-radius: 0.3em;
+  font: 600 clamp(1.3rem, 2.6vw, 2.4rem)/1 var(--display);
+  color: #2b0f3f;
+  white-space: nowrap;
+  transform: scale(0);
+}
+#curtain .btag.g0 {
+  left: 16%;
+  top: 24%;
+  rotate: -9deg;
+  background: #ffb59e;
+}
+#curtain .btag.g1 {
+  right: 14%;
+  top: 30%;
+  rotate: 7deg;
+  background: #e6e0ff;
+}
+#curtain .btag.g2 {
+  left: 30%;
+  bottom: 22%;
+  rotate: 4deg;
+  background: #ff6b5a;
+}
+#curtain[data-kind='bands'] .ct {
+  font-size: clamp(2.8rem, calc(9 * var(--fvw)), 9rem);
+}
+#curtain[data-kind='bands'] .ct .w {
+  padding: 0.1em 0.35em 0.2em;
+  margin: 0;
+  border-radius: 0.12em;
+  color: #2b0f3f;
+  background: #ffd23f;
+  rotate: -5deg;
+  box-shadow: 0 1.5rem 3rem -1rem rgba(0, 0, 0, 0.5);
+}
 #curtain .ct {
   position: absolute;
   inset: 0;
@@ -526,7 +704,8 @@ html.covering.js .fx {
 @media (prefers-reduced-motion: reduce) {
   #menuBtn i::before,
   #menuBtn i::after,
-  .nf .back b {
+  .nf .back b,
+  #menu .mloop path {
     transition: none;
   }
 }

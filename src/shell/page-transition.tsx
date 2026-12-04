@@ -6,13 +6,16 @@ import { LANGS, pageOf } from '../i18n/languages';
 import { NavContext } from './nav-context';
 import { THEME } from './theme';
 import { reducedMotion } from './env';
-import { BUILD, KIND_OF, resetCurtain, TILE_MAX, warmDisc } from './transitions';
+import { blobPath, BUILD, KIND_OF, resetCurtain, TILE_MAX, warmDisc } from './transitions';
+
+const BLOBS = [1.3, 4.1, 2.6].map(blobPath);
 import { useRGeom } from './r-shape';
 
 /* Page transitions ("curtain"): the screen is covered in the colour of the next page with its title, the page is
    swapped while it is covered, then it is uncovered. Each destination has its own way of doing it (transitions.ts):
    columns from the draft, flipping cards for Education, sheets for Teaching, a switched-off monitor for Code, a record
-   for Music, a burst of the R's four colours for Contact.
+   for Music, a burst of the R's four colours for Contact, wavy bands and tags for Sign in / Sign up, liquid shapes for
+   Future.
    With reduced motion the page changes at once. Provides NavContext, so every AppLink goes through it. */
 /** Milliseconds since a performance.now() time (called from the navigation handler, not during render). */
 const msSince = (t: number) => performance.now() - t;
@@ -79,6 +82,15 @@ export function PageTransition({ children }: { children: ReactNode }) {
         word.append(s);
       }
       ct.replaceChildren(word);
+      // the tags of the bands transition: the same word in the other three languages
+      if (kind === 'bands' && next !== 'notFound') {
+        const others = LANGS.filter((x) => x !== i18n.language);
+        cur.querySelectorAll<HTMLElement>('.btag').forEach((el, i) => {
+          const lang = others[i] ?? 'en';
+          el.lang = lang;
+          el.textContent = i18n.getFixedT(lang)(`common.nav.${next}`);
+        });
+      }
       resetCurtain(cur);
       const p = press.current;
       const fresh = msSince(p.at) < 1500;
@@ -110,7 +122,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       });
     };
     return run;
-  }, [navigate]);
+  }, [navigate, i18n]);
 
   // a new page starts at the top, and keyboard / screen reader focus moves to its content (not on a language switch)
   const shown = useRef(page);
@@ -203,6 +215,29 @@ export function PageTransition({ children }: { children: ReactNode }) {
             </svg>
             {[5, 6, 7, 8, 9].map((i) => (
               <i key={i} className={`pp pp${i}`} />
+            ))}
+          </div>
+        </div>
+        <div className="blobs">
+          {BLOBS.map((d, i) => (
+            <div key={i} className={`blob bl${i}`}>
+              <svg viewBox="-100 -100 200 200" focusable="false">
+                <path d={d} />
+              </svg>
+            </div>
+          ))}
+        </div>
+        <div className="bands">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className={`bd bd${i}`}>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                <path d="M0 6Q12.5 0 25 6T50 6T75 6T100 6V94Q87.5 100 75 94T50 94T25 94T0 94Z" />
+              </svg>
+            </div>
+          ))}
+          <div className="btags">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className={`btag g${i}`} />
             ))}
           </div>
         </div>

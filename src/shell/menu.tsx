@@ -9,9 +9,12 @@ import { THEME } from './theme';
 import { useAuth } from '../auth/auth-context';
 import { reducedMotion, smallOrTouch } from './env';
 
-/* Full-screen menu from the draft: opens as a circle from the Menu button, the links rise one by one; hovering a link
-   dims the others and (desktop only) shows a preview of that page that follows the pointer, its photos tinted in the
-   page colour and changing every 0.9 s. Esc closes; focus moves into the menu and stays there while it is open. */
+/* Full-screen menu. Opening (after Les Arbres Fruitiers, chosen by Rodion, DEC-44): wide bands with wavy ends in the
+   four colours of the R sweep down across the screen from the corner of the Menu button, one after another, and the
+   night follows them; the links rise one by one. Closing sweeps them back the same way, the night first. Hovering a
+   link dims the others, draws a hand-drawn loop round it in the colour of that page and (desktop only) shows a preview
+   of the page that follows the pointer, its photos tinted in the page colour and changing every 0.9 s. Esc closes;
+   focus moves into the menu and stays there while it is open. Transform only (the loop is a stroke drawn on). */
 
 const ph = (n: string, c?: string) => (c ? `linear-gradient(${c}3a,${c}3a),` : '') + `url("${media(n)}") center/cover`;
 const PREV: Record<Page, string[]> = {
@@ -26,6 +29,13 @@ const PREV: Record<Page, string[]> = {
   contact: [ph('me-park.webp'), 'linear-gradient(160deg,#F1ECDF,#8b8597)'],
 };
 let warmed = false; // the photos load once, on the first open, so the cycle does not flash
+
+/** Where a band waits: above the screen (-88), covering it (0). Same shape and size as the bands of the page
+ *  transition (125 × 160 vmax, waves 12 % deep at both ends): see .mbands in shell.css. */
+const BAND_OFF = 88;
+const BAND_PATH = 'M0 6Q12.5 0 25 6T50 6T75 6T100 6V94Q87.5 100 75 94T50 94T25 94T0 94Z';
+/** A loop drawn by hand round a word: it starts on the left, goes round and overshoots a little. */
+const LOOP_PATH = 'M24 44C10 26 52 7 108 6c52-1 90 12 86 30-4 17-50 22-94 21C52 56 6 48 8 31 10 18 38 9 76 8';
 
 type Props = {
   open: boolean;
@@ -45,33 +55,31 @@ export function Menu({ open, instant, button, onClose }: Props) {
   const was = useRef(false);
   const fx = useRef<{ enter: (p: Page) => void; leave: (now?: boolean) => void } | null>(null);
 
-  const circle = (r: number) => {
-    const b = button.current?.getBoundingClientRect();
-    const x = b ? b.left + b.width / 2 : window.innerWidth;
-    const y = b ? b.top + b.height / 2 : 0;
-    return `circle(${r}px at ${x}px ${y}px)`;
-  };
-
   // open / close
   useLayoutEffect(() => {
     const el = nav.current;
     if (!el || was.current === open) return;
     was.current = open;
     const reduce = reducedMotion();
+    const bands = [...el.querySelectorAll<HTMLElement>('.mband')];
+    const words = el.querySelectorAll<HTMLElement>('.mt > span, .macc a > span, .mwho');
     if (open) {
-      gsap.killTweensOf(el);
+      gsap.killTweensOf([...bands, ...words]);
       el.hidden = false;
       if (!reduce) {
         gsap.fromTo(
-          el,
-          { clipPath: circle(0) },
-          { clipPath: circle(Math.hypot(window.innerWidth, window.innerHeight)), duration: 1, ease: 'expo.inOut' },
+          bands,
+          { y: 0, yPercent: -BAND_OFF },
+          { yPercent: 0, duration: 0.95, ease: 'expo.inOut', stagger: 0.075 },
         );
         gsap.fromTo(
-          el.querySelectorAll('a > span'),
-          { yPercent: 110 },
-          { yPercent: 0, duration: 1, stagger: 0.055, delay: 0.28, ease: 'expo.out' },
+          words,
+          { yPercent: 110, opacity: 1 },
+          { yPercent: 0, duration: 1, stagger: 0.055, delay: 0.55, ease: 'expo.out' },
         );
+      } else {
+        gsap.set(bands, { y: 0, yPercent: 0 });
+        gsap.set(words, { yPercent: 0, opacity: 1 });
       }
       el.querySelector('a')?.focus({ preventScroll: true });
       if (!warmed && !smallOrTouch()) {
@@ -85,15 +93,19 @@ export function Menu({ open, instant, button, onClose }: Props) {
       }
     } else {
       fx.current?.leave(true); // the preview goes with the menu, or it lingers over the next page
+      gsap.killTweensOf([...bands, ...words]);
       if (instant.current || reduce) {
-        gsap.killTweensOf(el);
         el.hidden = true;
-        gsap.set(el, { clearProps: 'clipPath' });
+        gsap.set(bands, { y: 0, yPercent: -BAND_OFF });
       } else {
-        gsap.to(el, {
-          clipPath: circle(0),
-          duration: 0.75,
+        // the words go, then the night sweeps back up, the colours after it, and the page is there again
+        gsap.to(words, { opacity: 0, duration: 0.2, ease: 'power1.out' });
+        gsap.to([...bands].reverse(), {
+          yPercent: -BAND_OFF,
+          duration: 0.8,
           ease: 'expo.inOut',
+          stagger: 0.06,
+          delay: 0.1,
           onComplete: () => {
             el.hidden = true;
           },
@@ -101,7 +113,7 @@ export function Menu({ open, instant, button, onClose }: Props) {
         button.current?.focus();
       }
     }
-    // circle() reads the button's position at the moment of the animation
+    // instant and button are refs
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -195,6 +207,15 @@ export function Menu({ open, instant, button, onClose }: Props) {
   return (
     <>
       <nav id="menu" ref={nav} aria-label={t('common.mainNav')} hidden>
+        <div className="mbands" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className={`mband mb${i}`}>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                <path d={BAND_PATH} />
+              </svg>
+            </div>
+          ))}
+        </div>
         <ul>
           {PAGES.map((p) => (
             <li key={p}>
@@ -206,7 +227,18 @@ export function Menu({ open, instant, button, onClose }: Props) {
                 onPointerLeave={() => fx.current?.leave()}
                 onClick={() => onClose(p !== current)}
               >
-                <span>{t(`common.nav.${p}`)}</span>
+                <span className="mt">
+                  <span>{t(`common.nav.${p}`)}</span>
+                </span>
+                <svg
+                  className="mloop"
+                  viewBox="0 0 200 60"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d={LOOP_PATH} pathLength={1} />
+                </svg>
               </AppLink>
             </li>
           ))}
