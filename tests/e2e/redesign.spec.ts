@@ -70,6 +70,32 @@ test('every page has its own transition and each one ends on the new page with t
   }
 });
 
+test('Music transition (log 013): the record is painted once into a canvas, in the colour of Music', async ({
+  page,
+  browserName,
+  isMobile,
+}) => {
+  test.skip(isMobile || browserName !== 'chromium', 'checked once, on a desktop browser');
+  await open(page, '/ru/future', { motion: true });
+  const disc = page.locator('#curtain canvas.disc');
+  // painted ahead while the browser is idle
+  await expect.poll(() => disc.evaluate((c: HTMLCanvasElement) => c.width)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Меню' }).click();
+  await page
+    .getByRole('navigation', { name: 'Основное меню' })
+    .getByRole('link', { name: 'Музыка', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/ru\/music(\?.*)?$/);
+  // a pixel between the grooves, off the middle, is the orange of Music
+  const px = await disc.evaluate((c: HTMLCanvasElement) => {
+    const g = c.getContext('2d');
+    return g ? [...g.getImageData(Math.round(c.width * 0.3), Math.round(c.width / 2), 1, 1).data] : [];
+  });
+  expect(px[3]).toBe(255);
+  expect(px[0]).toBeGreaterThan(200);
+  await expect(page.locator('#curtain')).toBeHidden({ timeout: 6000 });
+});
+
 test('Teaching: the reviews ride through the expo room as the page scrolls; Code is back to its articles', async ({
   page,
   isMobile,
