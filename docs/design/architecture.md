@@ -14,9 +14,9 @@ Developer machine                         InfinityFree (Apache)                 
 ─────────────────                         ─────────────────────                 ───────────────
 src/ + locales/ + media ──npm run build──► htdocs/                  ──HTTPS──►  index.html
                          (Vite)            ├─ index.html                        ├─ React app (router, i18n)
-scripts/assets  ──resize, strip EXIF──►    ├─ assets/*.js|css (hashed)          ├─ lazy 3D chunk (Home only)
+scripts/assets  ──resize, strip EXIF──►    ├─ assets/*.js|css (hashed)          ├─ one JS + one CSS file (DEC-48)
 GitHub Actions: lint → test → build        ├─ media/*.webp|mp4                   └─ localStorage: "lang"
-manual upload: File Manager / FTP ───────► └─ .htaccess (HTTPS, SPA fallback, headers)
+manual upload: File Manager / FTP ───────► └─ .htaccess (HTTPS, SPA fallback, headers, gzip)
 External links only: YouTube (full videos) · Preply (profile) · Telegram
 ```
 
