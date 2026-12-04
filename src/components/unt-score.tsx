@@ -1,6 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
-import { calm, whenVisible } from './motion-kit';
+import { whenVisible } from './motion-kit';
+import { reducedMotion } from '../shell/env';
 import { UNT, UNT_TOTAL } from './subjects-data';
 import './components.css';
 
@@ -14,7 +15,7 @@ export function UntScore() {
 
   useEffect(() => {
     const el = sheet.current;
-    if (!el || calm()) return;
+    if (!el || reducedMotion()) return;
     el.classList.add('wait');
     const stop = whenVisible(el, () => el.classList.remove('wait'));
     return () => {

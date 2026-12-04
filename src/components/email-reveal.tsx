@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { scramble } from '../motion/scramble';
-import { calm } from './motion-kit';
+import { reducedMotion } from '../shell/env';
 import './components.css';
 
 /* Contact email (DEC-21): never plain text in the HTML or the repo; it is put together in the browser on click.
@@ -17,7 +17,7 @@ function Scrambled({ text, from, dur }: { text: string; from?: string; dur: numb
     if (!el || last.current === text) return;
     const first = last.current === null;
     last.current = text;
-    if (calm() || (first && from === undefined)) {
+    if (reducedMotion() || (first && from === undefined)) {
       el.textContent = text;
       return;
     }

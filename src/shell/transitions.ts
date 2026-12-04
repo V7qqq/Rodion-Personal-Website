@@ -23,7 +23,7 @@ import type { Route } from '../i18n/languages';
    - blobs (Future), after Women Rise (log 017, DEC-45): three liquid shapes with wobbly edges flood in from the
      bottom and the right, pale lilac, lilac, then the violet of Future, turning as they grow; the title rises on the
      violet; then they drain back into the edges, the violet first */
-export type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl' | 'burst' | 'pieces' | 'bands' | 'blobs';
+type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl' | 'burst' | 'pieces' | 'bands' | 'blobs';
 
 export const KIND_OF: Partial<Record<Route | 'notFound', Kind>> = {
   home: 'pieces',
@@ -37,7 +37,7 @@ export const KIND_OF: Partial<Record<Route | 'notFound', Kind>> = {
   register: 'bands',
 };
 
-export type Ctx = {
+type Ctx = {
   cur: HTMLElement;
   title: HTMLElement;
   chars: HTMLElement[];
@@ -363,7 +363,7 @@ function burst(tl: gsap.core.Timeline, c: Ctx) {
 }
 
 /** Pieces of the pieces transition: the four parts of the logo R and five loose bits (PageTransition). */
-export const PIECES = 9;
+const PIECES = 9;
 
 function pieces(tl: gsap.core.Timeline, c: Ctx) {
   const waves = q(c, '.pw');
@@ -423,9 +423,12 @@ function pieces(tl: gsap.core.Timeline, c: Ctx) {
     .add(c.uncover, '<.35');
 }
 
-/** Where a band of the bands transition waits: below the screen (88), covering it (0), gone above it (-88). The band is
- *  125 × 160 vmax with waves 12 % deep at both ends, turned -16°: see .bands in shell.css. */
-const BAND_OFF = 88;
+/** Where a band waits: off the screen (±88 % of its height) or covering it (0). The bands of this transition and of
+ *  the menu are 125 × 160 vmax with waves 12 % deep at both ends (.bands and .mbands in shell.css); this one is
+ *  turned -16°. */
+export const BAND_OFF = 88;
+/** The outline of a band in a 100 × 100 box: straight sides, waves at both ends. */
+export const BAND_PATH = 'M0 6Q12.5 0 25 6T50 6T75 6T100 6V94Q87.5 100 75 94T50 94T25 94T0 94Z';
 
 function bands(tl: gsap.core.Timeline, c: Ctx) {
   const bs = q(c, '.bd'); // yellow, coral, plum

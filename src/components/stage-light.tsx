@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { calm, touchTier } from './motion-kit';
+import { reducedMotion, smallOrTouch } from '../shell/env';
 import './components.css';
 
 /** The soft circle of light that follows the mouse (first on Music; Rodion asked for it on Education, Teaching and
@@ -15,7 +15,7 @@ export function StageLight({ onMove }: { onMove?: (x: number, y: number) => void
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || calm() || touchTier()) return;
+    if (!el || reducedMotion() || smallOrTouch()) return;
     let x = window.innerWidth / 2;
     let y = window.innerHeight * 0.35;
     let tx = x;

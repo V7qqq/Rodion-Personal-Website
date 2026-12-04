@@ -9,7 +9,7 @@ import { ReviewQuote } from '../components/review-quote';
 import { PREPLY_URL } from '../components/links';
 import { StageLight } from '../components/stage-light';
 import { ExpoRoom } from '../components/expo-room';
-import { calm } from '../components/motion-kit';
+import { reducedMotion } from '../shell/env';
 import './pages.css';
 
 const STATS = ['rating', 'reviews', 'lessons', 'years'] as const;
@@ -22,7 +22,7 @@ export function TeachingPage() {
   const { t } = useTranslation();
   const root = useRef<HTMLElement>(null);
   useReveal(root);
-  const [still] = useState(calm); // reduced motion: the reviews as a plain grid instead of the room
+  const [still] = useState(reducedMotion); // reduced motion: the reviews as a plain grid instead of the room
   const title = t('teaching.reviewsTitle');
 
   return (

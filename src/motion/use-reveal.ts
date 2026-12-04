@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from 'react';
-import { prefersReducedMotion } from './use-reduced-motion';
+import { reducedMotion } from '../shell/env';
 
 /** Lines (.rv) slide up and blocks (.fx) fade in when they enter the screen; the class "in" shows them.
  *  Safety (AGENTS.md motion rules): with reduced motion, without IntersectionObserver, or if nothing fired after
@@ -10,7 +10,7 @@ export function useReveal(root: RefObject<HTMLElement | null>, deps: unknown[] =
     if (!el) return;
     const items = [...el.querySelectorAll<HTMLElement>('.rv, .fx')];
     const showAll = () => items.forEach((i) => i.classList.add('in'));
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    if (reducedMotion() || !('IntersectionObserver' in window)) {
       showAll();
       return;
     }

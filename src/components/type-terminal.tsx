@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { calm, whenVisible } from './motion-kit';
+import { whenVisible } from './motion-kit';
+import { reducedMotion } from '../shell/env';
 import './components.css';
 
 const PROMPT = '$ semester --now';
@@ -33,7 +34,7 @@ export function TypeTerminal({ lines, labelledBy }: { lines: string[]; labelledB
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (calm()) {
+    if (reducedMotion()) {
       paint(el, full, false);
       return;
     }

@@ -1,6 +1,6 @@
 import type { PointerEvent } from 'react';
 import { scramble } from '../motion/scramble';
-import { calm } from './motion-kit';
+import { reducedMotion } from '../shell/env';
 import './components.css';
 
 /** A big name whose letters scramble when the pointer passes over them (Code: "Russian with Rodion").
@@ -9,7 +9,7 @@ export function ScrambleName({ name, as: Tag = 'h2', id }: { name: string; as?: 
   const onEnter = (e: PointerEvent<HTMLSpanElement>) => {
     const el = e.currentTarget;
     const c = el.dataset.c;
-    if (c && !calm()) scramble(el, c, 380);
+    if (c && !reducedMotion()) scramble(el, c, 380);
   };
   const words = name.split(' ');
   return (

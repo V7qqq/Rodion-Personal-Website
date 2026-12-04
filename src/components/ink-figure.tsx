@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { media } from '../media';
-import { calm, easeInOut3, easeOut2, touchTier, tween, whenShown, whenVisible } from './motion-kit';
+import { easeInOut3, easeOut2, tween, whenShown, whenVisible } from './motion-kit';
+import { reducedMotion, smallOrTouch } from '../shell/env';
 import './components.css';
 
 type Props = {
@@ -29,7 +30,7 @@ export function InkFigure({ src, width, height, alt, caption, tilt = false, clas
     const wrap = wrapRef.current;
     const img = imgRef.current;
     const disp = dispRef.current;
-    if (!wrap || !img || calm()) return;
+    if (!wrap || !img || reducedMotion()) return;
     const AT = 'at 35% 45%';
     img.style.clipPath = `circle(0% ${AT})`;
     let stopClip = () => {};
@@ -66,7 +67,7 @@ export function InkFigure({ src, width, height, alt, caption, tilt = false, clas
   // tilt: the photo turns towards the mouse, eased once per frame; a light follows the cursor
   useEffect(() => {
     const tl = wrapRef.current;
-    if (!tilt || !tl || calm() || touchTier()) return;
+    if (!tilt || !tl || reducedMotion() || smallOrTouch()) return;
     let tx = 0,
       ty = 0,
       rx = 0,

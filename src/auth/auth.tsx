@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { api, type User } from './api';
 import { AuthContext, type Status } from './auth-context';
+import { store } from '../shell/env';
 
 /* Who is signed in, for the menu and the account pages. The server decides every time (the collection and its photos
    ask for a valid JWT); this state only shapes the interface. A visitor who never signed in on this device makes no
@@ -8,21 +9,8 @@ import { AuthContext, type Status } from './auth-context';
    which keeps the free host's daily hit limit for real use. */
 
 const HINT = 'rt_auth';
-const hint = (on: boolean) => {
-  try {
-    if (on) localStorage.setItem(HINT, '1');
-    else localStorage.removeItem(HINT);
-  } catch {
-    /* private mode */
-  }
-};
-const hinted = () => {
-  try {
-    return localStorage.getItem(HINT) === '1';
-  } catch {
-    return false;
-  }
-};
+const hint = (on: boolean) => (on ? store.set(HINT, '1') : store.remove(HINT));
+const hinted = () => store.get(HINT) === '1';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);

@@ -4,7 +4,8 @@ import { useReveal } from '../motion/use-reveal';
 import { ExternalLink } from '../shell/external-link';
 import { VideoFacade } from '../components/video-facade';
 import { StageLight } from '../components/stage-light';
-import { calm, onScrollFrame } from '../components/motion-kit';
+import { onScrollFrame } from '../components/motion-kit';
+import { reducedMotion } from '../shell/env';
 import { VIDEOS } from '../components/links';
 import { fontsReady } from '../shell/env';
 import './pages.css';
@@ -94,7 +95,7 @@ export function MusicPage() {
     const p = root.current;
     if (!p) return;
     const rows = [...p.querySelectorAll<HTMLElement>('.mu-row')];
-    const drift = !calm();
+    const drift = !reducedMotion();
     type Box = { el: HTMLElement; row: number; x: number; y: number; w: number; h: number; lit: boolean };
     let rowY: number[] = [];
     let rowH: number[] = [];

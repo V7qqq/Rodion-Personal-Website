@@ -5,11 +5,11 @@ import { gsap } from 'gsap';
 import { LANGS, pageOf } from '../i18n/languages';
 import { NavContext } from './nav-context';
 import { THEME } from './theme';
-import { reducedMotion } from './env';
-import { blobPath, BUILD, KIND_OF, resetCurtain, TILE_MAX, warmDisc } from './transitions';
+import { reducedMotion, whenIdle } from './env';
+import { BAND_PATH, blobPath, BUILD, KIND_OF, resetCurtain, TILE_MAX, warmDisc } from './transitions';
+import { useRGeom } from './r-shape';
 
 const BLOBS = [1.3, 4.1, 2.6].map(blobPath);
-import { useRGeom } from './r-shape';
 
 /* Page transitions ("curtain"): the screen is covered in the colour of the next page with its title, the page is
    swapped while it is covered, then it is uncovered. Each destination has its own way of doing it (transitions.ts):
@@ -143,14 +143,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   useEffect(() => {
     const cur = curtain.current;
     if (!cur || reducedMotion()) return;
-    const warm = () => warmDisc(cur, THEME.music.deep);
-    // not in old Safari
-    if (typeof window.requestIdleCallback === 'function') {
-      const id = window.requestIdleCallback(warm, { timeout: 4000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = window.setTimeout(warm, 2500);
-    return () => clearTimeout(id);
+    return whenIdle(() => warmDisc(cur, THEME.music.deep));
   }, []);
 
   useEffect(
@@ -237,7 +230,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
           {[0, 1, 2].map((i) => (
             <div key={i} className={`bd bd${i}`}>
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-                <path d="M0 6Q12.5 0 25 6T50 6T75 6T100 6V94Q87.5 100 75 94T50 94T25 94T0 94Z" />
+                <path d={BAND_PATH} />
               </svg>
             </div>
           ))}

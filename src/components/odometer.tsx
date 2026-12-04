@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { calm, whenVisible } from './motion-kit';
+import { whenVisible } from './motion-kit';
+import { reducedMotion } from '../shell/env';
 import './components.css';
 
 const DIGITS = Array.from({ length: 20 }, (_, i) => <span key={i}>{i % 10}</span>);
@@ -11,7 +12,7 @@ export function Odometer({ value }: { value: string }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || calm()) return;
+    if (!el || reducedMotion()) return;
     const cols = [...el.querySelectorAll<HTMLElement>('.col')];
     cols.forEach((c) => {
       c.style.transition = 'none';

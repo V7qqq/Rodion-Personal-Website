@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from './use-reduced-motion';
+import { reducedMotion } from '../shell/env';
 
 /* Letter scramble from the draft: each unresolved letter is replaced by a random letter of the same alphabet and
    case, so the line keeps its width; spaces and punctuation stay put; letters change ~16 times a second and settle
@@ -10,7 +10,7 @@ const GLY = {
   Я: 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЫЭЮЯӘҒҚҢӨҰҮІ',
   d: '0123456789',
 };
-export const glyphSet = (c: string): string | null =>
+const glyphSet = (c: string): string | null =>
   /[a-zà-ÿñ]/.test(c)
     ? GLY.a
     : /[A-ZÀ-ÝÑ]/.test(c)
@@ -29,7 +29,7 @@ export function scramble(el: HTMLElement | null, to: string, dur = 700): void {
   if (!el) return;
   const prev = running.get(el);
   if (prev) cancelAnimationFrame(prev);
-  if (prefersReducedMotion()) {
+  if (reducedMotion()) {
     el.textContent = to;
     return;
   }

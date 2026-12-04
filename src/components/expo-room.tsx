@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { calm, clamp, onScrollFrame, touchTier } from './motion-kit';
+import { clamp, onScrollFrame } from './motion-kit';
+import { reducedMotion, smallOrTouch } from '../shell/env';
 import { fontsReady } from '../shell/env';
 import './expo-room.css';
 
@@ -33,7 +34,7 @@ export function ExpoRoom({ title, children, left, right, hint, className }: Prop
     if (!el || !rm) return;
     const belts = ['.ex-ceil', '.ex-wall', '.ex-floor'].map((s) => rm.querySelector<HTMLElement>(`${s} .ex-belt`));
     const [ceil, wall] = [rm.querySelector<HTMLElement>('.ex-ceil'), rm.querySelector<HTMLElement>('.ex-wall')];
-    const still = calm();
+    const still = reducedMotion();
     const hintEl = rm.querySelector<HTMLElement>('.ex-hint');
     let shown = true;
     // the strip unrolled: ceiling 0…D (front to back), wall D…D+H, floor D+H…2D+H (back to front)
@@ -100,7 +101,7 @@ export function ExpoRoom({ title, children, left, right, hint, className }: Prop
       ty = (e.clientY / window.innerHeight - 0.5) * -10;
       if (!lean) lean = requestAnimationFrame(step);
     };
-    if (!still && !touchTier()) window.addEventListener('pointermove', move, { passive: true });
+    if (!still && !smallOrTouch()) window.addEventListener('pointermove', move, { passive: true });
 
     return () => {
       stop();

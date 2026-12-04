@@ -6,7 +6,8 @@ import { useReveal } from '../motion/use-reveal';
 import { ExternalLink } from '../shell/external-link';
 import { RevealTitle } from '../components/reveal-title';
 import { EmailReveal } from '../components/email-reveal';
-import { calm, onScrollFrame, whenShown } from '../components/motion-kit';
+import { onScrollFrame, whenShown } from '../components/motion-kit';
+import { reducedMotion } from '../shell/env';
 import { GITHUB, PREPLY_URL } from '../components/links';
 import './pages.css';
 import './contact.css';
@@ -90,7 +91,7 @@ export function ContactPage() {
   useEffect(() => {
     const b = big.current;
     const sm = small.current;
-    if (!b || !sm || calm()) return;
+    if (!b || !sm || reducedMotion()) return;
     const wraps = [b.parentElement, sm.parentElement].filter((e): e is HTMLElement => !!e);
     let angle = 0;
     let boost = 0;

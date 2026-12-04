@@ -9,7 +9,7 @@ import { Footer } from './footer';
 import { PageTransition } from './page-transition';
 import { ShellDefs } from './r-mark';
 import { ensureRShape } from './r-shape';
-import { reducedMotion } from './env';
+import { reducedMotion, store } from './env';
 import './shell.css';
 
 /** /:lang/* — validates the language, keeps i18next, <html lang>, the title, the description and the saved choice
@@ -38,11 +38,7 @@ export function LanguageLayout() {
   useEffect(() => {
     if (!ok) return;
     document.documentElement.lang = lang;
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* private mode: the choice is just not remembered */
-    }
+    store.set(STORAGE_KEY, lang);
   }, [ok, lang]);
 
   useEffect(() => {

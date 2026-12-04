@@ -8,6 +8,7 @@ import { AppLink } from './app-link';
 import { THEME } from './theme';
 import { useAuth } from '../auth/auth-context';
 import { reducedMotion, smallOrTouch } from './env';
+import { BAND_OFF, BAND_PATH } from './transitions';
 
 /* Full-screen menu. Opening (after Les Arbres Fruitiers, chosen by Rodion, DEC-44): wide bands with wavy ends in the
    four colours of the R sweep down across the screen from the corner of the Menu button, one after another, and the
@@ -30,10 +31,6 @@ const PREV: Record<Page, string[]> = {
 };
 let warmed = false; // the photos load once, on the first open, so the cycle does not flash
 
-/** Where a band waits: above the screen (-88), covering it (0). Same shape and size as the bands of the page
- *  transition (125 × 160 vmax, waves 12 % deep at both ends): see .mbands in shell.css. */
-const BAND_OFF = 88;
-const BAND_PATH = 'M0 6Q12.5 0 25 6T50 6T75 6T100 6V94Q87.5 100 75 94T50 94T25 94T0 94Z';
 /** A loop drawn by hand round a word: it starts on the left, goes round and overshoots a little. */
 const LOOP_PATH = 'M24 44C10 26 52 7 108 6c52-1 90 12 86 30-4 17-50 22-94 21C52 56 6 48 8 31 10 18 38 9 76 8';
 

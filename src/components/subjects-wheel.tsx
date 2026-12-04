@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { RevealTitle } from './reveal-title';
-import { calm, clamp, onScrollFrame, store } from './motion-kit';
+import { clamp, onScrollFrame } from './motion-kit';
+import { reducedMotion, store } from '../shell/env';
 import './components.css';
 
 export type Semester = { id: string; label: string; now: boolean; subjects: { id: string; name: string }[] };
@@ -22,7 +23,7 @@ export function SubjectsWheel({ title, semesters, labels }: Props) {
   const [mode, setMode] = useState<Mode>(() => {
     const saved = store.get(KEY);
     if (saved === 'wheel' || saved === 'grid') return saved;
-    return calm() ? 'grid' : 'wheel';
+    return reducedMotion() ? 'grid' : 'wheel';
   });
   const wrapRef = useRef<HTMLDivElement>(null);
   const items = semesters.flatMap((s) =>

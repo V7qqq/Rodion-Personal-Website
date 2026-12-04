@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { calm, clamp, onScrollFrame } from './motion-kit';
+import { clamp, onScrollFrame } from './motion-kit';
+import { reducedMotion } from '../shell/env';
 import './components.css';
 
 /** The big KBTU outline that fills with blue as you scroll past it (decorative, aria-hidden).
@@ -12,7 +13,7 @@ export function KbtuFill({ word }: { word: string }) {
     const box = ref.current;
     const fill = fillRef.current;
     if (!box || !fill) return;
-    if (calm()) {
+    if (reducedMotion()) {
       fill.style.clipPath = 'none';
       return;
     }

@@ -1,15 +1,5 @@
-import { isSmallOrTouch, prefersReducedMotion } from '../motion/use-reduced-motion';
-
-/* Small helpers shared by the inner-page effects (ported from docs/design/prototype/draft-1.html).
-   Every check is guarded: without matchMedia (old browsers, jsdom in unit tests) the calm tier is used,
-   so nothing crashes and no content waits for an animation that cannot run. */
-const canMatch = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function';
-
-/** Reduced motion (OS setting or ?motion=reduce), or no way to ask. */
-export const calm = (): boolean => !canMatch() || prefersReducedMotion();
-
-/** Phones and touch screens: no cursor-driven effects (tilt, spotlight). */
-export const touchTier = (): boolean => !canMatch() || isSmallOrTouch();
+/* Small helpers shared by the inner-page effects (ported from docs/design/prototype/draft-1.html). The motion and
+   device checks live in shell/env.ts. */
 
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -83,18 +73,7 @@ export function whenShown(el: Element, fn: () => void): () => void {
   };
 }
 
-/** Calls fn(true/false) whenever el enters or leaves the screen. Returns the cleanup. */
-export function watchVisible(el: Element, fn: (visible: boolean) => void): () => void {
-  if (!('IntersectionObserver' in window)) {
-    fn(true);
-    return () => {};
-  }
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => fn(e.isIntersecting)));
-  io.observe(el);
-  return () => io.disconnect();
-}
-
-export type Ease = (t: number) => number;
+type Ease = (t: number) => number;
 export const easeOut2: Ease = (t) => 1 - (1 - t) ** 2;
 export const easeInOut3: Ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
@@ -111,21 +90,3 @@ export function tween(ms: number, ease: Ease, update: (v: number) => void, done?
   id = requestAnimationFrame(step);
   return () => cancelAnimationFrame(id);
 }
-
-/** localStorage that never throws (private mode, blocked storage). */
-export const store = {
-  get(key: string): string | null {
-    try {
-      return window.localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  },
-  set(key: string, value: string) {
-    try {
-      window.localStorage.setItem(key, value);
-    } catch {
-      /* the choice is just not remembered */
-    }
-  },
-};

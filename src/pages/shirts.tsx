@@ -7,7 +7,7 @@ import { api, ApiError, type ErrorCode, type Shirt } from '../auth/api';
 import { useAuth } from '../auth/auth-context';
 import { useReveal } from '../motion/use-reveal';
 import { RevealTitle } from '../components/reveal-title';
-import { reducedMotion, smallOrTouch } from '../shell/env';
+import { reducedMotion, smallOrTouch, store } from '../shell/env';
 import './pages.css';
 import './auth.css';
 import './shirts.css';
@@ -96,13 +96,7 @@ function Vault({ items, onOpen }: { items: Shirt[]; onOpen: (i: number) => void 
   const cam = useRef<HTMLDivElement>(null);
   const floor = useRef<HTMLDivElement>(null);
   const geo = useRef<Geo | null>(null);
-  const [view, setView] = useState<View>(() => {
-    try {
-      return localStorage.getItem(VIEW_KEY) === 'grid' ? 'grid' : 'room';
-    } catch {
-      return 'room';
-    }
-  });
+  const [view, setView] = useState<View>(() => (store.get(VIEW_KEY) === 'grid' ? 'grid' : 'room'));
   const shown = useRef<View>(view); // the layout the shirts are in now (or flying to)
   const entered = useRef(false);
   const n = items.length;
@@ -202,11 +196,7 @@ function Vault({ items, onOpen }: { items: Shirt[]; onOpen: (i: number) => void 
   const switchTo = (v: View) => {
     if (v === view) return;
     setView(v);
-    try {
-      localStorage.setItem(VIEW_KEY, v);
-    } catch {
-      /* private mode: the choice is just not remembered */
-    }
+    store.set(VIEW_KEY, v);
     const s = stage.current;
     const g = geo.current;
     shown.current = v;

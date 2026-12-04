@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { calm, onScrollFrame } from './motion-kit';
+import { onScrollFrame } from './motion-kit';
+import { reducedMotion } from '../shell/env';
 import './components.css';
 
 /** Big statements whose words stay dim until they cross the reading line at 60 % of the screen (Future).
@@ -12,7 +13,7 @@ export function ReadingLines({ statements }: { statements: string[] }) {
     const box = ref.current;
     if (!box) return;
     const words = [...box.querySelectorAll<HTMLElement>('.w')];
-    if (calm()) {
+    if (reducedMotion()) {
       words.forEach((w) => w.classList.add('lit'));
       return;
     }
