@@ -375,6 +375,11 @@
     "already": "Has iniciado sesión como {{name}}.",
     "toCollection": "Abrir la colección",
     "as": "Sesión de {{name}}",
+    "pass": {
+      "label": "Pase de acceso",
+      "guest": "invitado",
+      "granted": "Acceso concedido"
+    },
     "dataNote": "Solo guardamos tu nombre de usuario y un hash de la contraseña: ni correo ni teléfono. Puedes borrar la cuenta cuando quieras en la página de la colección.",
     "deleted": "Tu cuenta ha sido borrada.",
     "errors": {
@@ -394,10 +399,15 @@
   },
   "shirts": {
     "title": "Mi colección\nde camisetas",
-    "lede": "Solo para quien ha iniciado sesión. Recorre la barra y abre cualquier camiseta en grande.",
+    "lede": "Solo para quien ha iniciado sesión. Recorre la sala o pon las camisetas en cuadrícula y abre cualquiera en grande.",
     "loading": "Cargando la colección…",
-    "empty": "Por ahora las perchas están vacías: las fotos llegarán pronto.",
-    "railLabel": "Camisetas en la barra",
+    "empty": "Por ahora la sala está vacía: las fotos llegarán pronto.",
+    "listLabel": "Camisetas de la colección",
+    "view": {
+      "label": "Vista",
+      "room": "Sala",
+      "grid": "Cuadrícula"
+    },
     "item": "Camiseta {{n}} de {{total}}",
     "open": "Abrir: {{name}}",
     "prev": "Anterior",

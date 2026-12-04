@@ -1,11 +1,7 @@
-/* "My T-shirt collection" (DEC-41): a clothes rail. One steel rod runs across the page; each shirt hangs from a
-   wire hanger whose hook sits on the rod, and swings round that hook (transform-origin at the hook). Desktop: the
-   rail is pinned (position: sticky) and slid sideways by the page scroll. Phones and reduced motion: a row you
-   swipe, snapping to each shirt. Photos keep their own proportions (--ar = width / height). */
-.shirts {
-  --tee-h: min(58vh, 36rem);
-  --rod: 5rem; /* height of a hanger; the rod runs through the top of its hook */
-}
+/* "My T-shirt collection" (DEC-41, DEC-42): a room and a grid, after Gucci Vault's room-to-grid switch. The room is a
+   3D stage (perspective on .vstage, preserve-3d down to every card) with a lit grid floor going into the distance;
+   the grid is the same cards laid flat in a row with names. Positions come from shirts.tsx (GSAP transforms); here
+   only sizes, looks and the small motions (drift, lift, hover). */
 .shirts-head .lede {
   margin-bottom: 4vh;
   color: var(--mist);
@@ -18,133 +14,226 @@
   font-size: 1.15rem;
 }
 
-/* ---------- the rail ---------- */
-.rail {
+/* ---------- the room and the grid ---------- */
+.vault {
   position: relative;
 }
-.rail-stick {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-.rail-stick::-webkit-scrollbar {
-  display: none;
-}
-.rail.pinned .rail-stick {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+.vstage {
+  position: relative;
+  height: 80vh; /* until shirts.tsx has measured */
   overflow: hidden;
-  display: flex;
-  align-items: center;
+  perspective: 1400px;
 }
-.rail-track {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(1.5rem, 4vw, 4.5rem);
-  width: max-content;
-  margin: 0;
-  padding: 0 var(--pad) 3rem;
-  list-style: none;
-  will-change: transform;
-}
-/* the rod: brushed steel, a little longer than the row of shirts */
-.rail-track::before {
+/* the light of the room: a warm glow where the floor meets the dark */
+.vstage::before {
   content: '';
   position: absolute;
-  left: calc(var(--pad) / 2);
-  right: calc(var(--pad) / 2);
-  top: calc(var(--rod) * 0.06);
-  height: 0.375rem;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #f4f2fa 0%, #9fa3b8 45%, #4c4f63 100%);
-  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.5);
+  inset: 0;
+  background:
+    radial-gradient(70% 38% at 50% calc(var(--rh, 80vh) * 0.5), rgba(255, 106, 85, 0.2), transparent 70%),
+    radial-gradient(40% 20% at 50% calc(var(--rh, 80vh) * 0.5), rgba(255, 170, 140, 0.12), transparent 70%);
+  transition: opacity 0.9s ease;
+  pointer-events: none;
 }
-.hang {
-  position: relative;
-  flex: none;
-  scroll-snap-align: center;
-  width: calc(var(--tee-h) * var(--ar, 0.75));
-  min-width: 10rem;
+.is-grid .vstage::before {
+  opacity: 0;
 }
-.hang.empty {
-  width: 11rem;
-  min-width: 0;
+.vcam,
+.vlist {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
 }
-.hang-btn {
+/* the floor: a lit grid lying flat (rotated 90° round the line where it meets the back of the room), fading out into
+   the distance and to the sides */
+.vfloor {
+  position: absolute;
+  left: -150%;
+  width: 400%;
+  top: calc(var(--rh, 80vh) * 0.8 - 3000px);
+  height: 3900px;
+  transform-origin: 50% 3000px;
+  transform: rotateX(90deg);
+  background-image:
+    linear-gradient(rgba(255, 120, 100, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 120, 100, 0.5) 1px, transparent 1px);
+  background-size: 110px 110px;
+  background-position: 50% 3000px;
+  -webkit-mask-image: radial-gradient(22% 62% at 50% 77%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(22% 62% at 50% 77%, #000 25%, transparent 100%);
+  pointer-events: none;
+}
+
+.vcard {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw, 14rem);
+  height: var(--ch, 18.5rem);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.vbtn {
   display: block;
   width: 100%;
+  height: 100%;
+  padding: 0;
   text-align: left;
+  transform-style: preserve-3d;
 }
-.hang-btn:focus-visible {
+.vbtn:focus-visible {
   outline: none;
 }
-.hang-btn:focus-visible .tee {
+.vbob,
+.vlift {
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+/* in the room the shirts drift a little, each at its own moment */
+.is-room .vbob {
+  animation: vdrift 7s ease-in-out infinite;
+}
+@keyframes vdrift {
+  0%,
+  100% {
+    transform: translate3d(0, -0.5rem, 0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translate3d(0, 0.5rem, 0) rotate(0.6deg);
+  }
+}
+.vlift {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* the shirt under the pointer (or keyboard focus) comes towards you */
+.is-room .vbtn:hover .vlift,
+.is-room .vbtn:focus-visible .vlift {
+  transform: translate3d(0, -1rem, 9rem);
+}
+.vimg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: #12152a;
+  box-shadow: 0 2.5rem 4rem -1.5rem rgba(0, 0, 0, 0.8);
+}
+.vbtn:focus-visible .vimg {
   outline: 2px solid var(--accent);
   outline-offset: 0.375rem;
 }
-.swing {
-  display: block;
-  transform-origin: 50% calc(var(--rod) * 0.1);
-}
-.hanger {
-  display: block;
-  height: var(--rod);
-}
-.hanger svg {
-  display: block;
-  overflow: visible;
-  fill: none;
-  stroke: #c9ccd9;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.hook {
-  width: 1.6rem;
-  height: calc(var(--rod) * 0.44);
-  margin: 0 auto;
-}
-.shoulders {
-  width: 90%;
-  height: calc(var(--rod) * 0.56);
-  margin: -1px auto 0;
-}
-.hang.empty .hanger svg {
-  stroke: rgba(201, 204, 217, 0.55);
-}
-.tee {
-  display: block;
-  overflow: hidden;
-  border-radius: 0.5rem 0.5rem 0.25rem 0.25rem;
-  aspect-ratio: var(--ar, 0.75);
-  background: #12152a;
-  box-shadow: 0 1.75rem 3rem -1rem rgba(0, 0, 0, 0.7);
-}
-.tee img {
+.vimg img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.hang-btn:hover .tee img {
-  transform: scale(1.04);
+.is-grid .vbtn:hover .vimg img {
+  transform: scale(1.05);
 }
-.hang-cap {
+/* the haze of the room: far shirts are darker */
+.vhaze {
+  position: absolute;
+  inset: 0;
+  background: #070816;
+  opacity: 0;
+  pointer-events: none;
+}
+.vcap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
   display: flex;
   gap: 0.75rem;
   align-items: baseline;
-  margin: 1.1rem 0 0;
-  font-size: 1rem;
+  padding-top: 0.9rem;
   color: var(--mist);
+  font-size: 1rem;
+  line-height: 1.3;
+  opacity: 0;
 }
-.hang-cap b {
+.vcap b {
+  flex: none;
   font: 600 1.6rem/1 var(--display);
   color: var(--accent);
+}
+
+/* the switch: stays at the bottom of the screen while the collection is on it */
+.vswitch {
+  position: sticky;
+  bottom: 1.5rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: max-content;
+  margin: -4.75rem auto 0;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(8, 10, 24, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.vswitch button {
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  font: 500 1.05rem/1 var(--display);
+  letter-spacing: 0.06em;
+  color: var(--mist);
+  transition: color 0.3s ease;
+}
+.vswitch button:hover,
+.vswitch button[aria-pressed='true'] {
+  color: var(--moon);
+}
+.vswitch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.vdot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0.75rem var(--accent);
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transform: translateX(-0.4rem);
+}
+.is-grid .vdot {
+  transform: translateX(0.4rem);
+}
+.vault + .shirts-status {
+  padding-top: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .vcap {
+    font-size: 0.9rem;
+    gap: 0.5rem;
+  }
+  .vcap b {
+    font-size: 1.2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-room .vbob {
+    animation: none;
+  }
+  .vlift,
+  .vimg img,
+  .vdot {
+    transition: none;
+  }
 }
 
 /* ---------- the photo large ---------- */
@@ -230,16 +319,4 @@
 }
 .abtn.danger {
   background: #ff8a7a;
-}
-
-@media (max-width: 767px), (pointer: coarse) {
-  .shirts {
-    --tee-h: min(52vh, 26rem);
-    --rod: 3.5rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tee img {
-    transition: none;
-  }
 }

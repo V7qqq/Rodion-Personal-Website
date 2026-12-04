@@ -40,9 +40,16 @@ test('AC-19: sign up with the form, land on the collection, see the shirts', asy
   await expect(shirts.first()).toHaveAccessibleName('Open: Test shirt one');
   await expect(page.getByText(`You are signed in as ${name}.`)).toBeVisible();
   // the photo really comes from the API, for this session only
-  const src = await page.locator('.tee img').first().getAttribute('src');
+  const src = await page.locator('.vcard img').first().getAttribute('src');
   expect(src).toMatch(/^\/api\/shirt-photo\.php\?f=test-1\.webp/);
-  await expect.poll(() => page.locator('.tee img').first().evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(600);
+  await expect
+    .poll(() =>
+      page
+        .locator('.vcard img')
+        .first()
+        .evaluate((i: HTMLImageElement) => i.naturalWidth),
+    )
+    .toBe(600);
 });
 
 test('AC-20: the form explains what is wrong, in the language of the page', async ({ page }) => {
@@ -115,21 +122,32 @@ for (const p of ['login', 'register', 'shirts'])
     expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });
 
-test('the rail: on a desktop the page scroll slides it sideways and the shirts swing', async ({ page, browserName }, info) => {
-  test.skip(info.project.name === 'mobile', 'phones swipe the rail instead');
-  test.skip(browserName !== 'chromium', 'one engine is enough for the motion check');
+test('the room and the grid: the switch flies the shirts into a row and back (DEC-42)', async ({ page }, info) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await signUpByApi(page);
   await open(page, '/en/shirts', { motion: true });
-  const track = page.locator('.rail-track');
-  await expect(page.locator('.rail.pinned')).toHaveCount(1);
-  const before = await track.evaluate((t) => new DOMMatrix(getComputedStyle(t).transform).m41);
-  await page.mouse.wheel(0, 1600);
-  await page.waitForTimeout(150);
-  const swing = await page.locator('.swing').first().evaluate((e) => e.style.transform);
-  await page.waitForTimeout(700);
-  const after = await track.evaluate((t) => new DOMMatrix(getComputedStyle(t).transform).m41);
-  expect(after).toBeLessThan(before - 50);
-  expect(swing).toMatch(/rotate/);
-  await page.screenshot({ path: info.outputPath('rail.png') });
+  const room = page.getByRole('button', { name: 'Room' });
+  const grid = page.getByRole('button', { name: 'Grid' });
+  await expect(room).toHaveAttribute('aria-pressed', 'true');
+  const cards = page.locator('.vcard');
+  await expect(cards).toHaveCount(4);
+  // in the room the shirts hang at different depths
+  const depth = () => cards.evaluateAll((l) => l.map((c) => new DOMMatrix(getComputedStyle(c).transform).m43));
+  await expect.poll(async () => new Set((await depth()).map(Math.round)).size).toBeGreaterThan(2);
+  await grid.click();
+  await expect(grid).toHaveAttribute('aria-pressed', 'true');
+  // in the grid they lie flat, side by side, at one height, with their names
+  await expect.poll(async () => (await depth()).every((z) => Math.abs(z) < 0.5), { timeout: 5000 }).toBe(true);
+  const ys = await cards.evaluateAll((l) => l.map((c) => Math.round(c.getBoundingClientRect().top)));
+  expect(new Set(ys).size).toBe(1);
+  await expect(page.locator('.vcap').first()).toHaveCSS('opacity', '1');
+  await page.screenshot({ path: info.outputPath('grid.png') });
+  // the choice is remembered, and the shirts still open from the grid
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'true');
+  // (after the shirts have come out of the depth of the room)
+  await expect.poll(async () => (await depth()).every((z) => Math.abs(z) < 0.5), { timeout: 5000 }).toBe(true);
+  await expect(cards.first()).toHaveCSS('opacity', '1');
+  await page.getByRole('button', { name: 'Open: Test shirt one' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
 });

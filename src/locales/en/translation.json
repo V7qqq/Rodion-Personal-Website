@@ -375,6 +375,11 @@
     "already": "You are signed in as {{name}}.",
     "toCollection": "Open the collection",
     "as": "Signed in as {{name}}",
+    "pass": {
+      "label": "Access pass",
+      "guest": "guest",
+      "granted": "Access granted"
+    },
     "dataNote": "We keep only your user name and a hash of the password: no email, no phone. You can delete the account at any time on the collection page.",
     "deleted": "Your account has been deleted.",
     "errors": {
@@ -394,10 +399,15 @@
   },
   "shirts": {
     "title": "My T-shirt\ncollection",
-    "lede": "Only for signed-in visitors. Move along the rail and open any shirt to see it large.",
+    "lede": "Only for signed-in visitors. Walk round the room or line the shirts up in a grid, and open any of them to see it large.",
     "loading": "Loading the collection…",
-    "empty": "The hangers are empty for now: the photos are coming soon.",
-    "railLabel": "T-shirts on the rail",
+    "empty": "The room is empty for now: the photos are coming soon.",
+    "listLabel": "T-shirts in the collection",
+    "view": {
+      "label": "View",
+      "room": "Room",
+      "grid": "Grid"
+    },
     "item": "T-shirt {{n}} of {{total}}",
     "open": "Open: {{name}}",
     "prev": "Previous",

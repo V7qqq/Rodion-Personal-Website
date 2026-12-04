@@ -1,16 +1,7 @@
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type PointerEvent,
-  type UIEvent,
-} from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { gsap } from 'gsap';
 import { DEFAULT_LANG, isLang } from '../i18n/languages';
 import { api, ApiError, type ErrorCode, type Shirt } from '../auth/api';
 import { useAuth } from '../auth/auth-context';
@@ -21,207 +12,301 @@ import './pages.css';
 import './auth.css';
 import './shirts.css';
 
-/* "My T-shirt collection" (FR-19, DEC-41), only for signed-in visitors: the server hands out the list and every photo
-   only with a valid JWT, so nothing of it is in the build or in git. The idea is a clothes rail: the shirts hang on
-   hangers from one rod; on a desktop the page scroll slides the rail sideways and the shirts swing with the push
-   (a small spring per hanger), a pointer brushing past sets one swinging. On phones the rail is swiped. A click opens
-   the photo large. Transform only; reduced motion: nothing swings, the rail is a plain row. */
+/* "My T-shirt collection" (FR-19, DEC-41, DEC-42), only for signed-in visitors: the server hands out the list and
+   every photo only with a valid JWT, so nothing of it is in the build or in git.
+   Two ways to look at it (after Gucci Vault's room-to-grid switch, chosen by Rodion):
+   - the room: the shirts hang in the air at different depths over a lit grid floor; the room turns a little after
+     the cursor and the shirts drift; the nearest one comes forward under the pointer or keyboard focus;
+   - the grid: the same shirts fly into a tidy row with their names under them.
+   The switch at the bottom flies every shirt from one place to the other (one GSAP timeline; transform and opacity
+   only). Both layouts are computed here in pixels, so a resize simply puts everything where it belongs. Reduced
+   motion: no drift, no turning, the switch is instant. The shirts are buttons in the same order in both views. */
 
-const HANGERS_WHEN_EMPTY = 5;
+type View = 'room' | 'grid';
+type Pose = { x: number; y: number; z: number; rotationY: number; rotation: number; scale: number };
+const VIEW_KEY = 'rt_shirts_view';
+const ASPECT = 4 / 3; // photo height / width; the photos are cropped to 3:4 (object-fit covers others)
 
-/** A wire hanger: the hook keeps its shape, the shoulders stretch to the width of the shirt. */
-function Hanger() {
-  return (
-    <span className="hanger" aria-hidden="true">
-      <svg className="hook" viewBox="0 0 20 30" focusable="false">
-        <path d="M10 30V22c0-5 7-6 7-12a7 7 0 0 0-14 0" />
-      </svg>
-      <svg className="shoulders" viewBox="0 0 120 34" preserveAspectRatio="none" focusable="false">
-        <path d="M60 2 7 27q-5 3 0 5h106q5-2 0-5Z" vectorEffect="non-scaling-stroke" />
-      </svg>
-    </span>
-  );
+/* Where the shirts hang in the room: x and y from the middle (share of the width / height), depth in px, turn. The
+   list repeats deeper for larger collections. */
+const SLOTS = [
+  { x: -0.31, y: 0.06, z: -100, ry: 18, rz: -2.5 },
+  { x: 0, y: 0.1, z: 120, ry: -4, rz: 1.5 },
+  { x: 0.32, y: 0.04, z: -260, ry: -18, rz: 3 },
+  { x: -0.26, y: -0.2, z: -1000, ry: 10, rz: -1 },
+  { x: 0.29, y: -0.22, z: -1400, ry: -12, rz: 2 },
+  { x: -0.02, y: -0.3, z: -1900, ry: 0, rz: -1 },
+  { x: -0.5, y: -0.12, z: -1600, ry: 24, rz: 1 },
+  { x: 0.52, y: -0.1, z: -1100, ry: -24, rz: -2 },
+];
+
+type Geo = { w: number; roomH: number; gridH: number; cw: number; ch: number; room: Pose[]; grid: Pose[] };
+
+function measure(w: number, n: number): Geo {
+  const vh = window.innerHeight;
+  const narrow = w < 700;
+  const pad = Math.min(56, Math.max(20, w * 0.04)); // the page's --pad
+  const cols = Math.max(1, Math.min(n || 1, w >= 1100 ? 5 : w >= 640 ? 3 : 2));
+  const gap = narrow ? 14 : 24;
+  const cap = narrow ? 88 : 72; // room for the caption under a card
+  const cw = (w - pad * 2 - gap * (cols - 1)) / cols;
+  const ch = cw * ASPECT;
+  const rows = Math.ceil(n / cols);
+  const top = narrow ? 24 : 40;
+  const gridH = Math.max(top + rows * (ch + cap) + (rows - 1) * gap + 96, 360);
+  const grid = Array.from({ length: n }, (_, i) => ({
+    x: pad + (i % cols) * (cw + gap),
+    y: top + Math.floor(i / cols) * (ch + cap + gap),
+    z: 0,
+    rotationY: 0,
+    rotation: 0,
+    scale: 1,
+  }));
+
+  const roomH = Math.max(420, Math.min(vh * 0.86, 920));
+  const want = narrow ? Math.min(roomH * 0.3, w * 0.4 * ASPECT) : Math.min(roomH * 0.42, w * 0.22 * ASPECT);
+  const scale = want / ch;
+  const spread = narrow ? 1.05 : 1; // phones: a tall narrow room, so the shirts spread more up and down
+  const tall = narrow ? 1.7 : 1;
+  const room = Array.from({ length: n }, (_, i) => {
+    const s = SLOTS[i % SLOTS.length] ?? SLOTS[0]!;
+    const deeper = Math.floor(i / SLOTS.length) * 900;
+    return {
+      x: w / 2 + s.x * w * spread - cw / 2,
+      y: roomH * 0.45 + s.y * roomH * tall - ch / 2,
+      z: s.z - deeper,
+      rotationY: s.ry,
+      rotation: s.rz,
+      scale,
+    };
+  });
+  return { w, roomH, gridH, cw, ch, room, grid };
 }
 
-type Swinger = { a: number; v: number; el: HTMLElement };
+/** How dark the room's haze makes a shirt at this depth (0 near, ~0.6 far). */
+const haze = (z: number) => Math.max(0, Math.min(0.62, -z / 2600));
 
-/** The rail: pinned and moved by the page scroll on desktops, swiped on phones. */
-function Rail({ items, onOpen }: { items: Shirt[]; onOpen: (i: number) => void }) {
+function Vault({ items, onOpen }: { items: Shirt[]; onOpen: (i: number) => void }) {
   const { t, i18n } = useTranslation();
-  const wrap = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLUListElement>(null);
-  const [pinned, setPinned] = useState(false);
-  const springs = useRef<Swinger[]>([]);
-  const kick = useRef<(i: number, f: number) => void>(() => {});
-  const empty = items.length === 0;
-  const total = items.length;
-
-  // the springs: angle in degrees, one loop for all hangers, asleep when they hang still
-  useEffect(() => {
-    const t = track.current;
-    if (!t || reducedMotion()) return;
-    springs.current = [...t.querySelectorAll<HTMLElement>('.swing')].map((el) => ({ a: 0, v: 0, el }));
-    let raf = 0;
-    let last = 0;
-    const step = (now: number) => {
-      const dt = Math.min(0.033, (now - last) / 1000 || 0.016);
-      last = now;
-      let moving = false;
-      for (const s of springs.current) {
-        s.v += (-38 * s.a - 3.4 * s.v) * dt;
-        s.a = Math.max(-16, Math.min(16, s.a + s.v * dt));
-        if (Math.abs(s.a) > 0.03 || Math.abs(s.v) > 0.05) moving = true;
-        else s.a = s.v = 0;
-        s.el.style.transform = s.a ? `rotate(${s.a.toFixed(2)}deg)` : '';
-      }
-      raf = moving ? requestAnimationFrame(step) : 0;
-    };
-    const wake = () => {
-      if (!raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(step);
-      }
-    };
-    kick.current = (i, f) => {
-      const list = springs.current;
-      if (i < 0) list.forEach((s, k) => (s.v += f * (0.75 + 0.5 * ((k * 0.618) % 1))));
-      else if (list[i]) list[i].v += f;
-      wake();
-    };
-    return () => {
-      cancelAnimationFrame(raf);
-      kick.current = () => {};
-    };
-  }, [items]);
-
-  // desktop: the rail is pinned while the page scrolls past it, and the scroll moves it sideways
-  useEffect(() => {
-    const w = wrap.current;
-    const tr = track.current;
-    if (!w || !tr || empty || smallOrTouch() || reducedMotion()) {
-      setPinned(false);
-      return;
+  const stage = useRef<HTMLDivElement>(null);
+  const cam = useRef<HTMLDivElement>(null);
+  const floor = useRef<HTMLDivElement>(null);
+  const geo = useRef<Geo | null>(null);
+  const [view, setView] = useState<View>(() => {
+    try {
+      return localStorage.getItem(VIEW_KEY) === 'grid' ? 'grid' : 'room';
+    } catch {
+      return 'room';
     }
-    let span = 0;
-    let x = 0;
-    let raf = 0;
-    const measure = () => {
-      span = Math.max(0, tr.scrollWidth - window.innerWidth);
-      setPinned(span > 0);
-      w.style.height = span > 0 ? `${span + window.innerHeight}px` : '';
-      update();
+  });
+  const shown = useRef<View>(view); // the layout the shirts are in now (or flying to)
+  const entered = useRef(false);
+  const n = items.length;
+
+  const cards = () => [...(stage.current?.querySelectorAll<HTMLElement>('.vcard') ?? [])];
+
+  /** Put everything where `v` wants it, at once. */
+  const place = useCallback((v: View) => {
+    const s = stage.current;
+    const g = geo.current;
+    if (!s || !g) return;
+    s.style.height = `${v === 'room' ? g.roomH : g.gridH}px`;
+    s.style.setProperty('--cw', `${g.cw}px`);
+    s.style.setProperty('--ch', `${g.ch}px`);
+    s.style.setProperty('--rh', `${g.roomH}px`);
+    s.style.perspectiveOrigin = `50% ${g.roomH * 0.42}px`;
+    cards().forEach((c, i) => {
+      const p = (v === 'room' ? g.room : g.grid)[i];
+      if (!p) return;
+      gsap.set(c, p);
+      gsap.set(c.querySelector('.vhaze'), { opacity: v === 'room' ? haze(p.z) : 0 });
+      gsap.set(c.querySelector('.vcap'), { opacity: v === 'room' ? 0 : 1, y: 0 });
+    });
+    gsap.set(floor.current, { opacity: v === 'room' ? 1 : 0 });
+    if (v === 'grid') gsap.set(cam.current, { rotationY: 0, rotationX: 0 });
+  }, []);
+
+  // layout: now and on every resize
+  useLayoutEffect(() => {
+    const s = stage.current;
+    if (!s) return;
+    const fit = () => {
+      geo.current = measure(s.clientWidth, n);
+      place(shown.current);
     };
-    const update = () => {
-      raf = 0;
-      if (!span) {
-        tr.style.transform = '';
-        return;
-      }
-      const top = w.getBoundingClientRect().top;
-      const p = Math.max(0, Math.min(1, -top / span));
-      const nx = -p * span;
-      const dx = nx - x;
-      x = nx;
-      tr.style.transform = `translate3d(${nx.toFixed(1)}px,0,0)`;
-      if (Math.abs(dx) > 0.5) kick.current(-1, Math.max(-60, Math.min(60, dx * 1.6)));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    // keyboard: a focused shirt is scrolled into the middle of the screen
-    const onFocus = (e: FocusEvent) => {
-      const li = (e.target as HTMLElement).closest('li');
-      if (!li || !span) return;
-      const c = li.offsetLeft + li.offsetWidth / 2 - window.innerWidth / 2;
-      const p = Math.max(0, Math.min(1, c / span));
-      const railTop = w.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: railTop + p * span });
-    };
-    const ro = new ResizeObserver(measure);
-    ro.observe(tr);
-    window.addEventListener('resize', measure);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    tr.addEventListener('focusin', onFocus);
-    measure();
+    fit();
+    const ro = new ResizeObserver(() => {
+      if (geo.current && Math.abs(geo.current.w - s.clientWidth) < 1) return;
+      fit();
+    });
+    ro.observe(s);
+    window.addEventListener('resize', fit);
     return () => {
       ro.disconnect();
-      window.removeEventListener('resize', measure);
-      window.removeEventListener('scroll', onScroll);
-      tr.removeEventListener('focusin', onFocus);
-      cancelAnimationFrame(raf);
-      w.style.height = '';
-      tr.style.transform = '';
+      window.removeEventListener('resize', fit);
     };
-  }, [empty, items]);
+  }, [n, place]);
 
-  // phones: swiping the rail pushes the shirts too
-  const lastLeft = useRef(0);
-  const onNativeScroll = (e: UIEvent<HTMLDivElement>) => {
-    const l = e.currentTarget.scrollLeft;
-    const dx = lastLeft.current - l;
-    lastLeft.current = l;
-    if (Math.abs(dx) > 0.5) kick.current(-1, Math.max(-50, Math.min(50, dx * 1.2)));
-  };
+  // the first look: the shirts come out of the depth of the room, one after another
+  useEffect(() => {
+    const g = geo.current;
+    if (entered.current || !g || !n || reducedMotion()) return;
+    entered.current = true;
+    const list = cards();
+    const poses = shown.current === 'room' ? g.room : g.grid;
+    const tl = gsap.timeline({ delay: 0.25 });
+    list.forEach((c, i) => {
+      const p = poses[i];
+      if (!p) return;
+      tl.from(
+        c,
+        { z: p.z - 2200, y: p.y - 60, rotationY: p.rotationY * 3, opacity: 0, duration: 1.6, ease: 'expo.out' },
+        i * 0.11,
+      );
+    });
+    tl.from(floor.current, { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0);
+    return () => {
+      tl.progress(1).kill();
+    };
+  }, [n]);
 
-  const brush = (i: number) => (e: PointerEvent) => {
-    if (e.pointerType === 'mouse') kick.current(i, Math.max(-40, Math.min(40, e.movementX * 2.2)));
+  // the room turns a little after the cursor (desktops, room view)
+  useEffect(() => {
+    const s = stage.current;
+    const c = cam.current;
+    if (!s || !c || view !== 'room' || smallOrTouch() || reducedMotion()) return;
+    const ry = gsap.quickTo(c, 'rotationY', { duration: 1.4, ease: 'power3.out' });
+    const rx = gsap.quickTo(c, 'rotationX', { duration: 1.4, ease: 'power3.out' });
+    const move = (e: globalThis.PointerEvent) => {
+      const r = s.getBoundingClientRect();
+      ry(((e.clientX - r.left) / r.width - 0.5) * 9);
+      rx(-((e.clientY - r.top) / r.height - 0.5) * 4);
+    };
+    const leave = () => {
+      ry(0);
+      rx(0);
+    };
+    s.addEventListener('pointermove', move);
+    s.addEventListener('pointerleave', leave);
+    return () => {
+      s.removeEventListener('pointermove', move);
+      s.removeEventListener('pointerleave', leave);
+    };
+  }, [view]);
+
+  /** Room ⇄ grid: every shirt flies from one layout to the other. */
+  const switchTo = (v: View) => {
+    if (v === view) return;
+    setView(v);
+    try {
+      localStorage.setItem(VIEW_KEY, v);
+    } catch {
+      /* private mode: the choice is just not remembered */
+    }
+    const s = stage.current;
+    const g = geo.current;
+    shown.current = v;
+    if (!s || !g || reducedMotion()) {
+      place(v);
+      return;
+    }
+    gsap.killTweensOf([...cards(), floor.current, cam.current]);
+    const list = cards();
+    const toGrid = v === 'grid';
+    const to = toGrid ? g.grid : g.room;
+    const height = toGrid ? g.gridH : g.roomH;
+    const tl = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
+    // a taller stage first, a shorter one after the flight, so nothing jumps under the flying shirts
+    if (height > s.offsetHeight) s.style.height = `${height}px`;
+    tl.to(cam.current, { rotationY: 0, rotationX: 0, duration: 0.9, ease: 'power3.inOut' }, 0);
+    tl.to(
+      floor.current,
+      { opacity: toGrid ? 0 : 1, duration: toGrid ? 0.6 : 1.1, ease: 'power2.inOut' },
+      toGrid ? 0 : 0.3,
+    );
+    list.forEach((c, i) => {
+      const p = to[i];
+      if (!p) return;
+      const k = toGrid ? i : n - 1 - i;
+      const at = 0.05 + k * 0.06;
+      tl.to(c.querySelector('.vcap'), { opacity: 0, duration: 0.25, ease: 'power1.out' }, 0);
+      tl.to(c, { ...p, duration: 1.25 }, at);
+      // half way the shirt turns its back a little, like a card being dealt
+      tl.to(c.querySelector('.vimg'), { rotationX: toGrid ? -14 : 14, duration: 0.62, ease: 'sine.in' }, at);
+      tl.to(c.querySelector('.vimg'), { rotationX: 0, duration: 0.62, ease: 'sine.out' }, at + 0.62);
+      tl.to(c.querySelector('.vhaze'), { opacity: toGrid ? 0 : haze(p.z), duration: 1.1 }, at);
+      if (toGrid)
+        tl.fromTo(
+          c.querySelector('.vcap'),
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
+          at + 1.05,
+        );
+    });
+    tl.add(() => {
+      s.style.height = `${height}px`;
+    });
   };
 
   const lang = i18n.language;
-  const label = (s: Shirt, i: number) => s.title?.[lang] ?? s.title?.en ?? t('shirts.item', { n: i + 1, total });
+  const name = (s: Shirt, i: number) => s.title?.[lang] ?? s.title?.en ?? t('shirts.item', { n: i + 1, total: n });
 
   return (
-    <div className={`rail${pinned ? ' pinned' : ''}`} ref={wrap}>
-      <div className="rail-stick" onScroll={pinned ? undefined : onNativeScroll}>
-        <ul className="rail-track" ref={track} aria-label={t('shirts.railLabel')}>
-          {empty
-            ? Array.from({ length: HANGERS_WHEN_EMPTY }, (_, i) => (
-                <li key={i} className="hang empty" aria-hidden="true">
-                  <span className="swing">
-                    <Hanger />
-                  </span>
-                </li>
-              ))
-            : items.map((s, i) => {
-                const ratio = s.w && s.h ? Math.min(1.25, Math.max(0.6, s.w / s.h)) : 0.75;
-                return (
-                  <li key={s.src} className="hang" style={{ '--ar': ratio } as CSSProperties}>
-                    <button
-                      type="button"
-                      className="hang-btn"
-                      onClick={() => onOpen(i)}
-                      onPointerMove={brush(i)}
-                      aria-label={t('shirts.open', { name: label(s, i) })}
-                    >
-                      <span className="swing">
-                        <Hanger />
-                        <span className="tee">
-                          <img
-                            src={s.src}
-                            alt=""
-                            width={s.w ?? undefined}
-                            height={s.h ?? undefined}
-                            loading={i < 4 ? 'eager' : 'lazy'}
-                            decoding="async"
-                            draggable={false}
-                          />
-                        </span>
+    <div className={`vault is-${view}`}>
+      <div className="vstage" ref={stage}>
+        <div className="vcam" ref={cam}>
+          <div className="vfloor" ref={floor} aria-hidden="true" />
+          <ul className="vlist" aria-label={t('shirts.listLabel')}>
+            {items.map((s, i) => (
+              <li key={s.src} className="vcard" style={{ zIndex: n - i }}>
+                <button
+                  type="button"
+                  className="vbtn"
+                  onClick={() => onOpen(i)}
+                  aria-label={t('shirts.open', { name: name(s, i) })}
+                >
+                  <span className="vbob" style={{ animationDelay: `${-i * 1.7}s` }}>
+                    <span className="vlift">
+                      <span className="vimg">
+                        <img
+                          src={s.src}
+                          alt=""
+                          width={s.w ?? undefined}
+                          height={s.h ?? undefined}
+                          loading={i < 6 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          draggable={false}
+                        />
+                        <span className="vhaze" />
                       </span>
-                    </button>
-                    <p className="hang-cap" aria-hidden="true">
-                      <b>{String(i + 1).padStart(2, '0')}</b>
-                      <span>{s.title?.[lang] ?? s.title?.en ?? ''}</span>
-                    </p>
-                  </li>
-                );
-              })}
-        </ul>
+                      <span className="vcap" aria-hidden="true">
+                        <b>{String(i + 1).padStart(2, '0')}</b>
+                        <span>{s.title?.[lang] ?? s.title?.en ?? ''}</span>
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
+      {n > 0 && (
+        <div className="vswitch" role="group" aria-label={t('shirts.view.label')}>
+          <button type="button" aria-pressed={view === 'room'} onClick={() => switchTo('room')}>
+            {t('shirts.view.room')}
+          </button>
+          <span className="vdot" aria-hidden="true" />
+          <button type="button" aria-pressed={view === 'grid'} onClick={() => switchTo('grid')}>
+            {t('shirts.view.grid')}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
 
-/** The photo large, in a modal dialog: arrows go through the rail, Esc closes, focus comes back to the shirt. */
+/** The photo large, in a modal dialog: arrows go through the collection, Esc closes, focus comes back to the shirt. */
 function Viewer({
   items,
   index,
@@ -425,7 +510,7 @@ export function ShirtsPage() {
       )}
       {load.state === 'ready' && (
         <>
-          <Rail items={items} onOpen={setOpen} />
+          <Vault items={items} onOpen={setOpen} />
           {items.length === 0 && <p className="inner shirts-status">{t('shirts.empty')}</p>}
           <Viewer items={items} index={open} onIndex={setOpen} />
           <Account />
