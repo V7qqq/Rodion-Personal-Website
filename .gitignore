@@ -18,6 +18,15 @@ test-results/
 private/
 raw-assets/
 
+# Accounts API (DEC-41): the server config (DB password, JWT secret) and the photos of the collection live only on
+# the server; local SQLite databases of `php -S` runs
+public/api/_inc/config.php
+public/api/_private/*
+!public/api/_private/.htaccess
+*.sqlite
+.data/
+*.sqlite-*
+
 # Local editor / OS noise
 .DS_Store
 Thumbs.db
