@@ -35,8 +35,9 @@
 | 011 | 2026-12-04 | implementation + testing | Шестой отзыв: Contact заново — конверт авиапочты, почта первой, Telegram убран (промпт дословно, референсы Awwwards) | Claude Code (desktop) / Claude Opus 5.5 | [011-contact-envelope.md](011-contact-envelope.md) |
 | 012 | 2026-12-04 | implementation + testing | Седьмой отзыв: Contact по референсу 5scontent.com в стиле сайта; конверт отклонён (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [012-contact-5s.md](012-contact-5s.md) |
 | 013 | 2026-12-04 | debugging + refactoring | Восьмой запрос: переход на Music без лагов при том же виде; Claude убран из контрибьюторов (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [013-music-transition-perf.md](013-music-transition-perf.md) |
-| 014 | 2026-12-04 | implementation + testing | Девятый запрос: переход на Home «меха аккордеона» по референсу accordion.net.au (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [014-home-bellows.md](014-home-bellows.md) |
-| 015 | | testing | Автотесты + трассируемость | | |
-| 016 | | debugging | Исправление дефектов | | |
-| 017 | | refactoring | Рефакторинг | | |
-| 018 | | review | Agentic review | | |
+| 014 | 2026-12-04 | implementation + testing | Девятый запрос: переход на Home «меха аккордеона» по референсу accordion.net.au; отклонён (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [014-home-bellows.md](014-home-bellows.md) |
+| 015 | 2026-12-04 | implementation + testing | Десятый запрос: меха отклонены; переход на Home по референсу nodcoding.com — волны с куполом и R из фигур (промпт дословно) | Claude Code (desktop) / Claude Opus 5.5 | [015-home-pieces.md](015-home-pieces.md) |
+| 016 | | testing | Автотесты + трассируемость | | |
+| 017 | | debugging | Исправление дефектов | | |
+| 018 | | refactoring | Рефакторинг | | |
+| 019 | | review | Agentic review | | |
