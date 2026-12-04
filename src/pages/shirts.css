@@ -1,0 +1,245 @@
+/* "My T-shirt collection" (DEC-41): a clothes rail. One steel rod runs across the page; each shirt hangs from a
+   wire hanger whose hook sits on the rod, and swings round that hook (transform-origin at the hook). Desktop: the
+   rail is pinned (position: sticky) and slid sideways by the page scroll. Phones and reduced motion: a row you
+   swipe, snapping to each shirt. Photos keep their own proportions (--ar = width / height). */
+.shirts {
+  --tee-h: min(58vh, 36rem);
+  --rod: 5rem; /* height of a hanger; the rod runs through the top of its hook */
+}
+.shirts-head .lede {
+  margin-bottom: 4vh;
+  color: var(--mist);
+}
+.shirts-status {
+  padding-top: 0;
+  padding-bottom: 6vh;
+  margin: 0;
+  color: var(--mist);
+  font-size: 1.15rem;
+}
+
+/* ---------- the rail ---------- */
+.rail {
+  position: relative;
+}
+.rail-stick {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.rail-stick::-webkit-scrollbar {
+  display: none;
+}
+.rail.pinned .rail-stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.rail-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  width: max-content;
+  margin: 0;
+  padding: 0 var(--pad) 3rem;
+  list-style: none;
+  will-change: transform;
+}
+/* the rod: brushed steel, a little longer than the row of shirts */
+.rail-track::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--pad) / 2);
+  right: calc(var(--pad) / 2);
+  top: calc(var(--rod) * 0.06);
+  height: 0.375rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f4f2fa 0%, #9fa3b8 45%, #4c4f63 100%);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.5);
+}
+.hang {
+  position: relative;
+  flex: none;
+  scroll-snap-align: center;
+  width: calc(var(--tee-h) * var(--ar, 0.75));
+  min-width: 10rem;
+}
+.hang.empty {
+  width: 11rem;
+  min-width: 0;
+}
+.hang-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.hang-btn:focus-visible {
+  outline: none;
+}
+.hang-btn:focus-visible .tee {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.375rem;
+}
+.swing {
+  display: block;
+  transform-origin: 50% calc(var(--rod) * 0.1);
+}
+.hanger {
+  display: block;
+  height: var(--rod);
+}
+.hanger svg {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: #c9ccd9;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hook {
+  width: 1.6rem;
+  height: calc(var(--rod) * 0.44);
+  margin: 0 auto;
+}
+.shoulders {
+  width: 90%;
+  height: calc(var(--rod) * 0.56);
+  margin: -1px auto 0;
+}
+.hang.empty .hanger svg {
+  stroke: rgba(201, 204, 217, 0.55);
+}
+.tee {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem 0.5rem 0.25rem 0.25rem;
+  aspect-ratio: var(--ar, 0.75);
+  background: #12152a;
+  box-shadow: 0 1.75rem 3rem -1rem rgba(0, 0, 0, 0.7);
+}
+.tee img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hang-btn:hover .tee img {
+  transform: scale(1.04);
+}
+.hang-cap {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  margin: 1.1rem 0 0;
+  font-size: 1rem;
+  color: var(--mist);
+}
+.hang-cap b {
+  font: 600 1.6rem/1 var(--display);
+  color: var(--accent);
+}
+
+/* ---------- the photo large ---------- */
+.viewer {
+  width: min(92vw, 64rem);
+  max-width: none;
+  max-height: 94vh;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  color: var(--moon);
+  background: #0a0c1c;
+}
+.viewer::backdrop {
+  background: rgba(3, 4, 10, 0.88);
+}
+.viewer figure {
+  margin: 0;
+}
+.viewer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+}
+.viewer figcaption {
+  margin-top: 1rem;
+  color: var(--mist);
+}
+.viewer figcaption b {
+  font: 600 1.2rem var(--display);
+  color: var(--accent);
+  margin-right: 0.5rem;
+}
+.viewer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1rem;
+}
+.viewer-nav button {
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3125rem;
+}
+.viewer-nav button:hover {
+  color: var(--accent);
+}
+
+/* ---------- account ---------- */
+.shirts-acc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  padding-top: 6vh;
+  border-top: 1px solid var(--line);
+  margin-top: 6vh;
+}
+.acc-who {
+  margin: 0;
+  color: var(--mist);
+}
+.acc-del {
+  flex-basis: 100%;
+}
+.acc-del summary {
+  display: inline-block;
+  min-height: 2.75rem;
+  color: var(--mist);
+  text-decoration: underline;
+  text-underline-offset: 0.3125rem;
+}
+.acc-del form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 26rem;
+  margin-top: 1rem;
+}
+.acc-del .ferr:empty {
+  display: none;
+}
+.abtn.danger {
+  background: #ff8a7a;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .shirts {
+    --tee-h: min(52vh, 26rem);
+    --rod: 3.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tee img {
+    transition: none;
+  }
+}

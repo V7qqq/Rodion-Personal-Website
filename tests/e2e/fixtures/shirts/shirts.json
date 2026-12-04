@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "file": "test-1.webp", "title": { "en": "Test shirt one", "ru": "Тестовая футболка один" } },
+    { "file": "test-2.webp" },
+    { "file": "test-3.webp" },
+    { "file": "test-4.webp" }
+  ]
+}

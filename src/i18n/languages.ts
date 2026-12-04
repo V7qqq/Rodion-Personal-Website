@@ -28,9 +28,20 @@ export function swapLang(pathname: string, to: Lang): string {
 /** Pages in navigation order; the slug is the path after the language ("" = home). */
 export const PAGES = ['home', 'education', 'teaching', 'code', 'music', 'future', 'contact'] as const;
 export type Page = (typeof PAGES)[number];
-export const slugOf = (p: Page) => (p === 'home' ? '' : p);
-export const pageOf = (pathname: string): Page | 'notFound' => {
+/** Pages outside the main navigation (DEC-41): the T-shirt collection, for signed-in visitors, and the account forms. */
+export const EXTRAS = ['shirts', 'login', 'register'] as const;
+export type Extra = (typeof EXTRAS)[number];
+export type Route = Page | Extra;
+export const slugOf = (p: Route) => (p === 'home' ? '' : p);
+export const pageOf = (pathname: string): Route | 'notFound' => {
   const seg = pathname.split('/')[2] ?? '';
   if (seg === '') return 'home';
-  return (PAGES as readonly string[]).includes(seg) && seg !== 'home' ? (seg as Page) : 'notFound';
+  if (seg === 'home') return 'notFound';
+  return (PAGES as readonly string[]).includes(seg) || (EXTRAS as readonly string[]).includes(seg)
+    ? (seg as Route)
+    : 'notFound';
 };
+
+/** Where to go back after signing in: only a page of this site in one of its languages (no open redirect). */
+export const safeNext = (next: string | null): string | null =>
+  next && /^\/(kk|ru|en|es)\/[a-z-]*$/.test(next) ? next : null;

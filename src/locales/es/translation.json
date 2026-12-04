@@ -18,13 +18,17 @@
       "code": "Código",
       "music": "Música",
       "future": "Futuro",
-      "contact": "Contacto"
+      "contact": "Contacto",
+      "shirts": "Camisetas",
+      "login": "Entrar",
+      "register": "Registro"
     },
     "homeLink": "Rodion, inicio",
     "mainNav": "Principal",
     "footerNote": "Hecho con ayuda de IA, revisado por el autor.",
     "repo": "Código fuente en GitHub",
-    "privacy": "Privacidad"
+    "privacy": "Privacidad",
+    "shirtsLink": "Mi colección de camisetas"
   },
   "meta": {
     "home": {
@@ -54,6 +58,18 @@
     "contact": {
       "title": "Contacto | Rodion",
       "description": "Escríbeme por correo; mi código está en GitHub y mis clases, en Preply. Este sitio no rastrea a nadie."
+    },
+    "shirts": {
+      "title": "Mi colección de camisetas | Rodion",
+      "description": "La colección de camisetas de Rodion, para quien ha iniciado sesión."
+    },
+    "login": {
+      "title": "Entrar | Rodion",
+      "description": "Inicia sesión para ver la colección de camisetas de Rodion."
+    },
+    "register": {
+      "title": "Registro | Rodion",
+      "description": "Crea una cuenta para ver la colección de camisetas de Rodion."
     },
     "notFound": {
       "title": "Página no encontrada | Rodion",
@@ -326,9 +342,71 @@
     "copied": "Copiado",
     "mailNote": "La dirección se forma en tu navegador solo después del clic, para mantenerla lejos de los bots de spam.",
     "privacyTitle": "Privacidad",
-    "privacy1": "Este sitio no te rastrea: sin analíticas ni rastreadores. Tu navegador guarda solo el idioma que elegiste.",
+    "privacy1": "Este sitio no te rastrea: sin analíticas ni rastreadores. Tu navegador guarda solo el idioma que elegiste y, si inicias sesión, una cookie de sesión.",
     "privacy2": "Aquí no hay número de teléfono ni dirección, a propósito. De mis notas solo aparecen la media del colegio y el resultado de la UNT, en Educación: decidí publicarlos yo.",
     "privacy3": "Los vídeos se cargan desde YouTube solo después de pulsar reproducir; a partir de ahí se aplica la política de privacidad de YouTube. Las fotos se publican sin metadatos.",
-    "privacy4": "Si apareces en este sitio y quieres que retire algo, escríbeme por los enlaces de arriba."
+    "privacy4": "Si apareces en este sitio y quieres que retire algo, escríbeme por los enlaces de arriba.",
+    "privacy5": "Las cuentas sirven solo para abrir la colección de camisetas. Guardan un nombre de usuario y un hash bcrypt de la contraseña, nunca la contraseña; la cookie de sesión es httpOnly y dura 7 días. Puedes borrar tu cuenta en la página de la colección cuando quieras."
+  },
+  "auth": {
+    "login": {
+      "title": "Entrar",
+      "lede": "Inicia sesión para abrir mi colección de camisetas.",
+      "submit": "Entrar",
+      "switchText": "¿Aún no tienes cuenta?",
+      "switchLink": "Regístrate"
+    },
+    "register": {
+      "title": "Registro",
+      "lede": "Una cuenta abre mi colección de camisetas. Solo hace falta un nombre de usuario y una contraseña.",
+      "submit": "Crear cuenta",
+      "switchText": "¿Ya tienes cuenta?",
+      "switchLink": "Entrar"
+    },
+    "username": "Nombre de usuario",
+    "usernameHint": "3–24 caracteres: letras latinas, cifras, _ . -",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 8 caracteres, distinta del nombre de usuario.",
+    "confirm": "Repite la contraseña",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "wait": "Un momento…",
+    "logout": "Cerrar sesión",
+    "already": "Has iniciado sesión como {{name}}.",
+    "toCollection": "Abrir la colección",
+    "as": "Sesión de {{name}}",
+    "dataNote": "Solo guardamos tu nombre de usuario y un hash de la contraseña: ni correo ni teléfono. Puedes borrar la cuenta cuando quieras en la página de la colección.",
+    "deleted": "Tu cuenta ha sido borrada.",
+    "errors": {
+      "required": "Rellena este campo.",
+      "bad_request": "La solicitud no salió bien. Recarga la página y vuelve a intentarlo.",
+      "invalid_username": "Usa de 3 a 24 letras latinas, cifras o _ . -",
+      "weak_password": "La contraseña necesita de 8 a 72 caracteres y debe ser distinta del nombre de usuario.",
+      "mismatch": "Las contraseñas no coinciden.",
+      "taken": "Ese nombre ya está en uso. Prueba otro.",
+      "bad_credentials": "Nombre de usuario o contraseña incorrectos.",
+      "too_many": "Demasiados intentos. Vuelve a intentarlo en {{minutes}} min.",
+      "unauthorized": "Primero inicia sesión.",
+      "not_configured": "Las cuentas aún no están activadas en este servidor.",
+      "network": "El servidor no respondió. Revisa la conexión y vuelve a intentarlo.",
+      "server_error": "Error del servidor. Inténtalo más tarde."
+    }
+  },
+  "shirts": {
+    "title": "Mi colección\nde camisetas",
+    "lede": "Solo para quien ha iniciado sesión. Recorre la barra y abre cualquier camiseta en grande.",
+    "loading": "Cargando la colección…",
+    "empty": "Por ahora las perchas están vacías: las fotos llegarán pronto.",
+    "railLabel": "Camisetas en la barra",
+    "item": "Camiseta {{n}} de {{total}}",
+    "open": "Abrir: {{name}}",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "signedAs": "Has iniciado sesión como {{name}}.",
+    "delete": {
+      "summary": "Borrar mi cuenta",
+      "text": "Se borrarán de la base de datos tu nombre de usuario y el hash de la contraseña. No se puede deshacer.",
+      "submit": "Borrar para siempre"
+    }
   }
 }

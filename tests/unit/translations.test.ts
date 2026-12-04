@@ -31,7 +31,7 @@ describe('translations', () => {
   });
 
   it('every page has a translated title and description', () => {
-    for (const p of ['home', 'education', 'teaching', 'code', 'music', 'future', 'contact', 'notFound'])
+    for (const p of ['home', 'education', 'teaching', 'code', 'music', 'future', 'contact', 'shirts', 'login', 'register', 'notFound'])
       for (const l of ['en', 'ru', 'kk', 'es']) {
         const f = flat(LOCALES[l]!);
         expect(f[`meta.${p}.title`], `${l} ${p}`).toBeTruthy();

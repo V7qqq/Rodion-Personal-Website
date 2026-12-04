@@ -230,6 +230,7 @@ export function ContactPage() {
             <p>{t('contact.privacy2')}</p>
             <p>{t('contact.privacy3')}</p>
             <p>{t('contact.privacy4')}</p>
+            <p>{t('contact.privacy5')}</p>
           </section>
         </div>
       </div>

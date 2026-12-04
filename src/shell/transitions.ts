@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import type { Page } from '../i18n/languages';
+import type { Route } from '../i18n/languages';
 
 /* Page transitions, one per destination (Rodion: "every page its own transition"). Each one covers the screen in
    the colour of the next page with its title, calls swap() while the screen is covered, then uncovers it.
@@ -19,7 +19,7 @@ import type { Page } from '../i18n/languages';
      and the R rise away on Home (the accordion bellows of log 014 was rejected) */
 export type Kind = 'columns' | 'tiles' | 'sheets' | 'crt' | 'vinyl' | 'burst' | 'pieces';
 
-export const KIND_OF: Partial<Record<Page | 'notFound', Kind>> = {
+export const KIND_OF: Partial<Record<Route | 'notFound', Kind>> = {
   home: 'pieces',
   education: 'tiles',
   teaching: 'sheets',

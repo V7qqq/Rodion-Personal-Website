@@ -1,4 +1,4 @@
-import { isLang, pageOf, pickLanguage, swapLang } from '../../src/i18n/languages';
+import { isLang, pageOf, pickLanguage, safeNext, swapLang } from '../../src/i18n/languages';
 
 describe('language rules', () => {
   it('FR-04: saved language wins', () => expect(pickLanguage('ru', ['en-US'])).toBe('ru'));
@@ -22,5 +22,13 @@ describe('language rules', () => {
     expect(pageOf('/kk/teaching')).toBe('teaching');
     expect(pageOf('/en/nope')).toBe('notFound');
     expect(pageOf('/en/home')).toBe('notFound');
+    expect(pageOf('/ru/shirts')).toBe('shirts');
+    expect(pageOf('/es/login')).toBe('login');
+  });
+  it('FR-18: after sign-in only pages of this site are a way back (no open redirect)', () => {
+    expect(safeNext('/ru/shirts')).toBe('/ru/shirts');
+    expect(safeNext('/en/')).toBe('/en/');
+    for (const bad of ['https://evil.example', '//evil.example', '/de/shirts', '/ru/../x', '/ru/shirts?x=1', null])
+      expect(safeNext(bad)).toBeNull();
   });
 });

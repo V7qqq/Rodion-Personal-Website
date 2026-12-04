@@ -6,6 +6,7 @@ import { PAGES, pageOf, type Page } from '../i18n/languages';
 import { media } from '../media';
 import { AppLink } from './app-link';
 import { THEME } from './theme';
+import { useAuth } from '../auth/auth-context';
 import { reducedMotion, smallOrTouch } from './env';
 
 /* Full-screen menu from the draft: opens as a circle from the Menu button, the links rise one by one; hovering a link
@@ -38,6 +39,7 @@ export function Menu({ open, instant, button, onClose }: Props) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const current = pageOf(pathname);
+  const { user } = useAuth();
   const nav = useRef<HTMLElement>(null);
   const prev = useRef<HTMLDivElement>(null);
   const was = useRef(false);
@@ -209,6 +211,28 @@ export function Menu({ open, instant, button, onClose }: Props) {
             </li>
           ))}
         </ul>
+        {/* outside the main list: the T-shirt collection (signed-in visitors only) and the account (DEC-41) */}
+        <p className="macc">
+          <AppLink
+            to="shirts"
+            aria-current={current === 'shirts' ? 'page' : undefined}
+            data-locked={user ? undefined : ''}
+            onClick={() => onClose(current !== 'shirts')}
+          >
+            <span>{t('common.shirtsLink')}</span>
+          </AppLink>
+          {user ? (
+            <span className="mwho">{t('auth.as', { name: user.name })}</span>
+          ) : (
+            <AppLink
+              to="login"
+              aria-current={current === 'login' ? 'page' : undefined}
+              onClick={() => onClose(current !== 'login')}
+            >
+              <span>{t('common.nav.login')}</span>
+            </AppLink>
+          )}
+        </p>
       </nav>
       <div id="mprev" ref={prev} aria-hidden="true">
         <i />
