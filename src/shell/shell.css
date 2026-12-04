@@ -273,26 +273,16 @@
     opacity: 0;
   }
 }
-/* vinyl (Music): grooves, a sheen that shows the turn, and the label in the middle */
+/* vinyl (Music): a canvas the record is painted into once per transition (grooves, a sheen that shows the turn, and
+   the label in the middle: transitions.ts paintDisc). Painted, it only scales and turns on the compositor; drawn with
+   CSS gradients it was rasterised again at every new size, which stuttered the first time (log 013). */
 #curtain .disc {
   position: absolute;
   left: 0;
   top: 0;
   width: 0;
   height: 0;
-  border-radius: 50%;
   transform: scale(0);
-  background:
-    radial-gradient(circle, #0b0a12 0 1.2%, var(--cc) 1.3% 9%, rgba(11, 10, 18, 0.5) 9.2% 9.6%, transparent 9.8%),
-    conic-gradient(
-      from 20deg,
-      rgba(255, 255, 255, 0.22),
-      transparent 12%,
-      transparent 48%,
-      rgba(255, 255, 255, 0.16) 58%,
-      transparent 70%
-    ),
-    repeating-radial-gradient(circle, rgba(3, 4, 10, 0) 0 0.9rem, rgba(3, 4, 10, 0.16) 0.9rem 1.05rem), var(--cc);
 }
 /* burst (Contact): circles in the four colours of the R, then the page's cream; a ring of "write me" */
 #curtain:not([data-kind='burst']) .burst,

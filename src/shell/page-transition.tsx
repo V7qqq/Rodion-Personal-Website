@@ -6,7 +6,7 @@ import { LANGS, pageOf } from '../i18n/languages';
 import { NavContext } from './nav-context';
 import { THEME } from './theme';
 import { reducedMotion } from './env';
-import { BUILD, KIND_OF, resetCurtain, TILE_MAX } from './transitions';
+import { BUILD, KIND_OF, resetCurtain, TILE_MAX, warmDisc } from './transitions';
 
 /* Page transitions ("curtain"): the screen is covered in the colour of the next page with its title, the page is
    swapped while it is covered, then it is uncovered. Each destination has its own way of doing it (transitions.ts):
@@ -117,6 +117,20 @@ export function PageTransition({ children }: { children: ReactNode }) {
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [page]);
 
+  // the record of the Music transition is painted ahead, while nothing happens (log 013)
+  useEffect(() => {
+    const cur = curtain.current;
+    if (!cur || reducedMotion()) return;
+    const warm = () => warmDisc(cur, THEME.music.deep);
+    // not in old Safari
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(warm, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(warm, 2500);
+    return () => clearTimeout(id);
+  }, []);
+
   useEffect(
     () => () => {
       const cur = curtain.current;
@@ -149,7 +163,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
             <div key={i} className="slice" style={{ top: `${(i * 100) / 12}%` }} />
           ))}
         </div>
-        <div className="disc" />
+        <canvas className="disc" />
         <div className="burst">
           {[0, 1, 2, 3, 4].map((i) => (
             <i key={i} className={`b${i}`} />

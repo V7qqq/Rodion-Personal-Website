@@ -171,24 +171,133 @@ function crt(tl: gsap.core.Timeline, c: Ctx) {
     .to([box, c.title], { opacity: 0, duration: 0.1 });
 }
 
+/** Paints the record of the vinyl transition into its canvas, once (again only when the size or colour changes): the
+ *  same layers the CSS gradients drew before log 013, bottom to top: the colour of the page, the grooves, a sheen that
+ *  shows the turn, and the label with its hole. A painted record is only scaled and turned by the compositor; the CSS
+ *  gradients were rasterised again at every new size of the growing disc, which stuttered on the first visit. */
+function paintDisc(cv: HTMLCanvasElement, r: number, color: string) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const px = Math.min(2048, Math.ceil(2 * r * dpr));
+  const key = `${px}|${color}`;
+  if (cv.dataset.key === key) return;
+  const g = cv.getContext('2d');
+  if (!g) return;
+  cv.width = px;
+  cv.height = px;
+  const R = px / 2;
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) * (px / (2 * r));
+  const TAU = Math.PI * 2;
+  g.save();
+  g.beginPath();
+  g.arc(R, R, R, 0, TAU);
+  g.clip();
+  g.fillStyle = color;
+  g.fillRect(0, 0, px, px);
+  // grooves: a dark ring .15rem wide every 1.05rem (was repeating-radial-gradient(… 0 .9rem, … .9rem 1.05rem))
+  g.strokeStyle = 'rgba(3, 4, 10, 0.16)';
+  g.lineWidth = 0.15 * rem;
+  for (let k = 0; (k * 1.05 + 0.9) * rem < R; k++) {
+    g.beginPath();
+    g.arc(R, R, (k * 1.05 + 0.975) * rem, 0, TAU);
+    g.stroke();
+  }
+  // the sheen (was conic-gradient(from 20deg, …)); CSS turns from the top, the canvas from the right
+  if (typeof g.createConicGradient === 'function') {
+    const sheen = g.createConicGradient(((20 - 90) * Math.PI) / 180, R, R);
+    sheen.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+    sheen.addColorStop(0.12, 'rgba(255, 255, 255, 0)');
+    sheen.addColorStop(0.48, 'rgba(255, 255, 255, 0)');
+    sheen.addColorStop(0.58, 'rgba(255, 255, 255, 0.16)');
+    sheen.addColorStop(0.7, 'rgba(255, 255, 255, 0)');
+    sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    g.fillStyle = sheen;
+    g.fillRect(0, 0, px, px);
+  }
+  // the label (was radial-gradient(circle, …), whose 100 % is the farthest corner of the square: r·√2)
+  const label = g.createRadialGradient(R, R, 0, R, R, R * Math.SQRT2);
+  label.addColorStop(0, '#0b0a12');
+  label.addColorStop(0.012, '#0b0a12');
+  label.addColorStop(0.013, color);
+  label.addColorStop(0.09, color);
+  label.addColorStop(0.092, 'rgba(11, 10, 18, 0.5)');
+  label.addColorStop(0.096, 'rgba(11, 10, 18, 0.5)');
+  label.addColorStop(0.098, 'rgba(11, 10, 18, 0)');
+  label.addColorStop(1, 'rgba(11, 10, 18, 0)');
+  g.fillStyle = label;
+  g.fillRect(0, 0, px, px);
+  g.restore();
+  cv.dataset.key = key;
+}
+
+/** Paints the record once while the browser is idle after the first load (for a click in the middle of the screen),
+ *  so its first frame on the way to Music does not cost the GPU a hitch; a click elsewhere repaints it quickly. */
+export function warmDisc(cur: HTMLElement, color: string) {
+  const cv = cur.querySelector<HTMLCanvasElement>('canvas.disc');
+  if (!cv) return;
+  paintDisc(cv, Math.hypot(window.innerWidth / 2, window.innerHeight / 2), color);
+  cv.getContext('2d')?.getImageData(0, 0, 1, 1); // makes the GPU really draw it now
+}
+
+/** Holds the timeline at this point until the new page has drawn its first frames. The first paint of a page (the
+ *  Music poster: huge letters filled with gradients) can take a GPU a few frames the first time; the swap is placed
+ *  where nothing on the curtain moves, and on a slow machine the curtain simply waits here a little longer instead
+ *  of jumping. On a fast one the page is long ready and nothing changes. */
+function settled(tl: gsap.core.Timeline, c: Ctx) {
+  let ready = false;
+  let wake: (() => void) | null = null;
+  const done = () => {
+    if (ready) return;
+    ready = true;
+    wake?.();
+  };
+  const swap = () => {
+    c.swap();
+    // ready after two smooth frames in a row once the page is in; never waits more than a second
+    let last = 0;
+    let smooth = 0;
+    let n = 0;
+    const tick = (now: number) => {
+      if (ready) return;
+      if (last && now - last < 34) smooth++;
+      else smooth = 0;
+      last = now;
+      if (++n > 2 && smooth >= 2) done();
+      else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    window.setTimeout(done, 1000);
+  };
+  const gate = () => {
+    if (ready) return;
+    tl.pause();
+    wake = () => tl.resume();
+  };
+  return { swap, gate };
+}
+
 function vinyl(tl: gsap.core.Timeline, c: Ctx) {
-  const disc = c.cur.querySelector<HTMLElement>('.disc');
+  const disc = c.cur.querySelector<HTMLCanvasElement>('canvas.disc');
   if (!disc) return columns(tl, c);
   const W = window.innerWidth;
   const H = window.innerHeight;
   const { x, y } = c.point;
   // big enough to cover the screen from the click point
   const r = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
+  paintDisc(disc, r, getComputedStyle(c.cur).getPropertyValue('--cc').trim() || '#FFB13B');
+  const page = settled(tl, c);
   tl.set(disc, { width: r * 2, height: r * 2, left: x - r, top: y - r, x: 0, y: 0 })
     .fromTo(disc, { scale: 0, rotate: -120 }, { scale: 1, rotate: 0, duration: 1, ease: 'expo.inOut' })
+    .addLabel('full')
     .fromTo(
       c.chars,
       { yPercent: 110, opacity: 0 },
       { yPercent: 0, opacity: 1, duration: 0.7, ease: 'expo.out', stagger: 0.03 },
-      '-=.4',
+      'full-=.4',
     )
-    .add(c.swap)
-    .to(c.chars, { scale: 0.6, opacity: 0, duration: 0.45, ease: 'power3.in', stagger: 0.015 }, '+=.15')
+    // the record covers the screen and stands still, the title has nearly landed: the new page comes in now
+    .add(page.swap, 'full+=.15')
+    .add(page.gate, '+=.15')
+    .to(c.chars, { scale: 0.6, opacity: 0, duration: 0.45, ease: 'power3.in', stagger: 0.015 }, '<')
     .to(disc, { scale: 0, rotate: 260, x: W / 2 - x, y: H / 2 - y, duration: 1, ease: 'expo.inOut' }, '-=.3')
     .add(c.uncover, '-=.7');
 }
