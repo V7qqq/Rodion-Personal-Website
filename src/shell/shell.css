@@ -331,45 +331,130 @@
   text-transform: uppercase;
   fill: var(--night);
 }
-/* bellows (Home), after accordion.net.au (log 014): the night closes in from the edges, the sides of the page fold
-   into cream pleats with bellows tape in the four colours of the R, the bellows plays once and opens on Home.
-   Every piece is a plain box moved by transform (transitions.ts bellows). */
-#curtain:not([data-kind='bellows']) .bellows {
+/* pieces (Home), after nodcoding.com (log 015): a pink wave with a domed top rises from below, the night follows it,
+   and on the night the R of the logo snaps together from flat shapes in its four colours (a Bauhaus R: a stem in two
+   pills, a D for the bowl, a quarter disc for the leg) with a few loose bits around it. It all rises away on Home.
+   Transform only (transitions.ts pieces); the pieces are placed with `translate`, so GSAP's transform is free. */
+#curtain:not([data-kind='pieces']) .pieces {
   display: none;
 }
-#curtain .bellows i {
+#curtain .pw {
   position: absolute;
-  left: 0;
+  left: -12vw;
   top: 0;
-  display: block;
-  transform-origin: 0 0;
+  width: 124vw;
+  height: 190vh;
+  border-radius: 50% / 45vh; /* a dome on top and below */
+  transform: translateY(101vh);
 }
-#curtain .bw-panel,
-#curtain .bw-l,
-#curtain .bw-r,
-#curtain .bw-t,
-#curtain .bw-b {
-  width: 100vw;
-  height: 100vh;
+#curtain .pw0 {
+  background: var(--c-teach);
+}
+#curtain .pw1 {
   background: var(--night);
 }
-#curtain .bw-panel {
-  background: var(--moon);
-  opacity: 0;
+#curtain .pr {
+  --u: min(10vmin, 8rem);
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: calc(3 * var(--u));
+  height: calc(4 * var(--u));
+  translate: -50% -50%;
 }
-#curtain .bw-tb,
-#curtain .bw-bb {
+#curtain .pp {
+  position: absolute;
+  display: block;
+  transform: scale(0);
+}
+/* the stem: two pills */
+#curtain .pp0 {
+  left: 0;
+  top: 0;
+  width: var(--u);
+  height: calc(2 * var(--u));
+  border-radius: calc(var(--u) / 2) calc(var(--u) / 2) 0 0;
+  background: var(--c-study);
+}
+#curtain .pp1 {
+  left: 0;
+  top: calc(2 * var(--u));
+  width: var(--u);
+  height: calc(2 * var(--u));
+  border-radius: 0 0 calc(var(--u) / 2) calc(var(--u) / 2);
+  background: var(--c-code);
+}
+/* the bowl: a D, with a round counter */
+#curtain .pp2 {
+  left: var(--u);
+  top: 0;
+  width: calc(2 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: 0 var(--u) var(--u) 0;
+  background: var(--c-teach);
+}
+#curtain .pp3 {
+  left: calc(1.4 * var(--u));
+  top: calc(0.65 * var(--u));
+  width: calc(0.7 * var(--u));
+  height: calc(0.7 * var(--u));
   border-radius: 50%;
   background: var(--night);
 }
-#curtain .bw-p {
-  width: 10px;
-  background: var(--moon);
-  border-block: 0.5rem solid var(--tape, var(--c-play));
+/* the leg: a quarter disc that kicks out to the bottom right */
+#curtain .pp4 {
+  left: var(--u);
+  top: calc(2 * var(--u));
+  width: calc(2 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: 0 100% 0 0;
+  background: var(--c-play);
 }
-#curtain[data-kind='bellows'] .ct {
+/* loose bits around it */
+#curtain .pp5 {
+  left: calc(-1.3 * var(--u));
+  top: calc(0.3 * var(--u));
+  width: calc(0.45 * var(--u));
+  height: calc(0.45 * var(--u));
+  border-radius: 50%;
+  background: var(--moon);
+}
+#curtain .pp6 {
+  left: calc(3.6 * var(--u));
+  top: calc(1.1 * var(--u));
+  width: calc(0.62 * var(--u));
+  height: calc(0.62 * var(--u));
+  border: calc(0.14 * var(--u)) solid var(--c-code);
+  border-radius: 50%;
+}
+#curtain .pp7 {
+  left: calc(3.4 * var(--u));
+  top: calc(3.3 * var(--u));
+  width: calc(0.7 * var(--u));
+  height: calc(0.62 * var(--u));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--c-study);
+}
+#curtain .pp8 {
+  left: calc(-1.5 * var(--u));
+  top: calc(2.9 * var(--u));
+  width: calc(0.9 * var(--u));
+  height: calc(0.36 * var(--u));
+  border-radius: calc(0.18 * var(--u));
+  rotate: -28deg;
+  background: var(--c-teach);
+}
+#curtain .pp9 {
+  left: calc(1.3 * var(--u));
+  top: calc(-1.3 * var(--u));
+  width: calc(0.6 * var(--u));
+  height: calc(0.3 * var(--u));
+  border-radius: calc(0.3 * var(--u)) calc(0.3 * var(--u)) 0 0;
+  background: var(--c-play);
+}
+#curtain[data-kind='pieces'] .ct {
   place-items: end center;
-  padding-bottom: 9vh;
+  padding-bottom: 10vh;
   font-size: clamp(2.4rem, calc(6.4 * var(--fvw)), 6.4rem);
 }
 #curtain .ct {

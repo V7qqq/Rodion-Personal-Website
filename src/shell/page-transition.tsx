@@ -6,7 +6,7 @@ import { LANGS, pageOf } from '../i18n/languages';
 import { NavContext } from './nav-context';
 import { THEME } from './theme';
 import { reducedMotion } from './env';
-import { BELLOWS_MAX, BUILD, KIND_OF, resetCurtain, TILE_MAX, warmDisc } from './transitions';
+import { BUILD, KIND_OF, PIECES, resetCurtain, TILE_MAX, warmDisc } from './transitions';
 
 /* Page transitions ("curtain"): the screen is covered in the colour of the next page with its title, the page is
    swapped while it is covered, then it is uncovered. Each destination has its own way of doing it (transitions.ts):
@@ -179,17 +179,14 @@ export function PageTransition({ children }: { children: ReactNode }) {
             </textPath>
           </text>
         </svg>
-        <div className="bellows">
-          <i className="bw-panel" />
-          <i className="bw-l" />
-          <i className="bw-r" />
-          <i className="bw-t" />
-          <i className="bw-b" />
-          <i className="bw-tb" />
-          <i className="bw-bb" />
-          {Array.from({ length: BELLOWS_MAX * 2 }, (_, i) => (
-            <i key={i} className="bw-p" />
-          ))}
+        <div className="pieces">
+          <i className="pw pw0" />
+          <i className="pw pw1" />
+          <div className="pr">
+            {Array.from({ length: PIECES }, (_, i) => (
+              <i key={i} className={`pp pp${i}`} />
+            ))}
+          </div>
         </div>
         <div className="ct" ref={title} />
       </div>
