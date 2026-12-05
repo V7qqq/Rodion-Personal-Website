@@ -5,7 +5,7 @@
 | Public URL | **https://rodion-t.rf.gd** (redirects to `/en/`, or to the language saved before) |
 | Hosting | InfinityFree, free plan, free subdomain `rf.gd`, free SSL. Nothing paid |
 | Launch date | 2026-12-05 |
-| Build | `npm run build` from commit `c31d00e` (main) |
+| Build | `npm run build` from commit `c31d00e` (main); uploaded again on 2026-12-05 with the agentic review fixes (log 021) |
 | Release tag | `v1.0.0`: not set yet, after the agentic review fixes (T7) |
 | AI log | [ai-log/020-deploy-infinityfree.md](ai-log/020-deploy-infinityfree.md) |
 
@@ -42,6 +42,7 @@ Script: Playwright, fresh browser without a session, desktop 1440×900 and phone
 | `/api/_inc/config.php`, `_inc/schema.mysql.sql`, `_private/shirts/*.webp` | 403 Forbidden |
 | Compression of JS and HTML | `Content-Encoding: br` (the host compresses with Brotli itself; our `mod_deflate` is only a fallback) |
 | Security headers | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` present |
+| After the review fixes (log 021) | 56 / 56 page loads again, 0 problems, **no console warnings** (the old `interest-cohort` warning is gone); `<noscript>` in 4 languages; a visitor on `/en/shirts` makes no API request |
 
 Not checked yet: a real phone (Rodion), Firefox (D-08), the manual test with another person (T6), Lighthouse on the
 public URL.
@@ -66,6 +67,11 @@ public URL.
 - **New domain.** DNS can take up to 72 hours to reach every network.
 - **No email alerts.** Rodion declined them; warnings about the account are only in the InfinityFree panel.
 - **Ads** are only in the InfinityFree panel, not on the site.
+- **Visitor address comes from a header.** The host's front server copies the visitor's own `X-Forwarded-For` into
+  `REMOTE_ADDR` (checked on 2026-12-05 with a temporary script that printed no addresses, then deleted). So the
+  per-address limits can be dodged. What still holds: 5 failed sign-ins per account name in 15 minutes, and at most
+  20 new accounts an hour for the whole site (AR-04). The price: someone could fill those 20 and stop new sign-ups
+  for an hour; signing in still works.
 
 ## How to update the site
 

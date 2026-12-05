@@ -13,6 +13,9 @@ The log of the run, the full numbers and the defects are in [`test-report.md`](t
   - Engines: Chromium, WebKit (Safari engine) and mobile (Chromium with a Pixel 7 profile).
   - Firefox is in the config but does not start on this machine. CI on GitHub runs Chromium on every push.
 - **Scripts:** `npm run check:media` (EXIF/GPS and file size), a Playwright LCP/CLS measurement (see AC-12).
+- **Re-run 2026-12-05 after the agentic review fixes** ([agentic-review.md](agentic-review.md), log 021): unit / API
+  38 of 38 (one new API test, AR-04); e2e the same 141 runs, 131 passed, 10 skipped, 0 failed. Live site after the
+  new upload: 56 page loads, 0 problems, no console warnings.
 
 Legend: ✅ passed · ⚠️ partly covered or passed with a reservation · ❌ failed (defect open) · 👤 needs Rodion or another
 person (manual).
@@ -32,17 +35,17 @@ person (manual).
 | AC-11 — 360 px: no horizontal scroll, menu usable by touch | NFR-01 | `e2e/a11y.spec.ts:25 › AC-11 / NFR-01: no horizontal scroll from 360 to 1920 px, in English and Kazakh` (all pages × 4 widths × 2 languages); the whole suite in the touch profile `mobile` | auto | ✅ (D-03 found and fixed in this run) |
 | AC-12 — mid-range phone on 4G: main content visible in < 2.5 s | NFR-05, FR-14 | Playwright measurement of LCP/CLS on the production build, Pixel 5 profile, Lighthouse "slow 4G" (150 ms, 1.6 Mbit/s), CPU × 4, median of 3 (script in the report) | measured | ❌ Home 4.1 s (D-05, open); ⚠️ Education 2.5 s (at the limit); ✅ Music 2.4 s, Contact 2.0 s; CLS ≤ 0.03 everywhere ✅; initial JS 181.5 KB gzip of 200 ✅ |
 | AC-13 — reduced motion: no animated hero, instant transitions | FR-14, NFR-03 | `e2e/a11y.spec.ts:37 › AC-13: with reduced motion the intro does not run`; `e2e/redesign.spec.ts:180 › Teaching with reduced motion …` | auto | ✅ (the 3D hero was replaced by the photo intro, DEC-30; the criterion is checked on that intro) |
-| AC-14 — keyboard: skip link first, everything reachable with visible focus | NFR-03 | `e2e/a11y.spec.ts:13 › AC-14 …`; menu focus trap in `e2e/redesign.spec.ts:77`; dialog focus in `e2e/auth.spec.ts:69` | auto + 👤 | ✅ Chromium and mobile; skipped in WebKit (Safari's Tab skips links by default); 👤 a full keyboard walk-through is part of the manual test |
+| AC-14 — keyboard: skip link first, everything reachable with visible focus | NFR-03 | `e2e/a11y.spec.ts:13 › AC-14 …`; menu focus trap in `e2e/redesign.spec.ts:77`; dialog focus in `e2e/auth.spec.ts:76` | auto + 👤 | ✅ Chromium and mobile; skipped in WebKit (Safari's Tab skips links by default); 👤 a full keyboard walk-through is part of the manual test |
 | AC-15 — no GPS or camera metadata in any published image | NFR-04 | `npm run check:media` (`scripts/check-media.mjs`, exifr) on `public/media`; in CI on `dist/` | auto | ✅ 8 files, 0 problems |
 | AC-16 — Contact: professional links, privacy statement, no phone or address | FR-11, NFR-04 | `e2e/content.spec.ts:40 › AC-16 / DEC-21 …`; `e2e/redesign.spec.ts:192 › Contact (log 012) …` | auto | ✅ |
 | AC-17 — unknown route: translated 404 with a link home | FR-12 | `e2e/i18n.spec.ts:40 › AC-17 …`; `unit/routing.test.tsx › AC-17 …` | auto | ✅ |
-| AC-18 — visitor on `/en/shirts` is sent to sign in; list and photos answer 401 | FR-18, NFR-10 | `e2e/auth.spec.ts:19 › AC-18 …`; `api/auth-api.test.ts › a visitor is not signed in and cannot see the collection or its photos` | auto | ✅ |
-| AC-19 — sign up with valid data → the collection with the shirts | FR-16, FR-18 | `e2e/auth.spec.ts:29 › AC-19 …`; `api/auth-api.test.ts › sign-up returns an HS256 JWT in an httpOnly, SameSite=Strict cookie limited to /api` | auto | ✅ |
-| AC-20 — wrong value: the field says what is wrong in the page language and gets focus | FR-16, NFR-03, NFR-08 | `e2e/auth.spec.ts:55 › AC-20 …`; `api/auth-api.test.ts › sign-up checks the name and the password` | auto | ✅ |
-| AC-21 — Enter on a shirt opens it; arrows move, Esc closes, focus returns | FR-18, NFR-03 | `e2e/auth.spec.ts:69 › AC-21 …`; `e2e/auth.spec.ts:125 › the room and the grid …` (also a click on a deep shirt in the room opens that shirt, D-01) | auto | ✅ |
-| AC-22 — after sign-out the old token does not open the collection | FR-17, NFR-10 | `e2e/auth.spec.ts:85 › AC-22 …`; `api/auth-api.test.ts › logout revokes the token on the server, not just in the browser` | auto | ✅ |
-| AC-23 — account deleted with the password, cannot sign in again | FR-19, NFR-11 | `e2e/auth.spec.ts:95 › AC-23 …`; `api/auth-api.test.ts › an account can be deleted with its password, and is gone` | auto | ✅ |
-| AC-24 — the menu links to the collection and to sign in | FR-18, NFR-02 | `e2e/auth.spec.ts:107 › AC-24 …`; `e2e/redesign.spec.ts:109 › log 018: after typing on the sign-up pass the menu still opens …` | auto | ✅ |
+| AC-18 — visitor on `/en/shirts` is sent to sign in; list and photos answer 401 | FR-18, NFR-10 | `e2e/auth.spec.ts:22 › AC-18 …`; `api/auth-api.test.ts › a visitor is not signed in and cannot see the collection or its photos` | auto | ✅ |
+| AC-19 — sign up with valid data → the collection with the shirts | FR-16, FR-18 | `e2e/auth.spec.ts:36 › AC-19 …`; `api/auth-api.test.ts › sign-up returns an HS256 JWT in an httpOnly, SameSite=Strict cookie limited to /api` | auto | ✅ |
+| AC-20 — wrong value: the field says what is wrong in the page language and gets focus | FR-16, NFR-03, NFR-08 | `e2e/auth.spec.ts:62 › AC-20 …`; `api/auth-api.test.ts › sign-up checks the name and the password` | auto | ✅ |
+| AC-21 — Enter on a shirt opens it; arrows move, Esc closes, focus returns | FR-18, NFR-03 | `e2e/auth.spec.ts:76 › AC-21 …`; `e2e/auth.spec.ts:132 › the room and the grid …` (also a click on a deep shirt in the room opens that shirt, D-01) | auto | ✅ |
+| AC-22 — after sign-out the old token does not open the collection | FR-17, NFR-10 | `e2e/auth.spec.ts:92 › AC-22 …`; `api/auth-api.test.ts › logout revokes the token on the server, not just in the browser` | auto | ✅ |
+| AC-23 — account deleted with the password, cannot sign in again | FR-19, NFR-11 | `e2e/auth.spec.ts:102 › AC-23 …`; `api/auth-api.test.ts › an account can be deleted with its password, and is gone` | auto | ✅ |
+| AC-24 — the menu links to the collection and to sign in | FR-18, NFR-02 | `e2e/auth.spec.ts:114 › AC-24 …`; `e2e/redesign.spec.ts:109 › log 018: after typing on the sign-up pass the menu still opens …` | auto | ✅ |
 | AC-25 — forged, tampered, expired, `alg: none`, `HS512`, wrong-issuer token = signed out | FR-17, NFR-10 | `api/auth-api.test.ts › AC-25 …`; `api/auth-api.test.ts › the token opens the account by cookie and by Bearer header` | auto | ✅ |
 | AC-26 — five wrong passwords → 429 with `Retry-After`, the same for unknown names | NFR-10 | `api/auth-api.test.ts › AC-26 …` | auto | ✅ |
 
@@ -53,12 +56,13 @@ person (manual).
 | FR-05 Home: intro, photo, entry points | `e2e/redesign.spec.ts:218 › Home (log 010): … four keys that lead into the site`, `:186 › Home: the round sticker opens Contact` | ✅ |
 | FR-10 Future: plans | `e2e/i18n.spec.ts:26` (page exists in 4 languages with its title), axe on `/en/future` | ✅ (content check is Rodion's) |
 | FR-15 animated transitions that do not block content | `e2e/redesign.spec.ts:51 › every page has its own transition and each one ends on the new page with the curtain gone`; `:133` Music transition | ✅ |
-| NFR-03 accessibility (axe) | `e2e/a11y.spec.ts:6` (7 pages) and `e2e/auth.spec.ts:116` (3 account pages): no serious/critical violations, WCAG 2.1 AA tags | ✅ |
+| NFR-03 accessibility (axe) | `e2e/a11y.spec.ts:6` (7 pages) and `e2e/auth.spec.ts:123` (3 account pages): no serious/critical violations, WCAG 2.1 AA tags | ✅ |
 | NFR-05 initial JS < 200 KB gzip | `npm run build`: `index-*.js` 181.5 KB gzip | ✅ |
-| NFR-06 HTTPS, headers | `public/.htaccess` (redirect, CSP, nosniff, Referrer-Policy) | 👤 checkable only on the deployed site (T8) |
+| NFR-06 HTTPS, headers | `public/.htaccess` (redirect, CSP, nosniff, Referrer-Policy, Permissions-Policy); live site: http → https, headers present, no console warning about them (AR-03, log 021) | ✅ checked on https://rodion-t.rf.gd |
 | NFR-07 maintainability | CI: lint → type-check → unit + API → build → media check → e2e (`.github/workflows/ci.yml`) | ✅ CI green on `main` |
 | NFR-09 compatibility | Chromium, WebKit, mobile profile in Playwright | ⚠️ Firefox only in the config (not on this machine); 👤 real phone |
-| NFR-12 hosting fit | same PHP code on SQLite (tests) and MySQL (host) | 👤 needs the InfinityFree database (T8) |
+| NFR-10 rate limits that hold on the real host | `api/auth-api.test.ts › AR-04: sign-ups have one limit for the whole site, whatever X-Forwarded-For says`; live check of how InfinityFree sets the visitor's address (log 021) | ✅ |
+| NFR-12 hosting fit | same PHP code on SQLite (tests) and MySQL (host) | ✅ live: sign-up, sign-in and the collection work on InfinityFree MySQL (launch.md) |
 
 ## Still open before release
 
