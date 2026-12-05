@@ -13,12 +13,19 @@ async function signUpByApi(page: Page) {
   const name = uniq();
   const r = await page.request.post('/api/register.php', { data: { username: name, password: PASS } });
   expect(r.status()).toBe(201);
+  // the sign-up form also leaves this hint ("somebody signed in on this device", auth.tsx); without it the
+  // collection sends to sign-in without asking the server (AR-07)
+  await page.addInitScript(() => localStorage.setItem('rt_auth', '1'));
   return name;
 }
 
 test('AC-18: a visitor is sent from the collection to sign in, and the photos stay closed', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (r) => r.url().includes('/api/') && asked.push(new URL(r.url()).pathname));
   await open(page, '/en/shirts');
   await expect(page).toHaveURL(/\/en\/login\?next=%2Fen%2Fshirts/);
+  // AR-07: nobody signed in on this device, so the page itself asks the API nothing (no 401 in the console)
+  expect(asked).toEqual([]);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sign in');
   expect((await page.request.get('/api/shirts.php')).status()).toBe(401);
   expect((await page.request.get('/api/shirt-photo.php?f=test-1.webp')).status()).toBe(401);

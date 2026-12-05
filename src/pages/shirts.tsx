@@ -25,13 +25,20 @@ export function ShirtsPage() {
   const l = isLang(lang) ? lang : DEFAULT_LANG;
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { user, signedIn, signedOut } = useAuth();
+  const { user, status, signedIn, signedOut } = useAuth();
   const root = useRef<HTMLElement>(null);
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [open, setOpen] = useState<number | null>(null);
   useReveal(root, [load.state]);
 
   const fetchAll = useCallback(() => {
+    const toLogin = () => void navigate(`/${l}/login?next=${encodeURIComponent(pathname)}`, { replace: true });
+    // nobody has signed in on this device (auth.tsx knows it without a request): straight to sign-in, no request
+    // that can only end in 401 (agentic review AR-07). Everyone else is checked by the server, as before.
+    if (status === 'known' && !user) {
+      toLogin();
+      return;
+    }
     let live = true;
     api
       .shirts()
@@ -48,7 +55,7 @@ export function ShirtsPage() {
         const code = e instanceof ApiError ? e.code : 'network';
         if (code === 'unauthorized') {
           signedOut();
-          void navigate(`/${l}/login?next=${encodeURIComponent(pathname)}`, { replace: true });
+          toLogin();
         } else setLoad({ state: 'error', code });
       });
     return () => {
