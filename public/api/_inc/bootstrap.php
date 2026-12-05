@@ -27,6 +27,9 @@ const RT_LIMITS = [
     'login_ip' => [10, 900],
     'login_user' => [5, 900],
     'register_ip' => [5, 3600],
+    // the whole site: on InfinityFree REMOTE_ADDR is taken from X-Forwarded-For, which the client writes, so the per-IP
+    // limits there can be dodged (checked on the live host, agentic review AR-04, log 021)
+    'register_all' => [20, 3600],
 ];
 
 header('Content-Type: application/json; charset=utf-8');
@@ -280,7 +283,9 @@ function rt_key(string $s): string
 
 function rt_ip_key(): string
 {
-    // REMOTE_ADDR only: X-Forwarded-For is written by the client and would let anyone dodge the limit
+    // REMOTE_ADDR only: X-Forwarded-For is written by the client and would let anyone dodge the limit. InfinityFree's
+    // front server copies the client's X-Forwarded-For into REMOTE_ADDR all the same (AR-04), so there this key is a
+    // speed bump, not a wall; register_all and the per-name limits hold
     return rt_key('ip:' . ($_SERVER['REMOTE_ADDR'] ?? ''));
 }
 

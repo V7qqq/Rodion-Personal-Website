@@ -5,7 +5,8 @@ require __DIR__ . '/_inc/bootstrap.php';
 
 $d = rt_json();
 $ip = rt_ip_key();
-$wait = rt_blocked('register_ip', $ip);
+$all = rt_key('all'); // one counter for the whole site (AR-04)
+$wait = max(rt_blocked('register_ip', $ip), rt_blocked('register_all', $all));
 if ($wait) rt_too_many($wait);
 
 $name = trim(rt_str($d, 'username'));
@@ -15,6 +16,7 @@ if (strlen($pass) < RT_PASS_MIN || strlen($pass) > RT_PASS_MAX || strcasecmp($pa
     rt_fail(422, 'weak_password');
 }
 rt_note('register_ip', $ip);
+rt_note('register_all', $all);
 
 $db = rt_db();
 $st = $db->prepare('SELECT 1 FROM users WHERE username_key = ?');

@@ -36,7 +36,7 @@ export default defineConfig({
             env: {
               RT_API_DB: `${process.cwd()}/.data/e2e-${Date.now()}.sqlite`,
               RT_API_SHIRTS: `${process.cwd()}/tests/e2e/fixtures/shirts`,
-              RT_API_LIMITS: JSON.stringify({ register_ip: [1000, 3600], login_ip: [1000, 900] }),
+              RT_API_LIMITS: JSON.stringify({ register_ip: [1000, 3600], register_all: [1000, 3600], login_ip: [1000, 900] }),
             },
           },
         ]

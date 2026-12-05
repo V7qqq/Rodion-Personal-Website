@@ -76,7 +76,8 @@ describe.skipIf(!hasPhp)('accounts API (PHP + JWT)', () => {
         RT_API_DB: join(dir, 'test.sqlite'),
         RT_API_SECRET: SECRET,
         RT_API_SHIRTS: shirts,
-        RT_API_LIMITS: JSON.stringify({ register_ip: [100, 3600], login_ip: [100, 900] }),
+        // register_all is low on purpose: the last test fills it (AR-04)
+        RT_API_LIMITS: JSON.stringify({ register_ip: [100, 3600], register_all: [12, 3600], login_ip: [100, 900] }),
       },
       stdio: 'ignore',
     });
@@ -209,5 +210,21 @@ describe.skipIf(!hasPhp)('accounts API (PHP + JWT)', () => {
     expect((await call('account-delete.php', { body: { password: 'correct horse' }, jwt })).status).toBe(200);
     expect((await call('me.php', { jwt })).body).toEqual({ user: null });
     expect((await call('login.php', { body: { username: 'gleb', password: 'correct horse' } })).status).toBe(401);
+  });
+
+  // last on purpose: it fills the site-wide sign-up limit (12 here, 20 an hour on the host)
+  it('AR-04: sign-ups have one limit for the whole site, whatever X-Forwarded-For says', async () => {
+    let status = 0;
+    for (let i = 0; i < 13 && status !== 429; i++) {
+      const fake = `203.0.113.${i + 1}`; // a new "address" every time, as a script on InfinityFree could send
+      const r = await call('register.php', {
+        body: { username: `bulk_${i}`, password: 'correct horse' },
+        headers: { 'X-Forwarded-For': fake },
+      });
+      status = r.status;
+      if (status === 429) expect(r.body.error).toBe('too_many');
+    }
+    // register_ip (100) is far away, so the 429 can only come from register_all
+    expect(status).toBe(429);
   });
 });
