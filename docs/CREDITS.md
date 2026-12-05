@@ -44,7 +44,7 @@ Every reused component, asset and tool (TSIS T3: "identify and license every reu
 | Student reviews | their authors on Preply | short quotes, first names only, linked to the source |
 | Guitar videos | performance by Rodion; songs are covers of other artists | short clips; full versions on YouTube |
 | Textbook «Привет, Россия!» exercise shown in the platform screenshot (one dialogue, two hint boxes) | the publisher | a screenshot of Rodion's platform, not a page scan; shown by Rodion's decision (DEC-29); no textbook pages reproduced |
-| Spotify «Your Top Songs 2026» (song titles and artists on the Music page) | Rodion's listening data; titles and names belong to the artists | facts only: no covers, no Spotify logo, no screenshot published |
+| Spotify «Your Top Songs 2026» (song titles and artists) | Rodion's listening data; titles and names belong to the artists | not on the site any more: Rodion removed the song list on 2026-12-03 (C-17); no covers, logo or screenshot were ever published |
 | Beebo Board screenshot and description | Beebo Board authors (`DTravkov/beebo-board`), Apache-2.0 | screenshot of the running app; description from its README; Rodion is a contributor |
 | Photo of school No. 76 (Education page, draft) | ⚠️ unknown: given by Rodion, source not recorded | TODO(rodion): source + license, or replace with an own photo before release |
 | Photo of the KBTU main building (Education page, draft) | ⚠️ unknown: given by Rodion, source not recorded | TODO(rodion): source + license, or replace with an own photo before release |
