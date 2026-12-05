@@ -1,7 +1,7 @@
 # T3 — Software design: architecture, navigation, multilingual plan
 
 Version 0.1 · 2026-12-03 · Owner: Rodion · Status: **draft for Checkpoint #02**
-Related: [requirements](../requirements.md) · [design system](design-system.md) · [wireframes](wireframes/) · [decisions](../DECISIONS.md)
+Related: [design system](design-system.md) · [wireframes](wireframes/)
 
 > **What changed after v0.1** (agentic review AR-01, 2026-12-05). DEC-30 replaced the 3D hero (`HeroStrings`,
 > `StringsScene` on React Three Fiber, `StringsPoster`) with the R intro and a starry 2D-canvas sky

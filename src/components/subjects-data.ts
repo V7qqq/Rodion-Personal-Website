@@ -1,4 +1,4 @@
-/** KBTU subjects by semester (docs/content-inventory.md §1a): names only, no course codes, no grades.
+/** KBTU subjects by semester: names only, no course codes, no grades.
  *  The ids are keys in education.subjects / education.semesters of src/locales; the last semester is in progress. */
 export const SEMESTERS = [
   { id: 'f24', now: false, subjects: ['pp1', 'calc1', 'linalg', 'ict', 'history', 'english'] },

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { open } from './helpers';
 
-/* Checks for Rodion's change requests of 3–4 Dec 2026 (docs/ai-log/006–008): UNT block, new Music, Teaching without the
+/* Checks for Rodion's change requests of 3–4 Dec 2026: UNT block, new Music, Teaching without the
    languages block, one composition at any desktop zoom (DEC-32), and the per-page transitions. */
 
 test('DEC-31: Education shows the school average and the UNT result with every subject', async ({ page }) => {

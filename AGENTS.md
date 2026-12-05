@@ -36,14 +36,14 @@ password hash.
    Kazakh letters (ә ғ қ ң ө ұ ү һ і) must render on the deployed site.
 4. **No private data.** Never add a phone number, home address, grades/GPA (one exception, decided by Rodion: his
    school average and UNT result on Education, DEC-31), ID numbers, documents, or photos of
-   other people without consent. Content is classified in `docs/content-inventory.md`; only items marked `public` ship.
+   other people without consent. Only content that Rodion marked `public` ships.
 5. **No fabricated claims.** Never invent facts about Rodion (achievements, subjects, dates, certificates, skills).
    If content is missing, insert `TODO(rodion): <what is needed>` and keep going; a release is blocked while any TODO
    remains in `src/locales/`.
 6. **No secrets in git.** Use `.env` (ignored) + `.env.example`. Public form keys must be documented as public-by-design.
 7. **Nothing paid.** Free tiers only (InfinityFree subdomain, free SSL, free form endpoint if used).
 
-## 3. Stack (DEC-02, changed by DEC-30 on 2026-12-03; see `docs/DECISIONS.md`)
+## 3. Stack (DEC-02, changed by DEC-30 on 2026-12-03)
 
 | Layer | Choice |
 |---|---|
@@ -58,7 +58,7 @@ password hash.
 | Tests | Vitest + React Testing Library (unit), Vitest + `php -S` (API integration), Playwright + `@axe-core/playwright` (e2e, a11y), Playwright LCP/CLS measurement with Lighthouse's network profile |
 | Quality | ESLint + Prettier, GitHub Actions CI (lint → test → build) |
 
-Adding any dependency requires: a reason, its license, and an entry in `docs/TECH-NOTES.md`.
+Adding any dependency requires: a reason and its license (listed in `docs/CREDITS.md`).
 Prefer no dependency over a small one.
 
 ## 4. Repository map
@@ -67,15 +67,9 @@ Prefer no dependency over a small one.
 AGENTS.md            ← you are here (CLAUDE.md imports it)
 README.md            ← project overview for humans
 docs/
-  PLAN.md            ← phases, schedule, ideas, risks (Russian)
-  TSIS-CHECKLIST.md  ← every TSIS requirement → owner → artifact → status
-  DECISIONS.md       ← decision log (who decided, trade-offs)
-  TECH-NOTES.md      ← running notes on every technology used (Russian)
-  ai-log/            ← AI exchanges evidence (Rodion's prompts, edited for language, DEC-47 + outcomes)
-  requirements.md, content-inventory.md, privacy-ethics.md, CREDITS.md
+  CREDITS.md         ← every reused asset and library with source and license
+  accounts-setup.md  ← setting up the PHP API and the database on the host
   design/            ← design-system.md (tokens), architecture.md, uml/*.mmd, wireframes/
-  traceability.md, test-report.md, agentic-review.md, launch.md, screenshots/
-  (planned) reflection.md — written by Rodion
 src/
   locales/           ← {kk,ru,en,es}/translation.json — all text lives here, never in components
   shell/             ← header, menu, language switch, route transitions, env helpers
@@ -133,16 +127,16 @@ skills-lock.json     ← agent skills; restore with `npx skills install`
 
 ## 7. AI workflow rules (TSIS T7 — mandatory)
 
-1. **Log meaningful exchanges** in `docs/ai-log/` (planning, implementation, testing, debugging, refactoring, review):
+1. **Log meaningful exchanges** outside the repository, for `03_AI_Evidence.pdf` (planning, implementation, testing, debugging, refactoring, review):
    Rodion's prompt in edited wording (typos, slang and rude words fixed; meaning, order, links and commands kept,
    DEC-47; prompts to subagents verbatim), tool + model, date, what output was used, problems found, what Rodion changed, how it was verified.
-2. **Keep `docs/TECH-NOTES.md` current:** whenever a new technology, library, tool, or technique is introduced,
-   add or update its entry in the same commit.
-3. **Record decisions** in `docs/DECISIONS.md` with who decided. Rodion decides; the agent proposes with trade-offs.
+2. **Technology notes:** whenever a new technology, library, tool, or technique is introduced, note the reason, and
+   list its license in `docs/CREDITS.md` in the same commit.
+3. **Record decisions** with who decided. Rodion decides; the agent proposes with trade-offs.
 4. **Human-verification:** the agent never marks a TSIS item done on its own claim. Items that only a human can do
    (user testing with another person, translation review, InfinityFree account, teacher checkpoints, reflection)
-   are owned by Rodion in `docs/TSIS-CHECKLIST.md`.
-5. **Agentic review** findings go to `docs/agentic-review.md` as accepted / corrected / rejected with reasons.
+   are owned by Rodion.
+5. **Agentic review** findings are recorded in the report as accepted / corrected / rejected with reasons.
 
 ## 8. Acceptance criteria (Definition of Done, from TSIS)
 

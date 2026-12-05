@@ -1,6 +1,6 @@
 // Asset pipeline (B-06, NFR-04/05): originals stay outside the repo in ../ (Desktop/software website/);
 // published copies are resized WebP files in public/media/ with all metadata removed (sharp drops EXIF/GPS
-// unless asked to keep it). Only items classified "public" in docs/content-inventory.md are listed here.
+// unless asked to keep it). Only items Rodion classified "public" are listed here.
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { mkdir, stat } from 'node:fs/promises';

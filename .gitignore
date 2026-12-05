@@ -14,7 +14,7 @@ test-results/
 !.env.example
 
 # Private source material: raw photos/videos stay outside the repo until
-# Rodion classifies them as "public" in docs/content-inventory.md
+# Rodion classifies them as "public"
 private/
 raw-assets/
 
