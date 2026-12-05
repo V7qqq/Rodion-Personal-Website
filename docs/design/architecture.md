@@ -255,6 +255,12 @@ flowchart TB
   contact -.link.-> ext3
 ```
 
+### Component diagram v1.0 (as built, 2026-12-05)
+
+The diagram above is the v0.1 design. This one shows the site as it was launched: the R intro and the canvas sky
+instead of the 3D hero (DEC-30), no Telegram (DEC-36), accounts and the PHP API on InfinityFree (DEC-41).
+Source: [`uml/components-v1.mmd`](uml/components-v1.mmd) · Rendered: [`uml/components-v1.png`](uml/components-v1.png)
+
 ## 9. Accounts API (DEC-41)
 
 ```

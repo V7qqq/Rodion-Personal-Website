@@ -1,0 +1,46 @@
+%% Component diagram v1.0, as built (2026-12-05). The v0.1 design is components.mmd; DEC-30 replaced the 3D hero
+%% with the R intro and a 2D canvas sky, DEC-36 removed Telegram, DEC-41 added accounts and the PHP API.
+flowchart LR
+  subgraph browser["Browser: static SPA built by Vite, one JS + one CSS file (DEC-48)"]
+    direction TB
+    main["main.tsx + app.tsx<br/>i18n init, routes /:lang/…"]
+    root["RootRedirect<br/>/ → saved / browser / en"]
+    layout["LanguageLayout<br/>checks lang; html lang,<br/>title, description"]
+    shell["src/shell<br/>Header (R mark, language switcher)<br/>Menu · PageTransition · Footer<br/>env.ts (reduced motion, touch)"]
+    home["src/home<br/>Intro (R is drawn)<br/>Hero: canvas 2D sky,<br/>keyword pile, ink footer"]
+    pages["src/pages<br/>Education · Teaching · Code<br/>Music · Future · Contact<br/>Sign in / Sign up · Collection · 404"]
+    comps["src/components<br/>SubjectsWheel · UntScore · Odometer<br/>ReviewQuote · VideoFacade<br/>EmailReveal · RevealTitle"]
+    shirtmod["src/shirts<br/>Vault (room ⇄ grid)<br/>Viewer (dialog) · Account"]
+    authc["src/auth<br/>API client + AuthProvider"]
+    i18n["src/i18n<br/>i18next"]
+    locales[("locales kk / ru / en / es<br/>translation.json")]
+    media[("public/media<br/>WebP, no EXIF")]
+    main --> root
+    main --> layout
+    main --> i18n --> locales
+    layout --> shell
+    layout --> home
+    layout --> pages
+    pages --> comps
+    pages --> shirtmod
+    pages --> authc
+    shirtmod --> authc
+    home --> media
+    pages --> media
+  end
+
+  subgraph host["InfinityFree: Apache + PHP + MySQL"]
+    direction TB
+    htaccess[".htaccess<br/>HTTPS, SPA fallback,<br/>security headers"]
+    api["api/*.php<br/>register · login · logout · me<br/>shirts · shirt-photo · account-delete"]
+    boot["_inc/bootstrap.php<br/>JWT HS256 · PDO · rate limits"]
+    db[("MySQL<br/>users, attempts")]
+    photos[("_private/shirts<br/>closed to the web")]
+    api --> boot --> db
+    api -->|"only with a valid JWT"| photos
+  end
+
+  ext["YouTube · Preply · GitHub<br/>(links, new tab)"]
+
+  authc -->|"fetch /api, httpOnly cookie rt_jwt"| api
+  comps -.->|link| ext
