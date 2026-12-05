@@ -80,7 +80,7 @@ served only to signed-in visitors by a PHP API with a MySQL database on Infinity
 | FR-11 | Contact shows professional links and a privacy statement; no phone number or home address. | Must |
 | FR-12 | Unknown routes show a translated 404 page with links back to Home. | Should |
 | FR-13 | Every page has its own translated `<title>` and meta description. | Must |
-| FR-14 | The Home page has an animated 3D hero; if WebGL is unavailable or reduced motion is on, a static image is shown. | Should |
+| FR-14 | The Home page has an animated hero (intro and canvas sky); with reduced motion it is shown still. _Was "3D hero with WebGL"; changed by DEC-30, no WebGL._ | Should |
 | FR-15 | Navigation between pages uses animated transitions that do not block content. | Could |
 | FR-16 | A visitor can create an account with a user name and a password (open sign-up); the server checks the rules again. | Must (DEC-41) |
 | FR-17 | A user can sign in and out; the session is a JWT (HS256) in an httpOnly cookie, and signing out revokes it on the server. | Must (DEC-41) |
@@ -133,11 +133,11 @@ used, so that I can judge Rodion's skills.
 
 **US-06 — Mobile visitor.** As a visitor on a phone, I want the site to be fast and readable, so that I do not leave.
 - **AC-11** Given a 360 px wide screen, when I scroll any page, then there is no horizontal scroll and the menu is usable by touch. *(NFR-01)*
-- **AC-12** Given a mid-range phone on 4G, when I open Home, then the main content is visible in under 2.5 s even before the 3D scene loads. *(NFR-05, FR-14)*
+- **AC-12** Given a mid-range phone on 4G, when I open Home, then the main content is visible in under 2.5 s even before the hero animation runs. *(NFR-05, FR-14)*
 
 **US-07 — Visitor with motion sensitivity / keyboard user.** As a visitor who uses a keyboard and has reduced motion
 enabled, I want to use the whole site without animations getting in the way, so that it is comfortable.
-- **AC-13** Given reduced motion is on, when I open Home, then the 3D scene is replaced by a static image and transitions are instant. *(FR-14, NFR-03)*
+- **AC-13** Given reduced motion is on, when I open Home, then the intro does not run, the hero stays still and transitions are instant. *(FR-14, NFR-03)*
 - **AC-14** Given I use only the keyboard, when I press Tab from the top, then a skip-link appears first and every link and control is reachable with a visible focus. *(NFR-03)*
 
 **US-08 — Rodion protects his privacy.** As the site owner, I want no hidden personal data to be published, so that
@@ -170,14 +170,14 @@ are under my control.
 
 | # | Item | Covers | Priority | Iteration |
 |---|---|---|---|---|
-| B-01 | Scaffold: Vite + React + TS + Router + Tailwind, CI | NFR-07 | Must | 1 |
+| B-01 | Scaffold: Vite + React + TS + Router + plain CSS (Tailwind dropped, DEC-30), CI | NFR-07 | Must | 1 |
 | B-02 | i18n core with i18next + react-i18next: `/:lang` routes, switcher, remembered language, `lang` + `<title>` | FR-02/03/04/13 | Must | 1 |
 | B-03 | Content files kk/ru/en/es for all pages + key-parity test | FR-05…11, NFR-08 | Must | 1 |
 | B-04 | Layout, navigation, footer, skip-link, 404 | FR-01/12, NFR-02/03 | Must | 1 |
 | B-05 | Pages: Home, Education, Code, Teaching, Music, Future, Contact | FR-05…11 | Must | 1 |
 | B-06 | Asset pipeline: resize, WebP/AVIF, strip EXIF; video clips ≤ 4 MB | NFR-04/05 | Must | 1 |
 | B-07 | `.htaccess` (HTTPS, SPA fallback, headers) + first InfinityFree deploy | NFR-06, CON-2 | Must | 1 |
-| B-08 | 3D hero (R3F) with poster fallback | FR-14 | Should | 2 |
+| B-08 | Animated hero: R intro + canvas sky, still on reduced motion (was "3D hero (R3F)", DEC-30) | FR-14 | Should | 2 |
 | B-09 | Scroll + page-transition animations, reduced-motion tiers | FR-15, NFR-03 | Should | 2 |
 | B-10 | Playwright e2e + axe + Lighthouse; traceability table | T6 | Must | 2 |
 | B-11 | Rodion reviews all translations + manual test with another person | NFR-08, T6 | Must | 2 |

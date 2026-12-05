@@ -13,7 +13,8 @@ The grade depends as much on **traceable engineering evidence** as on the site i
 traceable: requirement → design → code → test → review → deployment.
 
 **In scope:** static multi-route site, four languages (kk / ru / en / es), responsive desktop + mobile, a dark cinematic
-look with a lazy-loaded 3D hero and scroll/page animations, contact form with validation, automated tests.
+look with an animated intro, a starry 2D-canvas sky and scroll/page animations (no WebGL, DEC-30), contact by e-mail
+revealed on click (DEC-21), automated tests.
 Since DEC-41 (Rodion, 2026-12-04): accounts with JWT (open sign-up) and the page "My T-shirt collection", served only
 to signed-in users by a small PHP API (`public/api/`) with the host's MySQL.
 
@@ -42,19 +43,19 @@ password hash.
 6. **No secrets in git.** Use `.env` (ignored) + `.env.example`. Public form keys must be documented as public-by-design.
 7. **Nothing paid.** Free tiers only (InfinityFree subdomain, free SSL, free form endpoint if used).
 
-## 3. Stack (decided by Rodion on 2026-12-03, see `docs/DECISIONS.md`)
+## 3. Stack (DEC-02, changed by DEC-30 on 2026-12-03; see `docs/DECISIONS.md`)
 
 | Layer | Choice |
 |---|---|
 | UI | React 19 + TypeScript |
 | Build | Vite (static output in `dist/`) |
 | Routing | React Router, language as first path segment: `/kk/…`, `/ru/…`, `/en/…`, `/es/…` |
-| 3D | Three.js via React Three Fiber (`@react-three/fiber`) + `@react-three/drei`, **lazy-loaded** |
-| Motion | Motion (`motion/react`) for UI & route transitions; GSAP + ScrollTrigger only where scroll-scrubbed timelines need it |
-| Styling | Tailwind CSS v4 + CSS custom properties for design tokens (dark theme) |
+| Motion | **GSAP** (`gsap`) for the intro, route transitions and scroll-linked effects; CSS transitions for small states (DEC-30) |
+| Graphics | Canvas 2D (the sky on Home) and CSS 3D transforms (rooms on Code and the collection). **No WebGL**: Three.js / React Three Fiber were planned (DEC-02) and dropped by DEC-30 |
+| Styling | Plain CSS with custom properties for design tokens (dark theme), one CSS file per area; no Tailwind (DEC-30) |
 | i18n | **i18next + react-i18next** (DEC-25): JSON resources `src/locales/{kk,ru,en,es}/translation.json`, typed keys, language taken from the URL |
 | Accounts (DEC-41) | PHP 7.4+ API in `public/api/`: PDO (MySQL on the host, SQLite locally), JWT HS256 via `hash_hmac`, bcrypt, httpOnly cookie |
-| Tests | Vitest + React Testing Library (unit), Vitest + `php -S` (API integration), Playwright + `@axe-core/playwright` (e2e, a11y), Lighthouse |
+| Tests | Vitest + React Testing Library (unit), Vitest + `php -S` (API integration), Playwright + `@axe-core/playwright` (e2e, a11y), Playwright LCP/CLS measurement with Lighthouse's network profile |
 | Quality | ESLint + Prettier, GitHub Actions CI (lint → test → build) |
 
 Adding any dependency requires: a reason, its license, and an entry in `docs/TECH-NOTES.md`.
@@ -73,13 +74,19 @@ docs/
   ai-log/            ← AI exchanges evidence (Rodion's prompts, edited for language, DEC-47 + outcomes)
   requirements.md, content-inventory.md, privacy-ethics.md, CREDITS.md
   design/            ← design-system.md (tokens), architecture.md, uml/*.mmd, wireframes/
-  (planned) traceability.md, test-report.md, agentic-review.md, launch.md, reflection.md
-src/ (planned after design approval)
+  traceability.md, test-report.md, agentic-review.md, launch.md, screenshots/
+  (planned) reflection.md — written by Rodion
+src/
   locales/           ← {kk,ru,en,es}/translation.json — all text lives here, never in components
-  components/        ← presentational components
-  pages/             ← one file per route
-  three/             ← R3F scene(s), lazy-loaded
+  shell/             ← header, menu, language switch, route transitions, env helpers
+  home/              ← Home: intro, hero with the canvas sky, keyword pile
+  pages/             ← one file per route (+ its CSS)
+  components/        ← parts shared by the inner pages
+  shirts/            ← the collection: vault (room / grid), viewer, account
+  auth/              ← API client and sign-in state
+  motion/            ← reveal and text-scramble helpers
   i18n/              ← i18next init, supported languages, URL ↔ language sync, typed resources
+scripts/             ← local PHP API runner, media checks
 public/              ← static assets, .htaccess, robots.txt
   api/               ← PHP accounts API (DEC-41); _inc/ (code, config, schema) and _private/ (photos) closed to the web
 tests/               ← Playwright e2e; api/ = PHP API integration tests; unit/
@@ -88,9 +95,6 @@ skills-lock.json     ← agent skills; restore with `npx skills install`
 ```
 
 ## 5. Commands
-
-> The app is not scaffolded yet: code is generated only after requirements (T1) and design (T3) are approved,
-> because TSIS T4 requires the first version to be generated *from* them. Commands below become valid then.
 
 | Command | Purpose |
 |---|---|
@@ -114,10 +118,10 @@ skills-lock.json     ← agent skills; restore with `npx skills install`
 - **Motion rules** (use the `60fps-animation`, `accessible-animation` skills):
   animate only `transform` and `opacity`; respect `prefers-reduced-motion` (tiered: reduce, don't break);
   no content hidden behind an animation that might not run.
-- **3D rules** (use `react-three-fiber`, `threejs-webgl` skills): the 3D hero is decorative, `aria-hidden`,
-  lazy-loaded after first paint, paused when off-screen, replaced by a static poster when WebGL is missing,
-  on reduced motion, or on low-power devices. Text content never depends on WebGL.
-- **Performance budget (mobile):** LCP < 2.5 s, CLS < 0.1, initial JS < 200 KB gzip (3D chunk excluded, loaded lazily).
+- **Canvas and 3D-look rules:** the sky canvas and the CSS 3D rooms are decorative (`aria-hidden`), paused when
+  off-screen or when the tab is hidden, and still under reduced motion. Text content never depends on them.
+  No WebGL without a new decision (DEC-30).
+- **Performance budget (mobile):** LCP < 2.5 s, CLS < 0.1, initial JS < 200 KB gzip.
 - **Language switching:** available in the header of every page; switching keeps the same page
   (`/ru/education` → `/en/education`); choice is remembered in `localStorage`; `/` redirects by saved choice,
   then by `navigator.language`, else `/en/`.

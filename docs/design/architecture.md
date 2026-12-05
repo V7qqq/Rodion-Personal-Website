@@ -3,6 +3,12 @@
 Version 0.1 · 2026-12-03 · Owner: Rodion · Status: **draft for Checkpoint #02**
 Related: [requirements](../requirements.md) · [design system](design-system.md) · [wireframes](wireframes/) · [decisions](../DECISIONS.md)
 
+> **What changed after v0.1** (agentic review AR-01, 2026-12-05). DEC-30 replaced the 3D hero (`HeroStrings`,
+> `StringsScene` on React Three Fiber, `StringsPoster`) with the R intro and a starry 2D-canvas sky
+> (`src/home/hero.tsx`, `intro.tsx`, `sky.ts`), Motion with GSAP and Tailwind with plain CSS. Telegram was taken off
+> the site (DEC-36). The tables and diagrams below keep the v0.1 design so the T3 → T4 trace stays readable; rows
+> that changed are marked.
+
 ## 1. Architecture overview
 
 A **static single-page application**. Vite builds React + TypeScript into plain files; InfinityFree (Apache) only serves
@@ -55,7 +61,7 @@ External links only: YouTube (full videos) · Preply (profile) · Telegram
 | Shell | `Header`, `Nav`, `LanguageSwitcher`, `Footer`, `SkipLink` | same on every page |
 | Pages | `Home`, `Education`, `Code`, `Teaching`, `Music`, `Future`, `Contact`, `NotFound` | page content via `t()` only |
 | UI | `PageMeta`, `Figure`, `VideoClip`, `ReviewQuote`, `EmailReveal` | reusable pieces |
-| 3D | `HeroStrings` (lazy), `StringsScene` (R3F), `StringsPoster` (SVG) | the one animated moment; fallback without WebGL / with reduced motion |
+| 3D | `HeroStrings` (lazy), `StringsScene` (R3F), `StringsPoster` (SVG) — **replaced by DEC-30**: `Intro`, `Hero` with the canvas sky | the one animated moment; fallback without WebGL / with reduced motion |
 
 ## 4. Language-switching mechanism (i18next, DEC-25)
 
@@ -89,11 +95,11 @@ External links only: YouTube (full videos) · Preply (profile) · Telegram
 
 | ID | Decision | Alternatives | Trade-off accepted |
 |---|---|---|---|
-| DD-1 (DEC-02) | React + Vite + React Three Fiber SPA | vanilla JS + GSAP; plain HTML | bigger JS and SPA fallback needed, in exchange for declarative 3D and components |
+| DD-1 (DEC-02, changed by DEC-30) | React + Vite + React Three Fiber SPA (built without R3F: GSAP + canvas 2D) | vanilla JS + GSAP; plain HTML | bigger JS and SPA fallback needed, in exchange for declarative 3D and components |
 | DD-2 (DEC-08) | Language in the URL path | localStorage only; separate copies of the site | slightly more routing logic, in exchange for shareable links per language and correct `lang` per page |
 | DD-3 (DEC-25) | i18next + react-i18next | own typed dictionaries | +~15 KB gzip, in exchange for a standard, plurals, fallback, JSON that non-developers can review |
 | DD-4 | SPA with `.htaccess` fallback, no pre-rendering | pre-render every route × language to static HTML (SSG) | without JS the page is empty (a `<noscript>` message with plain links is shown) and crawlers see less; in exchange for a simpler build in a 4-day project. SSG is the first "next improvement" |
-| DD-5 | 3D only on Home, lazy-loaded, poster fallback | 3D background on every page | less spectacle, in exchange for speed on phones (NFR-05) and accessibility |
+| DD-5 (changed by DEC-30) | 3D only on Home, lazy-loaded, poster fallback (built as the R intro + canvas sky, still on reduced motion) | 3D background on every page | less spectacle, in exchange for speed on phones (NFR-05) and accessibility |
 | DD-6 (DEC-11) | Short clips on site + full videos on YouTube | all video self-hosted | depends on YouTube, in exchange for staying inside hosting limits |
 
 ## 7. Reuse and licenses

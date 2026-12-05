@@ -4,21 +4,23 @@ A multilingual (Қазақша · Русский · English · Español) persona
 ("vibe-coding") engineering process for the KBTU **Software Engineering — TSIS #01** assignment.
 
 > **Live:** https://rodion-t.rf.gd (launched 2026-12-05, see [`docs/launch.md`](docs/launch.md)).
-> **Status:** 🟡 T1–T6 and the launch done; next: agentic review (T7), manual test with another person, report.
+> **Status:** 🟡 T1–T7 and the launch done (agentic review: [`docs/agentic-review.md`](docs/agentic-review.md)); next:
+> manual test with another person, translation review, report.
 > Deadline: 2026-12-06.
 
 ## What this is
 
 - A personal site about education (KBTU), studies, interests, achievements, projects and future plans
 - Fully available in **Kazakh, Russian, English and Spanish**, desktop and mobile
-- Dark, cinematic look: a lazy-loaded 3D hero (React Three Fiber) and motion that respects `prefers-reduced-motion`
-- Deployed as static files to **InfinityFree** over HTTPS
+- Dark, cinematic look: an animated intro, a starry canvas sky and motion (GSAP) that respects `prefers-reduced-motion`
+- Deployed to **InfinityFree** over HTTPS: static files plus a small PHP API for accounts
 - Every step is traceable: requirements → design → code → tests → AI review → launch
 
 ## Stack
 
-React 19 · TypeScript · Vite · React Router · Three.js / React Three Fiber / drei · Motion · GSAP ScrollTrigger ·
-Tailwind CSS v4 · Vitest · Playwright · axe-core · GitHub Actions. Hosting: InfinityFree (Apache).
+React 19 · TypeScript · Vite · React Router · i18next · GSAP · plain CSS · PHP 7.4 + MySQL (accounts) · Vitest ·
+Playwright · axe-core · GitHub Actions. Hosting: InfinityFree (Apache). Three.js and Tailwind were planned and dropped
+(DEC-30).
 Rationale and trade-offs: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Documentation
